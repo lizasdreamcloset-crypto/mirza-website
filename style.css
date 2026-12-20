@@ -54,13 +54,13 @@ h1{font-size:clamp(52px,8.4vw,96px);font-weight:800;line-height:1.02;letter-spac
 .slide{position:absolute;inset:0;margin:0;transform:translateX(100%);transition:transform .8s cubic-bezier(.65,0,.35,1)}
 .slide.on{transform:none}
 .slide.off{transform:translateX(-100%)}
-.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .slide.ph{display:grid;place-content:center;justify-items:center;gap:10px;color:rgb(255 255 255/.85);font-weight:500;background:linear-gradient(150deg,rgb(255 255 255/.16),rgb(255 255 255/.04))}
 .slide.ph:nth-child(2){background:linear-gradient(150deg,rgb(255 170 195/.3),rgb(255 255 255/.05))}
 .slide.ph:nth-child(3){background:linear-gradient(150deg,rgb(255 200 150/.22),rgb(255 255 255/.05))}
 .dots{position:absolute;left:0;right:0;top:10px;display:flex;justify-content:center;gap:2px}
 .dots button{width:28px;height:28px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
-.dots button::after{content:"";width:8px;height:8px;border-radius:999px;background:rgb(255 255 255/.5);transition:width .3s,background .3s}
+.dots button::after{content:"";width:8px;height:8px;border-radius:999px;background:rgb(255 255 255/.6);box-shadow:0 1px 4px rgb(0 0 0/.35);transition:width .3s,background .3s}
 .dots button[aria-current]::after{width:22px;background:#fff}
 .art{position:relative;display:grid;justify-items:center}
 .scene{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 30px 40px rgb(40 0 15/.35))}

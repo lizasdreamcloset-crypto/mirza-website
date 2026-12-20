@@ -11,7 +11,7 @@ window.SITE = {
 
   // হোমপেজের ছবির স্লাইড: images ফোল্ডারে ছবি রেখে নাম এখানে লিখুন, যেমন "images/photo1.jpg"
   // খালি থাকলে নমুনা ঘর দেখাবে। প্রতিটি ছবি ৩ সেকেন্ড থাকে।
-  photos: [],
+  photos: ["images/photo1.jpg", "images/photo2.jpg", "images/photo3.jpg", "images/photo4.jpg", "images/photo5.jpg", "images/photo6.jpg", "images/photo7.jpg"],
 
   // Supabase চালু হলে লেখাগুলো সেখান থেকে আসবে; না থাকলে নিচের নমুনাগুলো দেখাবে।
   // type হবে: "poem" (কবিতা), "story" (গল্প), "quote" (উক্তি)
