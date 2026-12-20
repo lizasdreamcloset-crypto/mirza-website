@@ -91,11 +91,6 @@
     ).join("") : `<p class="empty">এই ধরনের লেখা এখনো যোগ করা হয়নি।</p>`;
     animate($("list").children);
   };
-  const setFeature = () => {
-    const q = writings.find((w) => w.type === "quote");
-    $("feature").hidden = !q;
-    if (q) $("featureText").textContent = q.body;
-  };
 
   $("tabs").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-type]");
@@ -125,7 +120,7 @@
   $("rClose").addEventListener("click", () => reader.close());
   reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
 
-  const draw = () => { renderTabs(); renderList(); setFeature(); };
+  const draw = () => { renderTabs(); renderList(); };
   draw();
 
   // Supabase থাকলে সেখান থেকে লেখা আনা হয়
