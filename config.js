@@ -5,7 +5,7 @@ window.SITE = {
   intro: "শব্দ দিয়ে মনের কথা ধরে রাখতে ভালোবাসি। এখানে আমার লেখা কবিতা, গল্প আর কিছু উক্তি, সাথে আমার পড়াশোনা আর কর্মজীবনের গল্প।",
   email: "mirzaalamin207@gmail.com", // সাইটে যে ইমেইল দেখাতে চান
   socials: [
-    { name: "Facebook", url: "https://facebook.com/" },
+    { name: "Facebook", url: "https://www.facebook.com/share/1Cy6Cks7pv/" },
     { name: "YouTube", url: "https://youtube.com/" }
   ],
 
