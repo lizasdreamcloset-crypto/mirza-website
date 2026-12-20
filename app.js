@@ -18,10 +18,27 @@
     `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("");
 
   $("careerList").innerHTML = (S.career || []).map((c) =>
-    `<li>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="${esc(c.where)} লোগো" loading="lazy" onerror="this.remove()">` : ""}<em>${esc(c.when)}</em><b>${esc(c.what)}</b><i>${esc(c.where)}</i>${c.text ? `<span>${esc(c.text)}</span>` : ""}</li>`).join("");
+    `<li>${c.logo ? `<img class="clogo" src="${esc(c.logo)}" alt="${esc(c.where)} লোগো" loading="lazy" onerror="this.remove()">` : ""}<em>${esc(c.when)}</em><b>${esc(c.what)}</b><i>${esc(c.where)}</i>${c.text ? `<span>${esc(c.text)}</span>` : ""}</li>`).join("");
   $("eduList").innerHTML = (S.education || []).map((e) => `
-    <article><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>
-      <div class="row"><span>${esc(e.when)}</span>${e.result ? `<span>${esc(e.result)}</span>` : ""}</div></article>`).join("");
+    <li><span class="yr${String(e.when).length > 6 ? " long" : ""}">${esc(e.when)}</span><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>${e.result ? `<span class="res">${esc(e.result)}</span>` : ""}</li>`).join("");
+
+  // হিরোর ছোট পরিচিতি: বর্তমান চাকরি আর সর্বশেষ পড়াশোনা
+  const c0 = (S.career || [])[0], e0 = (S.education || [])[0];
+  $("chips").innerHTML = [c0 && `${c0.what}, ${c0.where}`, e0 && `${e0.degree}, ${e0.where}`]
+    .filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
+
+  // ---- ডার্ক/লাইট মোড ----
+  const root = document.documentElement;
+  $("themeBtn").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+  });
+
+  // ---- স্ক্রল করলে নেভিগেশন গাঢ় হয় ----
+  const nav = $("nav");
+  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // ---- স্ক্রল অ্যানিমেশন ----
   const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
@@ -29,7 +46,7 @@
     if (en.isIntersecting) { en.target.classList.add("reveal"); io.unobserve(en.target); }
   }), { threshold: 0.1 }) : null;
   function animate(els) { if (io) [...els].forEach((el) => io.observe(el)); }
-  animate(document.querySelectorAll(".timeline li,.edu article,form"));
+  animate(document.querySelectorAll(".timeline li,.edu li,form"));
 
   // ---- লেখালেখি ----
   let writings = S.writings || [];
