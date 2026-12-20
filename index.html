@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>মির্জা আল আমিন</title>
-<meta name="claude:search" content="মির্জা আল আমিনের পারসোনাল ওয়েবসাইট। কবিতা, গল্প ও উক্তি পড়া যায়, সাথে চাকরি জীবন (প্রতিষ্ঠানের লোগো সহ টাইমলাইন), শিক্ষাগত যোগ্যতা আর যোগাযোগ ফর্ম। গাঢ় গোলাপি গ্রেডিয়েন্ট হিরো, কাচের মতো কার্ড, বই-কলমের ছবি আর ডার্ক মোড সহ আধুনিক লেখকের পোর্টফোলিও।">
+<meta name="claude:search" content="মির্জা আল আমিনের পারসোনাল ওয়েবসাইট। কবিতা, গল্প ও উক্তি পড়া যায়, সাথে চাকরি জীবন (প্রতিষ্ঠানের লোগো সহ টাইমলাইন), শিক্ষাগত যোগ্যতা আর যোগাযোগ ফর্ম। গাঢ় গোলাপি গ্রেডিয়েন্ট হিরোতে নিজের ছবির স্লাইডশো, কাচের মতো কার্ড আর ডার্ক মোড সহ আধুনিক লেখকের পোর্টফোলিও।">
 <meta name="description" content="মির্জা আল আমিনের কবিতা, গল্প, উক্তি ও জীবনকথা।">
 <meta name="theme-color" content="#6e1230">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,42 +43,12 @@
         <p class="kicker" id="tagline"></p>
         <h1>মির্জা<br>আল আমিন</h1>
         <p class="lead" id="intro"></p>
-        <div class="ctas">
-          <a class="btn light" href="#writing">লেখা পড়ুন</a>
-          <a class="btn glass" href="#career">আমার সম্পর্কে</a>
-        </div>
-        <ul class="chips" id="chips"></ul>
       </div>
       <div class="art">
-        <svg class="scene" viewBox="0 0 480 420" role="img" aria-label="খোলা বই, কলম আর চাঁদের ছবি">
-          <defs>
-            <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3ea"/><stop offset="1" stop-color="#f6a9bd"/></linearGradient>
-            <linearGradient id="pgL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1dfe4"/></linearGradient>
-            <linearGradient id="pgR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ecd6dc"/><stop offset="1" stop-color="#fff"/></linearGradient>
-            <linearGradient id="pen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1a20"/><stop offset=".5" stop-color="#4a2d37"/><stop offset="1" stop-color="#1c1015"/></linearGradient>
-          </defs>
-          <circle cx="330" cy="120" r="86" fill="url(#moon)" opacity=".95"/>
-          <circle cx="300" cy="100" r="14" fill="#f39bb2" opacity=".45"/>
-          <circle cx="352" cy="148" r="9" fill="#f39bb2" opacity=".4"/>
-          <g fill="#fff" opacity=".8"><circle cx="90" cy="70" r="2.5"/><circle cx="150" cy="40" r="1.8"/><circle cx="440" cy="60" r="2"/><circle cx="60" cy="170" r="1.6"/><circle cx="430" cy="230" r="2.2"/></g>
-          <ellipse cx="240" cy="372" rx="200" ry="22" fill="#2a0612" opacity=".35"/>
-          <path d="M240 210 C190 190 110 188 52 206 L52 352 C110 334 190 336 240 356Z" fill="#5a0e26"/>
-          <path d="M240 210 C290 190 370 188 428 206 L428 352 C370 334 290 336 240 356Z" fill="#5a0e26"/>
-          <path d="M240 200 C192 178 118 176 64 192 L64 340 C118 324 192 326 240 346Z" fill="url(#pgL)"/>
-          <path d="M240 200 C288 178 362 176 416 192 L416 340 C362 324 288 326 240 346Z" fill="url(#pgR)"/>
-          <g stroke="#c9a3ae" stroke-width="3" stroke-linecap="round" fill="none">
-            <path d="M92 222 C130 212 175 212 214 224"/><path d="M92 244 C130 234 175 234 214 246"/><path d="M92 266 C130 256 165 256 196 266"/><path d="M92 288 C130 278 175 278 214 290"/>
-            <path d="M266 224 C305 212 350 212 388 222"/><path d="M266 246 C305 234 350 234 388 244"/><path d="M266 268 C300 258 330 258 360 264"/>
-          </g>
-          <path d="M240 200 L240 346" stroke="#d8bcc4" stroke-width="2"/>
-          <g transform="rotate(-38 330 300)">
-            <rect x="250" y="292" width="150" height="18" rx="9" fill="url(#pen)"/>
-            <rect x="372" y="292" width="10" height="18" fill="#e8b4c2"/>
-            <path d="M250 292 L222 301 L250 310Z" fill="#e8b4c2"/>
-            <path d="M232 298 L222 301 L232 304Z" fill="#2a1a20"/>
-            <rect x="300" y="286" width="58" height="6" rx="3" fill="#e8b4c2"/>
-          </g>
-        </svg>
+        <div class="slider" id="slider" aria-roledescription="ছবির স্লাইড" aria-label="মির্জা আল আমিনের ছবি">
+          <div class="slides" id="slides"></div>
+          <div class="dots" id="dots"></div>
+        </div>
         <figure class="feature" id="feature">
           <svg class="qmark" viewBox="0 0 64 48" aria-hidden="true"><path fill="currentColor" d="M0 48V28C0 12 8 2 24 0l2 7C16 10 12 16 12 24h12v24zm38 0V28c0-16 8-26 24-28l2 7c-10 3-14 9-14 17h12v24z"/></svg>
           <blockquote id="featureText"></blockquote>

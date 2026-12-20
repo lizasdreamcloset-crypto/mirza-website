@@ -22,10 +22,31 @@
   $("eduList").innerHTML = (S.education || []).map((e) => `
     <li><span class="yr${String(e.when).length > 6 ? " long" : ""}">${esc(e.when)}</span><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>${e.result ? `<span class="res">${esc(e.result)}</span>` : ""}</li>`).join("");
 
-  // হিরোর ছোট পরিচিতি: বর্তমান চাকরি আর সর্বশেষ পড়াশোনা
-  const c0 = (S.career || [])[0], e0 = (S.education || [])[0];
-  $("chips").innerHTML = [c0 && `${c0.what}, ${c0.where}`, e0 && `${e0.degree}, ${e0.where}`]
-    .filter(Boolean).map((t) => `<li>${esc(t)}</li>`).join("");
+  // ---- ছবির স্লাইড: এক পাশ থেকে আসে, ৩ সেকেন্ড থাকে, অন্য পাশে চলে যায় ----
+  const photos = (S.photos || []).filter(Boolean);
+  const slidesEl = $("slides"), dotsEl = $("dots");
+  slidesEl.innerHTML = photos.length
+    ? photos.map((src, i) => `<figure class="slide"><img src="${esc(src)}" alt="মির্জা আল আমিনের ছবি ${(i + 1).toLocaleString("bn-BD")}" ${i ? 'loading="lazy"' : ""}></figure>`).join("")
+    : [1, 2, 3].map((n) => `<figure class="slide ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><figcaption>আপনার ছবি ${n.toLocaleString("bn-BD")}</figcaption></figure>`).join("");
+  const slides = [...slidesEl.children];
+  dotsEl.innerHTML = slides.map((_, i) => `<button aria-label="ছবি ${(i + 1).toLocaleString("bn-BD")}"></button>`).join("");
+  const dots = [...dotsEl.children];
+  let cur = 0, timer = null;
+  const show = (n) => {
+    if (n === cur) return;
+    const next = slides[n], prev = slides[cur];
+    next.style.transition = "none"; next.className = next.className.replace(/ (on|off)/g, "");
+    void next.offsetWidth; next.style.transition = "";
+    next.classList.add("on"); prev.classList.remove("on"); prev.classList.add("off");
+    dots[cur].removeAttribute("aria-current"); dots[n].setAttribute("aria-current", "true");
+    cur = n;
+  };
+  const start = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => show((cur + 1) % slides.length), 3800); };
+  slides[0].classList.add("on"); dots[0]?.setAttribute("aria-current", "true");
+  dotsEl.hidden = slides.length < 2;
+  dotsEl.addEventListener("click", (e) => { const i = dots.indexOf(e.target.closest("button")); if (i >= 0) { show(i); start(); } });
+  document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : start());
+  start();
 
   // ---- ডার্ক/লাইট মোড ----
   const root = document.documentElement;
