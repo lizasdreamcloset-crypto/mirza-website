@@ -65,6 +65,21 @@
       <div class="tbody"><span class="when">${esc(t.when)}</span><h3>${esc(t.place)}</h3>${t.text ? `<p>${esc(t.text)}</p>` : ""}</div>
     </article>`).join("");
 
+  // ---- আমার সম্পর্কে: বেন্টো গ্রিড (সব তথ্য config.js থেকে) ----
+  {
+    const c0 = (S.career || [])[0], e0 = (S.education || [])[0], W = S.writings || [];
+    const cnt = (t) => W.filter((w) => w.type === t).length;
+    const tiles = [
+      `<div class="tile t-intro"><span class="tl">মির্জা আল আমিন</span><p>${esc(S.intro || "")}</p><img src="images/avatar.jpg" alt="" class="tav"></div>`,
+      c0 && `<a class="tile t-job" href="#career">${c0.logo ? `<img src="${esc(c0.logo)}" alt="" class="tlogo" onerror="this.remove()">` : ""}<span class="tl">এখন কাজ করছি</span><b>${esc(c0.what)}</b><span class="ts">${esc(c0.where)}</span><span class="go">চাকরি জীবন →</span></a>`,
+      e0 && `<a class="tile t-edu" href="#education"><span class="tl">পড়াশোনা</span><b>${esc(e0.degree)}</b><span class="ts">${esc(e0.where)}</span><span class="go">শিক্ষাগত যোগ্যতা →</span></a>`,
+      MAP.length && `<a class="tile t-travel" href="#travel"><span class="tl">বাংলাদেশ ভ্রমণ</span><b class="big">${bnNum(vis.length)}<small>/${bnNum(MAP.length)}</small></b><span class="ts">জেলা ঘুরেছি · ${bnNum(pv, 2)}%</span><span class="tbar"><i style="width:${pv.toFixed(2)}%"></i></span><span class="go">মানচিত্র দেখুন →</span></a>`,
+      `<a class="tile t-write" href="#writing"><span class="tl">লেখালেখি</span><div class="nums"><span><b>${bnNum(cnt("poem"))}</b>কবিতা</span><span><b>${bnNum(cnt("story"))}</b>গল্প</span><span><b>${bnNum(cnt("quote"))}</b>উক্তি</span></div><span class="go">লেখা পড়ুন →</span></a>`,
+      `<a class="tile t-contact" href="#contact"><span class="tl">যোগাযোগ</span><b>চিঠি লিখুন</b><span class="ts">${esc(S.email || "")}</span><span class="go">লিখতে চাপুন →</span></a>`
+    ].filter(Boolean);
+    $("bento").innerHTML = tiles.join("");
+  }
+
   // ---- চাকরি ও শিক্ষা: প্রথমে কয়েকটা দেখায়, "আরও দেখুন" চাপলে বাকিগুলো ----
   const collapse = (listId, btnId, limit) => {
     const items = [...$(listId).children], btn = $(btnId);
@@ -113,14 +128,18 @@
   // ---- ডার্ক/লাইট মোড ----
   const root = document.documentElement;
   $("themeBtn").addEventListener("click", () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = root.dataset.theme !== "light";
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch {}
   });
 
   // ---- স্ক্রল করলে নেভিগেশন গাঢ় হয় ----
   const nav = $("nav");
-  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  const art = $("art"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const onScroll = () => {
+    nav.classList.toggle("solid", scrollY > 40);
+    if (!still && scrollY < innerHeight) art.style.transform = `translateY(${(scrollY * 0.08).toFixed(1)}px)`;
+  };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // ---- স্ক্রল অ্যানিমেশন ----
@@ -129,7 +148,7 @@
     if (en.isIntersecting) { en.target.classList.add("reveal"); io.unobserve(en.target); }
   }), { threshold: 0.1 }) : null;
   function animate(els) { if (io) [...els].forEach((el) => io.observe(el)); }
-  animate(document.querySelectorAll(".timeline li,.edu li,form"));
+  animate(document.querySelectorAll(".timeline li,.edu li,form,.tile,.mapcard,.statcard,.tquote,.dlists > div,#about h2,#writing h2,#career h2,#education h2,#travel h2,#contact h2"));
 
   // ---- লেখালেখি ----
   let writings = S.writings || [];
@@ -221,7 +240,7 @@
     scrollTo({ top: 0, behavior: "instant" });
     stagger(isSub
       ? [$("phead").querySelector(".wrap"), ...document.querySelectorAll(".current .piece, .current .tabs, .current .timeline li, .current .edu li, .current .mapcard, .current .statcard, .current .tquote, .current .dlists > div, .current .trip, .current form, .current .two > div:first-child")]
-      : document.querySelectorAll(".hero .intro > *, .art"));
+      : document.querySelectorAll(".hero .intro > *"));
   };
   let first = true;
   const go = () => {

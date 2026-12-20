@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>মির্জা আল আমিন</title>
-<meta name="claude:search" content="মির্জা আল আমিনের পারসোনাল ওয়েবসাইট। কবিতা, গল্প ও উক্তি পড়া যায়, সাথে চাকরি জীবন (প্রতিষ্ঠানের লোগো সহ টাইমলাইন), শিক্ষাগত যোগ্যতা, ঘুরে দেখা জেলা চিহ্নিত বাংলাদেশের মানচিত্র ও ভ্রমণের হিসাব, আর যোগাযোগ ফর্ম। গাঢ় গোলাপি গ্রেডিয়েন্ট হিরোতে নিজের ছবির স্লাইডশো আর ডার্ক মোড সহ আধুনিক লেখকের পোর্টফোলিও।">
+<meta name="claude:search" content="মির্জা আল আমিনের পারসোনাল ওয়েবসাইট। কবিতা, গল্প ও উক্তি পড়া যায়, সাথে চাকরি জীবন (প্রতিষ্ঠানের লোগো সহ টাইমলাইন), শিক্ষাগত যোগ্যতা, ঘুরে দেখা জেলা চিহ্নিত বাংলাদেশের মানচিত্র ও ভ্রমণের হিসাব, আর যোগাযোগ ফর্ম। গাঢ় কালো, অফ-হোয়াইট আর সোনালি রঙের প্রিমিয়াম এডিটোরিয়াল ডিজাইন; সিনেমাটিক হিরোতে নিজের ছবির স্লাইডশো, বেন্টো গ্রিডে পরিচিতি আর ডার্ক মোড সহ আধুনিক লেখকের পোর্টফোলিও।">
 <meta name="description" content="মির্জা আল আমিনের কবিতা, গল্প, উক্তি ও জীবনকথা।">
-<meta name="theme-color" content="#6e1230">
+<meta name="theme-color" content="#0b0a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
@@ -39,7 +39,6 @@
 
 <main id="top">
   <header class="phead" id="phead" hidden>
-    <div class="glow g1"></div>
     <div class="wrap">
       <a class="back" href="#top">← হোম</a>
       <h1 id="pTitle"></h1>
@@ -47,20 +46,26 @@
     </div>
   </header>
   <section class="hero">
-    <div class="glow g1"></div><div class="glow g2"></div>
     <div class="wrap heroin">
       <div class="intro">
         <p class="kicker" id="tagline"></p>
-        <h1>মির্জা<br>আল আমিন</h1>
+        <h1><span>মির্জা</span><span>আল আমিন</span></h1>
         <p class="lead" id="intro"></p>
       </div>
-      <div class="art">
+      <div class="art" id="art">
         <div class="slider" id="slider" aria-roledescription="ছবির স্লাইড" aria-label="মির্জা আল আমিনের ছবি">
           <div class="slides" id="slides"></div>
           <div class="dots" id="dots"></div>
         </div>
       </div>
     </div>
+    <div class="marquee" aria-hidden="true"><div><span>কবিতা</span><span>গল্প</span><span>উক্তি</span><span>ভ্রমণ</span><span>জীবনের টুকরো কথা</span><span>কবিতা</span><span>গল্প</span><span>উক্তি</span><span>ভ্রমণ</span><span>জীবনের টুকরো কথা</span></div></div>
+  </section>
+
+  <section class="wrap sec" id="about">
+    <p class="eyebrow">পরিচয়</p>
+    <h2>আমার সম্পর্কে</h2>
+    <div class="bento" id="bento"></div>
   </section>
 
   <section class="wrap sec" id="writing">
@@ -136,7 +141,6 @@
   </section>
 
   <section class="contact" id="contact">
-    <div class="glow g3"></div>
     <div class="wrap two">
       <div>
         <p class="eyebrow">যোগাযোগ</p>
