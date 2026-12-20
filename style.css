@@ -186,6 +186,7 @@ dialog h3{font-size:clamp(28px,4vw,40px)}
   .piece.q p{font-size:17px}
 }
 @media(max-width:520px){
+
   .timeline li{grid-template-columns:minmax(0,1fr)}
   .timeline li > *{grid-column:1 !important}
   .timeline .clogo{grid-row:auto;width:64px;height:64px;margin-bottom:8px}
@@ -227,17 +228,70 @@ body.sub .edu{margin-top:0}
 .socials a.whatsapp{background:#25d366;box-shadow:0 10px 24px -10px #25d366}
 
 /* আমার ভ্রমণ */
-.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:36px}
-.trip{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.trip:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.trip[hidden]{display:none}
-.tpic{position:relative;aspect-ratio:4/3;display:grid;place-items:center;color:var(--accInk);background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 18%,transparent),color-mix(in srgb,var(--acc) 6%,transparent))}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:start}
+.mapcard{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:20px 18px 16px;box-shadow:var(--shadow)}
+.bdmap{display:block;width:100%;height:auto}
+.bdmap path{stroke:var(--card);stroke-width:1.1;stroke-linejoin:round;cursor:pointer;transition:fill .2s}
+.bdmap path.v{fill:var(--accBg)}
+.bdmap path.r{fill:light-dark(#ecdde3,#3a2830)}
+.bdmap path.v:hover,.bdmap path.v.on{fill:var(--h3)}
+.bdmap path.r:hover,.bdmap path.r.on{fill:light-dark(#d9c3cc,#57404a)}
+.bdmap path:focus-visible{outline:none;stroke:#4d8dff;stroke-width:3}
+.bdmap text{font:600 11px "Hind Siliguri",sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:rgb(90 10 35/.55);stroke-width:2px}
+.mapinfo{display:table;margin:0 auto 10px;padding:6px 14px;border-radius:999px;background:var(--band);color:var(--soft);font-size:14px;font-weight:600;pointer-events:none}
+.mapinfo.iv{background:var(--accBg);color:#fff}
+.mapinfo.ir{background:light-dark(#ecdde3,#3a2830);color:var(--ink)}
+.legend{display:flex;gap:18px;justify-content:center;margin-top:10px;font-size:14px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.lv::before{background:var(--accBg)}.lr::before{background:light-dark(#ecdde3,#3a2830)}
+.tside{display:flex;flex-direction:column;gap:24px}
+.statcard{border-radius:30px;padding:28px;color:#fff;background:linear-gradient(150deg,var(--h2),var(--h1));box-shadow:var(--shadow)}
+.statcard h3{font-size:24px}
+.ringrow{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:20px}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgb(255 255 255/.18) 0)}
+.ring > div{width:132px;height:132px;border-radius:50%;background:#7a1534;display:grid;place-content:center;text-align:center}
+.ring b{font-family:"Anek Bangla",sans-serif;font-size:32px;line-height:1}
+.ring span{font-size:14px;color:rgb(255 255 255/.8);margin-top:4px}
+.figs{margin:0;display:grid;gap:10px;flex:1;min-width:140px}
+.figs div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid rgb(255 255 255/.18);padding-bottom:8px}
+.figs dt{color:rgb(255 255 255/.8);font-size:15px}
+.figs dd{margin:0;font-family:"Anek Bangla",sans-serif;font-weight:800;font-size:28px;line-height:1}
+.figs .rem dd{color:#ffc2d3}
+.bar{height:10px;border-radius:10px;background:rgb(255 255 255/.2);margin-top:22px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:10px;background:#fff;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.barlab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:10px 0 0;font-size:14px;color:rgb(255 255 255/.85)}
+.tquote{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:16px;box-shadow:var(--shadow)}
+.tquote img{width:110px;height:140px;object-fit:cover;object-position:50% 25%;border-radius:20px}
+.tquote p{margin:0;font-family:"Tiro Bangla",serif;font-size:22px;line-height:1.5}
+.tquote cite{display:block;margin-top:10px;font-style:normal;color:var(--accInk);font-weight:600}
+.dlists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.dlists > div{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:24px}
+.dlists h3{font-size:21px;margin-bottom:14px}
+.chipset{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chipset li{padding:4px 12px;border-radius:999px;font-size:15px}
+.chipset.v li{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--accInk);font-weight:500}
+.chipset.v li::before{content:"✓ "}
+.chipset.r li{background:var(--band);color:var(--soft)}
+.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:24px}
+.trips:empty{display:none}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.tpic{position:relative;aspect-ratio:4/3}
 .tpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;top:12px;left:12px;padding:2px 12px;border-radius:999px;background:var(--card);color:var(--accInk);font-size:13px;font-weight:600}
 .tbody{padding:20px 22px 24px}
 .when{color:var(--accInk);font-weight:600;font-size:15px}
 .trip h3{font-size:23px;margin-top:4px}
 .trip p{margin:8px 0 0;color:var(--soft)}
-.trip.sample h3,.trip.sample p{color:var(--soft);opacity:.8}
-body.sub #travel .trips{margin-top:0}
+body.sub .tgrid{margin-top:0}
 body.sub #travel .wrap > .eyebrow,body.sub #travel .wrap > h2{display:none}
+
+@media(max-width:900px){.tgrid,.dlists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+  .mapcard{padding:14px 10px 12px;border-radius:24px}
+  .bdmap text{display:none}
+  .ringrow{gap:18px}
+  .ring{width:130px;height:130px}.ring > div{width:100px;height:100px}.ring b{font-size:24px}
+  .statcard{padding:22px 20px}
+  .tquote{grid-template-columns:90px minmax(0,1fr)}.tquote img{width:90px;height:116px}
+  .tquote p{font-size:19px}
+}
+.src{margin:6px 0 0;text-align:center;font-size:13px;color:var(--soft);opacity:.8}

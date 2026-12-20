@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>মির্জা আল আমিন</title>
-<meta name="claude:search" content="মির্জা আল আমিনের পারসোনাল ওয়েবসাইট। কবিতা, গল্প ও উক্তি পড়া যায়, সাথে চাকরি জীবন (প্রতিষ্ঠানের লোগো সহ টাইমলাইন), শিক্ষাগত যোগ্যতা, ভ্রমণের ছবি আর যোগাযোগ ফর্ম। গাঢ় গোলাপি গ্রেডিয়েন্ট হিরোতে নিজের ছবির স্লাইডশো আর ডার্ক মোড সহ আধুনিক লেখকের পোর্টফোলিও।">
+<meta name="claude:search" content="মির্জা আল আমিনের পারসোনাল ওয়েবসাইট। কবিতা, গল্প ও উক্তি পড়া যায়, সাথে চাকরি জীবন (প্রতিষ্ঠানের লোগো সহ টাইমলাইন), শিক্ষাগত যোগ্যতা, ঘুরে দেখা জেলা চিহ্নিত বাংলাদেশের মানচিত্র ও ভ্রমণের হিসাব, আর যোগাযোগ ফর্ম। গাঢ় গোলাপি গ্রেডিয়েন্ট হিরোতে নিজের ছবির স্লাইডশো আর ডার্ক মোড সহ আধুনিক লেখকের পোর্টফোলিও।">
 <meta name="description" content="মির্জা আল আমিনের কবিতা, গল্প, উক্তি ও জীবনকথা।">
 <meta name="theme-color" content="#6e1230">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,10 +98,40 @@
 
   <section class="band" id="travel">
     <div class="wrap">
-      <p class="eyebrow">পথে পথে</p>
+      <p class="eyebrow">বাংলাদেশ ঘুরে দেখা আমার গল্প</p>
       <h2>আমার ভ্রমণ</h2>
+      <div class="tgrid">
+        <figure class="mapcard">
+          <div class="mapinfo" id="mapInfo" role="status">কোনো জেলায় চাপ দিন</div>
+          <svg class="bdmap" id="bdMap" viewBox="0 0 600 760" role="img" aria-label="বাংলাদেশের মানচিত্র, ঘুরে দেখা জেলাগুলো রঙ করা"></svg>
+          <figcaption class="legend"><span class="lv">ঘুরেছি</span><span class="lr">এখনো বাকি</span></figcaption>
+          <p class="src">সীমানা: geoBoundaries (CC BY 4.0)</p>
+        </figure>
+        <div class="tside">
+          <div class="statcard">
+            <h3>আমার ভ্রমণের হিসাব</h3>
+            <div class="ringrow">
+              <div class="ring" id="ring"><div><b id="pctV"></b><span>ঘুরেছি</span></div></div>
+              <dl class="figs">
+                <div><dt>মোট জেলা</dt><dd id="nAll"></dd></div>
+                <div><dt>ঘুরেছি</dt><dd id="nV"></dd></div>
+                <div class="rem"><dt>বাকি আছে</dt><dd id="nR"></dd></div>
+              </dl>
+            </div>
+            <div class="bar"><i id="barV"></i></div>
+            <p class="barlab"><span id="labV"></span><span id="labR"></span></p>
+          </div>
+          <blockquote class="tquote">
+            <img src="images/photo5.jpg" alt="ভ্রমণে মির্জা আল আমিন" loading="lazy">
+            <div><p>পথ দেখায় স্বপ্ন, ভ্রমণ করে জীবন।</p><cite>একদিন পুরো বাংলাদেশ ঘুরে দেখবো, ইনশাআল্লাহ।</cite></div>
+          </blockquote>
+        </div>
+      </div>
+      <div class="dlists">
+        <div><h3>যে <span id="hV"></span>টি জেলা ঘুরেছি</h3><ul class="chipset v" id="listV"></ul></div>
+        <div><h3>যে <span id="hR"></span>টি জেলা বাকি</h3><ul class="chipset r" id="listR"></ul></div>
+      </div>
       <div class="trips" id="tripList"></div>
-      <div class="morebox"><button class="btn ghost" id="tripMore" hidden></button></div>
     </div>
   </section>
 
@@ -150,6 +180,7 @@
 </dialog>
 
 <script src="config.js"></script>
+<script src="bd-map.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
