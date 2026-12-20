@@ -25,7 +25,8 @@ window.SITE = {
 
   career: [
     // logo দিলে নামের পাশে প্রতিষ্ঠানের লোগো দেখাবে; text খালি রাখলে কিছু দেখাবে না
-    { when: "২০২৬ – বর্তমান", what: "কম্পিউটার অপারেটর", where: "Misk AlTaqaddom Contracting, সৌদি আরব", text: "" },
+    { when: "২০২৬ – বর্তমান", what: "কম্পিউটার অপারেটর", where: "Misk AlTaqaddom Contracting, সৌদি আরব", text: "",
+      logo: "images/mtc-logo.jpg" },
     { when: "২০২৩ – ২০২৬", what: "AFO", where: "ব্র্যাক ব্যাংক (BRAC Bank), বাংলাদেশ", text: "",
       logo: "https://www.bracbank.com/logo.svg" }
   ],
