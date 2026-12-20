@@ -22,6 +22,24 @@
   $("eduList").innerHTML = (S.education || []).map((e) => `
     <li><span class="yr${String(e.when).length > 6 ? " long" : ""}">${esc(e.when)}</span><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>${e.result ? `<span class="res">${esc(e.result)}</span>` : ""}</li>`).join("");
 
+  // ---- চাকরি ও শিক্ষা: প্রথমে কয়েকটা দেখায়, "আরও দেখুন" চাপলে বাকিগুলো ----
+  const collapse = (listId, btnId, limit) => {
+    const items = [...$(listId).children], btn = $(btnId);
+    let open = false;
+    const draw = () => {
+      items.forEach((li, i) => { li.hidden = !open && i >= limit; });
+      btn.textContent = open ? "কম দেখুন ↑" : `আরও দেখুন (${(items.length - limit).toLocaleString("bn-BD")}টি) ↓`;
+    };
+    btn.hidden = items.length <= limit;
+    btn.addEventListener("click", () => {
+      open = !open; draw();
+      if (!open) $(listId).closest("section").scrollIntoView();
+    });
+    draw();
+  };
+  collapse("careerList", "careerMore", 1);
+  collapse("eduList", "eduMore", 2);
+
   // ---- ছবির স্লাইড: এক পাশ থেকে আসে, ৩ সেকেন্ড থাকে, অন্য পাশে চলে যায় ----
   const photos = (S.photos || []).filter(Boolean);
   const slidesEl = $("slides"), dotsEl = $("dots");

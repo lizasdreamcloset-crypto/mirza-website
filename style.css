@@ -79,7 +79,7 @@ h1{font-size:clamp(52px,8.4vw,96px);font-weight:800;line-height:1.02;letter-spac
 .morebox{display:flex;justify-content:center;margin-top:28px}
 .btn.ghost{background:transparent;color:var(--accInk);box-shadow:inset 0 0 0 2px currentColor}
 .btn.ghost:hover{background:var(--band)}
-.btn[hidden]{display:none}
+.btn[hidden],.timeline li[hidden],.edu li[hidden]{display:none}
 .piece{position:relative;margin:0;font:inherit;text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:10px;cursor:pointer;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
 .piece:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
 .piece .t{align-self:flex-start;font-size:14px;font-weight:600;color:var(--accInk);background:var(--band);padding:3px 12px;border-radius:999px}
