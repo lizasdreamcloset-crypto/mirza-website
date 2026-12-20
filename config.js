@@ -3,7 +3,7 @@
 window.SITE = {
   tagline: "কবিতা, গল্প আর জীবনের টুকরো কথা",
   intro: "শব্দ দিয়ে মনের কথা ধরে রাখতে ভালোবাসি। এখানে আমার লেখা কবিতা, গল্প আর কিছু উক্তি, সাথে আমার পড়াশোনা আর কর্মজীবনের গল্প।",
-  email: "hello@example.com", // সাইটে যে ইমেইল দেখাতে চান
+  email: "mirzaalamin207@gmail.com", // সাইটে যে ইমেইল দেখাতে চান
   socials: [
     { name: "Facebook", url: "https://facebook.com/" },
     { name: "YouTube", url: "https://youtube.com/" }
