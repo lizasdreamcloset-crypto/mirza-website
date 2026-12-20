@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মির্জা আল আমিন</title>
+<meta name="claude:search" content="মির্জা আল আমিনের পারসোনাল ওয়েবসাইট। তাঁর লেখা কবিতা, গল্প ও উক্তি পড়া যায়, সাথে চাকরি জীবন, শিক্ষাগত যোগ্যতা আর যোগাযোগ ফর্ম। সাদা আর গাঢ় গোলাপি রঙের সাহিত্যধর্মী পোর্টফোলিও বা লেখকের ব্লগ।">
+<meta name="description" content="মির্জা আল আমিনের কবিতা, গল্প, উক্তি ও জীবনকথা।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap navin">
+    <a class="logo" href="#top"><span class="mark">ম</span>মির্জা আল আমিন</a>
+    <button class="menu" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="links" id="links">
+      <a href="#writing">লেখালেখি</a>
+      <a href="#career">চাকরি জীবন</a>
+      <a href="#education">শিক্ষা</a>
+      <a class="btn small" href="#contact">যোগাযোগ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap heroin">
+      <div class="intro">
+        <p class="kicker" id="tagline"></p>
+        <h1>মির্জা আল আমিন</h1>
+        <p class="lead" id="intro"></p>
+        <div class="ctas">
+          <a class="btn" href="#writing">লেখা পড়ুন</a>
+          <a class="btn ghost" href="#career">আমার সম্পর্কে</a>
+        </div>
+      </div>
+      <figure class="feature" id="feature">
+        <svg class="qmark" viewBox="0 0 64 48" aria-hidden="true"><path fill="currentColor" d="M0 48V28C0 12 8 2 24 0l2 7C16 10 12 16 12 24h12v24zm38 0V28c0-16 8-26 24-28l2 7c-10 3-14 9-14 17h12v24z"/></svg>
+        <blockquote id="featureText"></blockquote>
+        <figcaption>— মির্জা আল আমিন</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="writing">
+    <div class="head">
+      <h2>লেখালেখি</h2>
+      <div class="tabs" role="tablist" aria-label="লেখার ধরন" id="tabs"></div>
+    </div>
+    <div class="grid" id="list" role="tabpanel"></div>
+  </section>
+
+  <section class="band" id="career">
+    <div class="wrap two">
+      <div>
+        <h2>চাকরি জীবন</h2>
+        <p class="sub">যেখানে কাজ করেছি, যা শিখেছি।</p>
+      </div>
+      <ol class="timeline" id="careerList"></ol>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="education">
+    <h2>শিক্ষাগত যোগ্যতা</h2>
+    <div class="edu" id="eduList"></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap two">
+      <div>
+        <h2>চিঠি লিখুন</h2>
+        <p>কোনো লেখা ভালো লাগলে, মতামত বা প্রস্তাব থাকলে নিচের ফর্মে লিখুন।</p>
+        <p class="mail">ইমেইল: <a id="mailLink" href="#contact"></a></p>
+        <div class="socials" id="socials"></div>
+      </div>
+      <form id="form" novalidate>
+        <label for="name">আপনার নাম</label>
+        <input id="name" name="name" required autocomplete="name">
+        <label for="email">ইমেইল</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+        <label for="message">বার্তা</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button class="btn" type="submit" id="sendBtn">পাঠান</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© <span id="year"></span> মির্জা আল আমিন</span>
+  <a href="#top">উপরে যান ↑</a>
+</footer>
+
+<dialog id="reader" aria-labelledby="rTitle">
+  <div class="rhead">
+    <span class="rtype" id="rType"></span>
+    <button class="close" id="rClose" aria-label="বন্ধ করুন">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <h3 id="rTitle"></h3>
+  <p class="rdate" id="rDate"></p>
+  <div class="rbody" id="rBody"></div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

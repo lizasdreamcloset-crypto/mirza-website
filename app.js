@@ -1,0 +1,114 @@
+{
+  const S = window.SITE || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const TYPES = { all: "সব", poem: "কবিতা", story: "গল্প", quote: "উক্তি" };
+  const hasDb = !!(S.supabaseUrl && S.supabaseAnonKey);
+  const api = (path, opts = {}) => fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + path, {
+    ...opts,
+    headers: { apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
+
+  $("tagline").textContent = S.tagline || "";
+  $("intro").textContent = S.intro || "";
+  $("year").textContent = new Date().getFullYear().toLocaleString("bn-BD", { useGrouping: false });
+  $("mailLink").textContent = S.email || "";
+  $("mailLink").href = "mailto:" + (S.email || "");
+  $("socials").innerHTML = (S.socials || []).map((s) =>
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("");
+
+  $("careerList").innerHTML = (S.career || []).map((c) =>
+    `<li><em>${esc(c.when)}</em><b>${esc(c.what)}</b><i>${esc(c.where)}</i><span>${esc(c.text)}</span></li>`).join("");
+  $("eduList").innerHTML = (S.education || []).map((e) => `
+    <article><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>
+      <div class="row"><span>${esc(e.when)}</span><span>${esc(e.result)}</span></div></article>`).join("");
+
+  // ---- স্ক্রল অ্যানিমেশন ----
+  const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
+  const io = motionOk ? new IntersectionObserver((list) => list.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("reveal"); io.unobserve(en.target); }
+  }), { threshold: 0.1 }) : null;
+  function animate(els) { if (io) [...els].forEach((el) => io.observe(el)); }
+  animate(document.querySelectorAll(".timeline li,.edu article,form"));
+
+  // ---- লেখালেখি ----
+  let writings = S.writings || [];
+  let current = "all";
+
+  const renderTabs = () => {
+    $("tabs").innerHTML = Object.entries(TYPES).map(([k, label]) =>
+      `<button role="tab" aria-selected="${k === current}" data-type="${k}">${label}</button>`).join("");
+  };
+  const renderList = () => {
+    const items = writings.map((w, i) => ({ ...w, i })).filter((w) => current === "all" || w.type === current);
+    $("list").innerHTML = items.length ? items.map((w) => w.type === "quote"
+      ? `<figure class="piece q"><span class="t">${TYPES.quote}</span><p>“${esc(w.body)}”</p></figure>`
+      : `<button class="piece" data-i="${w.i}"><span class="t">${esc(TYPES[w.type] || "")}${w.date ? " · " + esc(w.date) : ""}</span>
+           <h3>${esc(w.title)}</h3><p>${esc(w.body)}</p><span class="more">পুরোটা পড়ুন →</span></button>`
+    ).join("") : `<p class="empty">এই ধরনের লেখা এখনো যোগ করা হয়নি।</p>`;
+    animate($("list").children);
+  };
+  const setFeature = () => {
+    const q = writings.find((w) => w.type === "quote");
+    $("feature").hidden = !q;
+    if (q) $("featureText").textContent = q.body;
+  };
+
+  $("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-type]");
+    if (!b) return;
+    current = b.dataset.type; renderTabs(); renderList();
+  });
+
+  // পড়ার জানালা
+  const reader = $("reader");
+  $("list").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]");
+    if (!b) return;
+    const w = writings[+b.dataset.i];
+    $("rType").textContent = TYPES[w.type] || "";
+    $("rTitle").textContent = w.title || "";
+    $("rDate").textContent = w.date || "";
+    $("rBody").textContent = w.body || "";
+    $("rBody").className = "rbody" + (w.type === "poem" ? " poem" : "");
+    reader.showModal();
+    reader.scrollTop = 0;
+  });
+  $("rClose").addEventListener("click", () => reader.close());
+  reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
+
+  const draw = () => { renderTabs(); renderList(); setFeature(); };
+  draw();
+
+  // Supabase থাকলে সেখান থেকে লেখা আনা হয়
+  if (hasDb) {
+    api("writings?select=type,title,body,date&published=eq.true&order=created_at.desc")
+      .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+      .then((rows) => { if (Array.isArray(rows) && rows.length) { writings = rows; draw(); } })
+      .catch(() => {});
+  }
+
+  // ---- মোবাইল মেনু ----
+  const btn = $("menuBtn"), links = $("links");
+  btn.addEventListener("click", () => btn.setAttribute("aria-expanded", links.classList.toggle("open")));
+  links.addEventListener("click", (e) => {
+    if (e.target.closest("a")) { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  });
+
+  // ---- যোগাযোগ ফর্ম → Supabase messages টেবিল ----
+  const form = $("form"), status = $("status"), send = $("sendBtn");
+  const say = (msg, kind) => { status.textContent = msg; status.className = "status " + kind; };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = { name: $("name").value.trim(), email: $("email").value.trim(), message: $("message").value.trim() };
+    if (!data.name || !data.message || !/^\S+@\S+\.\S+$/.test(data.email)) { say("নাম, সঠিক ইমেইল আর বার্তা তিনটিই লিখুন।", "err"); return; }
+    if (!hasDb) { say("ফর্মটি এখনো চালু হয়নি। আপাতত ইমেইলে লিখুন: " + (S.email || ""), "err"); return; }
+    send.disabled = true; say("পাঠানো হচ্ছে…", "");
+    try {
+      const res = await api("messages", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(data) });
+      if (!res.ok) throw new Error(res.status);
+      form.reset(); say("ধন্যবাদ! আপনার বার্তা পৌঁছেছে।", "ok");
+    } catch { say("বার্তা পাঠানো গেল না। একটু পরে আবার চেষ্টা করুন বা ইমেইল করুন।", "err"); }
+    finally { send.disabled = false; }
+  });
+}

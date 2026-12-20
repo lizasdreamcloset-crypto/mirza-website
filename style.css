@@ -1,0 +1,116 @@
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121014);--ink:light-dark(#1b1a1f,#f3eff1);--soft:light-dark(#55505a,#bdb5bb);
+--band:light-dark(#fcebf0,#22161b);--card:light-dark(#ffffff,#1c171a);--line:light-dark(#ece3e7,#33282d);
+--acc:#9b1d42;--accInk:light-dark(#9b1d42,#f08aa8);--accBg:light-dark(#9b1d42,#c2335d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Anek Bangla","Hind Siliguri",sans-serif;line-height:1.15;margin:0}
+h2{font-size:clamp(30px,4.5vw,46px)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--accBg);color:#fff;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.small{min-height:44px;padding:0 18px}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}
+
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Anek Bangla",sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--accBg);color:#fff;font-family:"Tiro Bangla",serif;font-size:22px}
+.links{display:flex;align-items:center;gap:6px}
+.links a:not(.btn){padding:10px 14px;text-decoration:none;color:var(--soft);font-weight:500;border-radius:999px}
+.links a:not(.btn):hover{color:var(--ink);background:var(--band)}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+
+.hero{background:var(--band)}
+.heroin{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:72px 88px}
+.kicker{margin:0 0 14px;color:var(--accInk);font-weight:600;font-size:19px}
+h1{font-size:clamp(44px,7vw,80px);font-weight:800;letter-spacing:-.01em}
+.lead{margin:20px 0 30px;font-size:19px;color:var(--soft);max-width:32em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.feature{margin:0;background:var(--accBg);color:#fff;border-radius:32px;padding:clamp(28px,5vw,52px);position:relative;box-shadow:0 30px 60px -30px rgb(155 29 66/.6)}
+.qmark{width:56px;color:rgb(255 255 255/.35);margin-bottom:12px}
+.feature blockquote{margin:0;font-family:"Tiro Bangla",serif;font-size:clamp(24px,3vw,32px);line-height:1.55}
+.feature figcaption{margin-top:20px;font-weight:600;color:rgb(255 255 255/.85)}
+
+.sec{padding-block:88px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:32px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;background:var(--band);padding:6px;border-radius:999px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--accInk);box-shadow:0 2px 8px rgb(0 0 0/.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.piece{margin:0;font:inherit;text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .2s,border-color .2s}
+.piece:hover{transform:translateY(-4px);border-color:var(--accInk)}
+.piece .t{font-size:14px;font-weight:600;color:var(--accInk)}
+.piece h3{font-size:25px}
+.piece p{margin:0;color:var(--soft);font-family:"Tiro Bangla",serif;font-size:17px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.piece .more{margin-top:auto;font-weight:600;font-size:15px}
+.piece.q{cursor:default;background:var(--band);border-color:transparent}
+.piece.q:hover{transform:none}
+.piece.q p{font-size:22px;line-height:1.6;color:var(--ink);-webkit-line-clamp:unset}
+.empty{color:var(--soft)}
+
+.band{background:var(--band);padding-block:88px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}
+.sub{color:var(--soft);font-size:18px;margin:12px 0 0}
+.timeline{list-style:none;margin:0;padding:0 0 0 28px;border-left:2px solid color-mix(in srgb,var(--acc) 35%,transparent);display:flex;flex-direction:column;gap:32px}
+.timeline li{position:relative;background:var(--card);border-radius:20px;padding:22px 24px}
+.timeline li::before{content:"";position:absolute;left:-37px;top:28px;width:16px;height:16px;border-radius:50%;background:var(--accBg);box-shadow:0 0 0 5px var(--band)}
+.timeline em{font-style:normal;color:var(--accInk);font-weight:600;font-size:15px}
+.timeline b{display:block;font-family:"Anek Bangla",sans-serif;font-size:23px;margin-top:2px}
+.timeline i{display:block;font-style:normal;font-weight:500}
+.timeline span{display:block;color:var(--soft);font-size:16px;margin-top:6px}
+
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:32px}
+.edu article{border-top:4px solid var(--accBg);padding-top:20px}
+.edu h3{font-size:23px}
+.edu p{margin:6px 0 0;color:var(--soft)}
+.edu .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.edu .row span{padding:4px 14px;border-radius:999px;background:var(--band);font-weight:500;font-size:15px}
+
+.contact{background:#1b1a1f;color:#f3eff1;padding-block:88px}
+.contact p{color:#c9c1c6;font-size:18px}
+.mail a{color:#f08aa8}
+.socials{display:flex;flex-wrap:wrap;gap:18px}
+.socials a{color:#f3eff1;font-weight:500;text-underline-offset:4px}
+form{display:flex;flex-direction:column;gap:8px;background:#26242b;padding:28px;border-radius:24px}
+label{font-weight:600;font-size:15px}
+input,textarea{font:inherit;font-size:16px;color:#f3eff1;background:#1b1a1f;border:1px solid #403c46;border-radius:14px;padding:12px 14px;margin-bottom:10px;min-height:48px}
+input:focus,textarea:focus{border-color:#f08aa8;outline:none;box-shadow:0 0 0 3px rgb(240 138 168/.3)}
+form .btn{margin-top:6px;align-self:flex-start;background:#c2335d}
+form .btn:disabled{opacity:.6;cursor:wait}
+.status{margin:6px 0 0;font-size:16px;min-height:1.6em}
+.status.ok{color:#7be3a6}.status.err{color:#ffab9a}
+
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;color:var(--soft);font-size:15px}
+.foot a{text-decoration:none}
+
+dialog{width:min(720px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:28px;padding:clamp(24px,5vw,48px);background:var(--card);color:var(--ink);box-shadow:0 40px 80px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(20 10 15/.55);backdrop-filter:blur(4px)}
+.rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.rtype{color:var(--accInk);font-weight:600}
+.close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+dialog h3{font-size:clamp(28px,4vw,38px)}
+.rdate{margin:6px 0 24px;color:var(--soft);font-size:15px}
+.rbody{font-family:"Tiro Bangla",serif;font-size:20px;line-height:1.9;white-space:pre-line}
+.rbody.poem{text-align:center}
+
+.reveal{animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+
+@media(max-width:860px){
+  .heroin,.two{grid-template-columns:minmax(0,1fr)}
+  .heroin{padding-block:48px 64px;gap:36px}
+  .menu{display:grid;place-items:center}
+  .links{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:14px}
+  .links.open{display:flex}
+  .links .btn{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{animation:none}
+  .btn,.piece{transition:none}
+}
