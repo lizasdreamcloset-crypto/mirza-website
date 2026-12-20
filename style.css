@@ -337,3 +337,8 @@ body.sub .head{justify-content:flex-start}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* হোমপেজে ভ্রমণ: শুধু মানচিত্র, বাকিটা আলাদা পেজে */
+body:not(.sub) #travel .tside,body:not(.sub) #travel .dlists,body:not(.sub) #travel .trips{display:none}
+body:not(.sub) #travel .tgrid{grid-template-columns:minmax(0,1fr);max-width:680px;margin-inline:auto}
+body.sub .homeonly{display:none}
