@@ -5,9 +5,10 @@ window.SITE = {
   intro: "শব্দ দিয়ে মনের কথা ধরে রাখতে ভালোবাসি। এখানে আমার লেখা কবিতা, গল্প আর কিছু উক্তি, সাথে আমার পড়াশোনা আর কর্মজীবনের গল্প।",
   email: "mirzaalamin207@gmail.com", // সাইটে যে ইমেইল দেখাতে চান
   socials: [
-    { name: "Facebook", url: "https://www.facebook.com/share/1Cy6Cks7pv/" },
-    { name: "YouTube", url: "https://youtube.com/" }
+    { name: "Facebook", url: "https://www.facebook.com/share/1Cy6Cks7pv/" }
   ],
+  // হোয়াটসঅ্যাপ নম্বর দেশের কোড সহ, + বা ফাঁকা ছাড়া (যেমন 9665XXXXXXXX)। খালি থাকলে বোতাম দেখাবে না।
+  whatsapp: "",
 
   // হোমপেজের ছবির স্লাইড: images ফোল্ডারে ছবি রেখে নাম এখানে লিখুন, যেমন "images/photo1.jpg"
   // খালি থাকলে নমুনা ঘর দেখাবে। প্রতিটি ছবি ৩ সেকেন্ড থাকে।

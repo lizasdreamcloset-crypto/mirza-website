@@ -14,7 +14,8 @@
   $("year").textContent = new Date().getFullYear().toLocaleString("bn-BD", { useGrouping: false });
   $("mailLink").textContent = S.email || "";
   $("mailLink").href = "mailto:" + (S.email || "");
-  $("socials").innerHTML = (S.socials || []).map((s) =>
+  const wa = String(S.whatsapp || "").replace(/\D/g, "");
+  $("socials").innerHTML = [...(S.socials || []), ...(wa ? [{ name: "WhatsApp", url: "https://wa.me/" + wa }] : [])].map((s) =>
     `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join("");
 
   $("careerList").innerHTML = (S.career || []).map((c) =>
