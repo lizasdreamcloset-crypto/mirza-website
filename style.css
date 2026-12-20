@@ -342,3 +342,5 @@ body.sub .head{justify-content:flex-start}
 body:not(.sub) #travel .tside,body:not(.sub) #travel .dlists,body:not(.sub) #travel .trips{display:none}
 body:not(.sub) #travel .tgrid{grid-template-columns:minmax(0,1fr);max-width:680px;margin-inline:auto}
 body.sub .homeonly{display:none}
+body.sub #contact .two > div:first-child > p:not(.mail){display:none}
+body.sub #contact .mail{margin-top:0}
