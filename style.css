@@ -221,3 +221,7 @@ body.sub .edu{margin-top:0}
 .mark img,.lmark img{width:100%;height:100%;object-fit:contain;display:block}
 .mark{width:36px;height:44px;border-radius:9px;box-shadow:0 0 0 2px rgb(255 255 255/.6)}
 .lmark{width:120px;height:148px;border-radius:18px;border:3px solid rgb(255 255 255/.7);box-shadow:0 20px 40px -16px rgb(0 0 0/.5)}
+.socials a.soc{display:grid;place-items:center;width:54px;height:54px;padding:0;border-radius:18px;color:#fff;border:0;transition:transform .2s,box-shadow .2s}
+.socials a.soc:hover{transform:translateY(-3px);background:inherit}
+.socials a.facebook{background:#1877f2;box-shadow:0 10px 24px -10px #1877f2}
+.socials a.whatsapp{background:#25d366;box-shadow:0 10px 24px -10px #25d366}
