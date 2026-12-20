@@ -37,9 +37,10 @@
       if (!open) $(listId).closest("section").scrollIntoView();
     });
     draw();
+    return (all) => { open = all; btn.hidden = all || items.length <= limit; draw(); };
   };
-  collapse("careerList", "careerMore", 1);
-  collapse("eduList", "eduMore", 2);
+  const careerAll = collapse("careerList", "careerMore", 1);
+  const eduAll = collapse("eduList", "eduMore", 2);
 
   // ---- ছবির স্লাইড: এক পাশ থেকে আসে, ৩ সেকেন্ড থাকে, অন্য পাশে চলে যায় ----
   const photos = (S.photos || []).filter(Boolean);
@@ -91,7 +92,7 @@
   // ---- লেখালেখি ----
   let writings = S.writings || [];
   let current = "all";
-  let expanded = false;
+  let expanded = false, isSub = false;
   const LIMIT = 2; // প্রতিটি ভাগে প্রথমে কয়টা লেখা দেখাবে
 
   const renderTabs = () => {
@@ -101,7 +102,7 @@
   const renderList = () => {
     const all = writings.map((w, i) => ({ ...w, i })).filter((w) => current === "all" || w.type === current);
     const items = expanded ? all : all.slice(0, LIMIT);
-    $("moreBtn").hidden = all.length <= LIMIT;
+    $("moreBtn").hidden = isSub || all.length <= LIMIT;
     $("moreBtn").textContent = expanded ? "কম দেখুন ↑" : `আরও দেখুন (${(all.length - LIMIT).toLocaleString("bn-BD")}টি) ↓`;
     $("list").innerHTML = items.length ? items.map((w) => w.type === "quote"
       ? `<figure class="piece q"><span class="t">${TYPES.quote}</span><p>“${esc(w.body)}”</p></figure>`
@@ -114,7 +115,7 @@
   $("tabs").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-type]");
     if (!b) return;
-    current = b.dataset.type; expanded = false; renderTabs(); renderList();
+    current = b.dataset.type; expanded = isSub; renderTabs(); renderList();
   });
 
   $("moreBtn").addEventListener("click", () => {
@@ -149,6 +150,45 @@
       .then((rows) => { if (Array.isArray(rows) && rows.length) { writings = rows; draw(); } })
       .catch(() => {});
   }
+
+  // ---- আলাদা পেজ: মেনু থেকে খুললে শুধু ওই অংশ নিজের পেজে দেখায় ----
+  const PAGES = {
+    writing: ["লেখালেখি", "আমার লেখা কবিতা, গল্প আর উক্তি, সব এক জায়গায়।"],
+    career: ["চাকরি জীবন", "যেখানে কাজ করেছি, যা শিখেছি।"],
+    education: ["শিক্ষাগত যোগ্যতা", "প্রাথমিক বিদ্যালয় থেকে অনার্স পর্যন্ত।"],
+    contact: ["যোগাযোগ", "কোনো লেখা ভালো লাগলে, মতামত বা প্রস্তাব থাকলে লিখুন।"]
+  };
+  const loader = $("loader");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stagger = (els) => [...els].forEach((el, i) => {
+    el.classList.remove("reveal"); void el.offsetWidth;
+    el.style.animationDelay = (i * 90) + "ms"; el.classList.add("reveal");
+  });
+  const route = () => {
+    const key = location.hash.slice(1);
+    const page = PAGES[key];
+    isSub = !!page;
+    document.body.classList.toggle("sub", isSub);
+    $("phead").hidden = !isSub;
+    document.querySelectorAll("main > section").forEach((sec) => sec.classList.toggle("current", sec.id === key));
+    document.querySelectorAll(".links a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + key));
+    if (page) { $("pTitle").textContent = page[0]; $("pSub").textContent = page[1]; }
+    document.title = page ? page[0] + " · মির্জা আল আমিন" : "মির্জা আল আমিন";
+    expanded = isSub; renderList(); careerAll(isSub); eduAll(isSub);
+    scrollTo({ top: 0, behavior: "instant" });
+    stagger(isSub
+      ? [$("phead").querySelector(".wrap"), ...document.querySelectorAll(".current .piece, .current .tabs, .current .timeline li, .current .edu li, .current form, .current .two > div:first-child")]
+      : document.querySelectorAll(".hero .intro > *, .art"));
+  };
+  let first = true;
+  const go = () => {
+    loader.classList.remove("done");
+    setTimeout(() => { route(); loader.classList.add("done"); }, calm ? 0 : first ? 650 : 550);
+    first = false;
+  };
+  addEventListener("hashchange", go);
+  $("toTop").addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" }); });
+  go();
 
   // ---- মোবাইল মেনু ----
   const btn = $("menuBtn"), links = $("links");

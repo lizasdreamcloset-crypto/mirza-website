@@ -14,6 +14,7 @@
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><div class="lmark">ম</div><div class="lbar"><i></i></div></div>
 <header class="nav" id="nav">
   <div class="navin">
     <a class="logo" href="#top"><span class="mark">ম</span><span>মির্জা আল আমিন</span></a>
@@ -36,6 +37,14 @@
 </header>
 
 <main id="top">
+  <header class="phead" id="phead" hidden>
+    <div class="glow g1"></div>
+    <div class="wrap">
+      <a class="back" href="#top">← হোম</a>
+      <h1 id="pTitle"></h1>
+      <p id="pSub"></p>
+    </div>
+  </header>
   <section class="hero">
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="wrap heroin">
@@ -114,7 +123,7 @@
   <div class="wrap footin">
     <a class="logo" href="#top"><span class="mark">ম</span><span>মির্জা আল আমিন</span></a>
     <span>© <span id="year"></span> · সর্বস্বত্ব সংরক্ষিত</span>
-    <a href="#top">উপরে যান ↑</a>
+    <a href="#top" id="toTop">উপরে যান ↑</a>
   </div>
 </footer>
 
