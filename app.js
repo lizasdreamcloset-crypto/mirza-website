@@ -21,7 +21,7 @@
     `<li>${c.logo ? `<img class="logo" src="${esc(c.logo)}" alt="${esc(c.where)} লোগো" loading="lazy" onerror="this.remove()">` : ""}<em>${esc(c.when)}</em><b>${esc(c.what)}</b><i>${esc(c.where)}</i>${c.text ? `<span>${esc(c.text)}</span>` : ""}</li>`).join("");
   $("eduList").innerHTML = (S.education || []).map((e) => `
     <article><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>
-      <div class="row"><span>${esc(e.when)}</span><span>${esc(e.result)}</span></div></article>`).join("");
+      <div class="row"><span>${esc(e.when)}</span>${e.result ? `<span>${esc(e.result)}</span>` : ""}</div></article>`).join("");
 
   // ---- স্ক্রল অ্যানিমেশন ----
   const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window;
