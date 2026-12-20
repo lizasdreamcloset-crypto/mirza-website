@@ -65,7 +65,11 @@ h1{font-size:clamp(52px,8.4vw,96px);font-weight:800;line-height:1.02;letter-spac
 .tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--band);padding:5px;border-radius:999px;border:1px solid var(--line)}
 .tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--soft);cursor:pointer;transition:background .2s,color .2s}
 .tabs button[aria-selected=true]{background:var(--accBg);color:#fff;box-shadow:0 6px 16px -8px rgb(160 29 71/.8)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.morebox{display:flex;justify-content:center;margin-top:28px}
+.btn.ghost{background:transparent;color:var(--accInk);box-shadow:inset 0 0 0 2px currentColor}
+.btn.ghost:hover{background:var(--band)}
+.btn[hidden]{display:none}
 .piece{position:relative;margin:0;font:inherit;text-align:left;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:10px;cursor:pointer;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
 .piece:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
 .piece .t{align-self:flex-start;font-size:14px;font-weight:600;color:var(--accInk);background:var(--band);padding:3px 12px;border-radius:999px}
@@ -161,6 +165,15 @@ dialog h3{font-size:clamp(28px,4vw,40px)}
   .links .btn{margin-top:6px}
   .nav:has(.links.open) .navin{background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--ink);border-color:var(--line)}
   .feature{justify-self:center;margin-top:-50px}
+}
+@media(max-width:600px){
+  .grid{gap:12px}
+  .piece{padding:18px 16px;border-radius:22px;gap:8px}
+  .piece h3{font-size:19px}
+  .piece p{font-size:15px;-webkit-line-clamp:3}
+  .piece .t{font-size:12.5px;padding:2px 10px}
+  .piece .more{font-size:14px}
+  .piece.q p{font-size:17px}
 }
 @media(max-width:520px){
   .timeline li{grid-template-columns:minmax(0,1fr)}

@@ -51,13 +51,18 @@
   // ---- লেখালেখি ----
   let writings = S.writings || [];
   let current = "all";
+  let expanded = false;
+  const LIMIT = 2; // প্রতিটি ভাগে প্রথমে কয়টা লেখা দেখাবে
 
   const renderTabs = () => {
     $("tabs").innerHTML = Object.entries(TYPES).map(([k, label]) =>
       `<button role="tab" aria-selected="${k === current}" data-type="${k}">${label}</button>`).join("");
   };
   const renderList = () => {
-    const items = writings.map((w, i) => ({ ...w, i })).filter((w) => current === "all" || w.type === current);
+    const all = writings.map((w, i) => ({ ...w, i })).filter((w) => current === "all" || w.type === current);
+    const items = expanded ? all : all.slice(0, LIMIT);
+    $("moreBtn").hidden = all.length <= LIMIT;
+    $("moreBtn").textContent = expanded ? "কম দেখুন ↑" : `আরও দেখুন (${(all.length - LIMIT).toLocaleString("bn-BD")}টি) ↓`;
     $("list").innerHTML = items.length ? items.map((w) => w.type === "quote"
       ? `<figure class="piece q"><span class="t">${TYPES.quote}</span><p>“${esc(w.body)}”</p></figure>`
       : `<button class="piece" data-i="${w.i}"><span class="t">${esc(TYPES[w.type] || "")}${w.date ? " · " + esc(w.date) : ""}</span>
@@ -74,7 +79,12 @@
   $("tabs").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-type]");
     if (!b) return;
-    current = b.dataset.type; renderTabs(); renderList();
+    current = b.dataset.type; expanded = false; renderTabs(); renderList();
+  });
+
+  $("moreBtn").addEventListener("click", () => {
+    expanded = !expanded; renderList();
+    if (!expanded) $("writing").scrollIntoView();
   });
 
   // পড়ার জানালা
