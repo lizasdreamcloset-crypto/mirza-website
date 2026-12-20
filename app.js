@@ -102,7 +102,18 @@
     next.classList.add("on"); prev.classList.remove("on"); prev.classList.add("off");
     dots[cur].removeAttribute("aria-current"); dots[n].setAttribute("aria-current", "true");
     cur = n;
+    setBg(n);
   };
+  // হিরোর পেছনে ঝাপসা ছবি (images/bg/ ফোল্ডারের ছোট ঝাপসা কপি), স্লাইড বদলালে আস্তে বদলায়
+  const bgs = [$("bgA"), $("bgB")]; let bgi = 0;
+  bgs.forEach((im) => { im.onerror = () => im.classList.remove("on"); });
+  const setBg = (n) => {
+    const src = photos[n]; if (!src) return;
+    const next = bgs[bgi ^ 1];
+    next.onload = () => { next.classList.add("on"); bgs[bgi].classList.remove("on"); bgi ^= 1; };
+    next.src = src.replace(/([^/]+)$/, "bg/$1");
+  };
+  setBg(0);
   const start = () => { clearInterval(timer); if (slides.length > 1) timer = setInterval(() => show((cur + 1) % slides.length), 3800); };
   slides[0].classList.add("on"); dots[0]?.setAttribute("aria-current", "true");
   dotsEl.hidden = slides.length < 2;
