@@ -28,6 +28,16 @@
   $("eduList").innerHTML = (S.education || []).map((e) => `
     <li><span class="yr${String(e.when).length > 6 ? " long" : ""}">${esc(e.when)}</span><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>${e.result ? `<span class="res">${esc(e.result)}</span>` : ""}</li>`).join("");
 
+  // ---- আমার ভ্রমণ (তথ্য না থাকলে নমুনা ঘর) ----
+  const PH_ICON = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>`;
+  const trips = (S.travels || []).length ? S.travels
+    : [1, 2, 3].map(() => ({ place: "জায়গার নাম", when: "সাল", text: "এখানে এই ভ্রমণের ছোট্ট গল্প থাকবে।", sample: true }));
+  $("tripList").innerHTML = trips.map((t) => `
+    <article class="trip${t.sample ? " sample" : ""}">
+      <div class="tpic">${t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.place)}" loading="lazy">` : PH_ICON}${t.sample ? `<span class="tag">নমুনা</span>` : ""}</div>
+      <div class="tbody"><span class="when">${esc(t.when)}</span><h3>${esc(t.place)}</h3>${t.text ? `<p>${esc(t.text)}</p>` : ""}</div>
+    </article>`).join("");
+
   // ---- চাকরি ও শিক্ষা: প্রথমে কয়েকটা দেখায়, "আরও দেখুন" চাপলে বাকিগুলো ----
   const collapse = (listId, btnId, limit) => {
     const items = [...$(listId).children], btn = $(btnId);
@@ -46,6 +56,7 @@
   };
   const careerAll = collapse("careerList", "careerMore", 1);
   const eduAll = collapse("eduList", "eduMore", 2);
+  const tripAll = collapse("tripList", "tripMore", 2);
 
   // ---- ছবির স্লাইড: এক পাশ থেকে আসে, ৩ সেকেন্ড থাকে, অন্য পাশে চলে যায় ----
   const photos = (S.photos || []).filter(Boolean);
@@ -161,6 +172,7 @@
     writing: ["লেখালেখি", "আমার লেখা কবিতা, গল্প আর উক্তি, সব এক জায়গায়।"],
     career: ["চাকরি জীবন", "যেখানে কাজ করেছি, যা শিখেছি।"],
     education: ["শিক্ষাগত যোগ্যতা", "প্রাথমিক বিদ্যালয় থেকে অনার্স পর্যন্ত।"],
+    travel: ["আমার ভ্রমণ", "যেসব জায়গায় ঘুরেছি, তার ছবি আর গল্প।"],
     contact: ["যোগাযোগ", "কোনো লেখা ভালো লাগলে, মতামত বা প্রস্তাব থাকলে লিখুন।"]
   };
   const loader = $("loader");
@@ -179,10 +191,10 @@
     document.querySelectorAll(".links a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + key));
     if (page) { $("pTitle").textContent = page[0]; $("pSub").textContent = page[1]; }
     document.title = page ? page[0] + " · মির্জা আল আমিন" : "মির্জা আল আমিন";
-    expanded = isSub; renderList(); careerAll(isSub); eduAll(isSub);
+    expanded = isSub; renderList(); careerAll(isSub); eduAll(isSub); tripAll(isSub);
     scrollTo({ top: 0, behavior: "instant" });
     stagger(isSub
-      ? [$("phead").querySelector(".wrap"), ...document.querySelectorAll(".current .piece, .current .tabs, .current .timeline li, .current .edu li, .current form, .current .two > div:first-child")]
+      ? [$("phead").querySelector(".wrap"), ...document.querySelectorAll(".current .piece, .current .tabs, .current .timeline li, .current .edu li, .current .trip, .current form, .current .two > div:first-child")]
       : document.querySelectorAll(".hero .intro > *, .art"));
   };
   let first = true;

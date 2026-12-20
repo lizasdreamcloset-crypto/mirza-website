@@ -10,6 +10,10 @@ window.SITE = {
   // হোয়াটসঅ্যাপ নম্বর দেশের কোড সহ, + বা ফাঁকা ছাড়া (যেমন 9665XXXXXXXX)। খালি থাকলে বোতাম দেখাবে না।
   whatsapp: "8801407133556",
 
+  // আমার ভ্রমণ: প্রতিটি জায়গার জন্য একটি করে। photo খালি থাকলে ছবির জায়গায় ফাঁকা ঘর দেখাবে।
+  // উদাহরণ: { place: "কক্সবাজার", when: "২০২৪", text: "দুই লাইনে অভিজ্ঞতা", photo: "images/trip1.jpg" }
+  travels: [],
+
   // হোমপেজের ছবির স্লাইড: images ফোল্ডারে ছবি রেখে নাম এখানে লিখুন, যেমন "images/photo1.jpg"
   // খালি থাকলে নমুনা ঘর দেখাবে। প্রতিটি ছবি ৩ সেকেন্ড থাকে।
   photos: ["images/photo1.jpg", "images/photo2.jpg", "images/photo3.jpg", "images/photo4.jpg", "images/photo5.jpg", "images/photo6.jpg", "images/photo7.jpg"],

@@ -225,3 +225,19 @@ body.sub .edu{margin-top:0}
 .socials a.soc:hover{transform:translateY(-3px);background:inherit}
 .socials a.facebook{background:#1877f2;box-shadow:0 10px 24px -10px #1877f2}
 .socials a.whatsapp{background:#25d366;box-shadow:0 10px 24px -10px #25d366}
+
+/* আমার ভ্রমণ */
+.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:36px}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.trip:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.trip[hidden]{display:none}
+.tpic{position:relative;aspect-ratio:4/3;display:grid;place-items:center;color:var(--accInk);background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 18%,transparent),color-mix(in srgb,var(--acc) 6%,transparent))}
+.tpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;padding:2px 12px;border-radius:999px;background:var(--card);color:var(--accInk);font-size:13px;font-weight:600}
+.tbody{padding:20px 22px 24px}
+.when{color:var(--accInk);font-weight:600;font-size:15px}
+.trip h3{font-size:23px;margin-top:4px}
+.trip p{margin:8px 0 0;color:var(--soft)}
+.trip.sample h3,.trip.sample p{color:var(--soft);opacity:.8}
+body.sub #travel .trips{margin-top:0}
+body.sub #travel .wrap > .eyebrow,body.sub #travel .wrap > h2{display:none}
