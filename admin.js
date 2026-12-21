@@ -6,7 +6,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const bn = (n) => Number(n).toLocaleString("bn-BD", { useGrouping: false });
-  const TYPE = { poem: "কবিতা", story: "গল্প", quote: "উক্তি" };
+  const TYPE = { thought: "ভাবনা", poem: "কবিতা", story: "গল্প", quote: "উক্তি" };
 
   // ---- টোস্ট ----
   let tt;
@@ -119,16 +119,16 @@
       : `<div class="empty">${writings.length ? "কিছু পাওয়া যায়নি।" : "এখনো কোনো লেখা নেই। উপরের “নতুন লেখা” বাটনে চাপ দিন।"}</div>`;
   }
   $("wList").addEventListener("click", (e) => { const b = e.target.closest("[data-w]"); if (b) openW(writings.find((w) => String(w.id) === b.dataset.w)); });
-  $("wNew").onclick = () => openW(null, wType === "all" ? "poem" : wType);
+  $("wNew").onclick = () => openW(null, wType === "all" ? "thought" : wType);
 
-  let editing = null, curType = "poem";
+  let editing = null, curType = "thought";
   const setType = (t) => { curType = t; $("wType").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); $("wTitleHint").textContent = t === "quote" ? "(উক্তির জন্য ফাঁকা রাখতে পারেন)" : ""; };
   $("wType").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) setType(b.dataset.t); });
   $("wPub").onchange = () => $("wPubTxt").textContent = $("wPub").checked ? "হ্যাঁ, প্রকাশিত" : "না, লুকানো থাকবে";
   function openW(w, type) {
     editing = w;
     $("wDlgTitle").textContent = w ? "লেখা সম্পাদনা" : "নতুন লেখা";
-    setType(w ? w.type : type || "poem");
+    setType(w ? w.type : type || "thought");
     $("wTitle").value = w?.title || ""; $("wBody").value = w?.body || ""; $("wDate").value = w ? (w.date || "") : bn(new Date().getFullYear());
     $("wTitleEn").value = w?.title_en || ""; $("wBodyEn").value = w?.body_en || "";
     $("wPub").checked = w ? !!w.published : true; $("wPub").onchange();
@@ -143,7 +143,7 @@
     e.preventDefault();
     const row = { type: curType, title: $("wTitle").value.trim() || null, body: $("wBody").value.replace(/\s+$/, ""), date: $("wDate").value.trim() || null, published: $("wPub").checked, title_en: $("wTitleEn").value.trim() || null, body_en: $("wBodyEn").value.trim() || null };
     if (!row.body.trim()) { $("wErr").textContent = "লেখার ঘরটি ফাঁকা।"; return; }
-    if (curType !== "quote" && !row.title) { $("wErr").textContent = "কবিতা বা গল্পের একটা শিরোনাম দিন।"; return; }
+    if (curType !== "quote" && !row.title) { $("wErr").textContent = "ভাবনা বা গল্পের একটা শিরোনাম দিন।"; return; }
     const b = $("wSave"); b.disabled = true;
     try {
       if (editing) { const [r] = await api(`writings?id=eq.${editing.id}`, { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) }); Object.assign(editing, r); }

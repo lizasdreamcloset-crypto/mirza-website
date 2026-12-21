@@ -56,3 +56,7 @@ create policy "admin deletes photos" on storage.objects for delete to authentica
 
 -- ৬) নিজেকে অ্যাডমিন বানান: নিচের ইমেইলের জায়গায় আপনার লগইনের ইমেইল দিন
 -- insert into public.admins (user_id) select id from auth.users where email = 'YOUR_EMAIL' on conflict do nothing;
+
+-- ৭) নতুন ধরন "ভাবনা" (thought)
+alter table public.writings drop constraint if exists writings_type_check;
+alter table public.writings add constraint writings_type_check check (type in ('thought', 'poem', 'story', 'quote'));

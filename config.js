@@ -1,8 +1,8 @@
 // আপনার সব তথ্য এই ফাইলে। এখানে বদলালেই পুরো সাইট বদলে যাবে।
-// [বন্ধনীর] লেখাগুলো আপনার আসল তথ্য দিয়ে বদলান। কবিতা/গল্প/উক্তিগুলো নমুনা।
+// [বন্ধনীর] লেখাগুলো আপনার আসল তথ্য দিয়ে বদলান। গল্প/উক্তিগুলো নমুনা।
 window.SITE = {
-  tagline: "কবিতা, গল্প আর জীবনের টুকরো কথা",
-  intro: "শব্দ দিয়ে মনের কথা ধরে রাখতে ভালোবাসি। এখানে আমার লেখা কবিতা, গল্প আর কিছু উক্তি, সাথে আমার পড়াশোনা আর কর্মজীবনের গল্প।",
+  tagline: "ভাবনা, গল্প আর জীবনের টুকরো কথা",
+  intro: "শব্দ দিয়ে মনের কথা ধরে রাখতে ভালোবাসি। এখানে বিভিন্ন বিষয়ে আমার ভাবনা, গল্প আর কিছু উক্তি, সাথে আমার পড়াশোনা আর কর্মজীবনের গল্প।",
   email: "mirzaalamin207@gmail.com", // সাইটে যে ইমেইল দেখাতে চান
   socials: [
     { name: "Facebook", url: "https://www.facebook.com/share/1Cy6Cks7pv/" }
@@ -23,12 +23,8 @@ window.SITE = {
   photos: ["images/photo1.jpg", "images/photo2.jpg", "images/photo3.jpg", "images/photo4.jpg", "images/photo5.jpg", "images/photo6.jpg", "images/photo7.jpg"],
 
   // Supabase চালু হলে লেখাগুলো সেখান থেকে আসবে; না থাকলে নিচের নমুনাগুলো দেখাবে।
-  // type হবে: "poem" (কবিতা), "story" (গল্প), "quote" (উক্তি)
+  // type হবে: "thought" (ভাবনা), "story" (গল্প), "quote" (উক্তি)
   writings: [
-    { type: "poem", title: "নদীর কাছে চিঠি", date: "২০২৬",
-      body: "তোমার কাছে রেখে এলাম\nশৈশবের কাগজের নৌকা,\nঢেউ গুনে গুনে যে শিখেছিল\nফিরে আসার মানে।\n\nআজও সন্ধ্যা নামলে\nকানে আসে তোমার ডাক,\nশহরের ভিড়ে দাঁড়িয়েও\nআমি খুঁজি সেই ঘাট।" },
-    { type: "poem", title: "মায়ের হাতের ভাত", date: "২০২৫",
-      body: "পৃথিবীর সব রেস্তোরাঁ ঘুরে\nফিরে এসে বুঝেছি,\nস্বাদ থাকে না মশলায়,\nস্বাদ থাকে অপেক্ষায়।\n\nযে হাত দুপুর পেরিয়েও\nভাত ঢেকে রাখে,\nসে হাতের কাছে\nআমার সব কবিতা ঋণী।" },
     { type: "story", title: "শেষ বাসের যাত্রী", date: "২০২৬",
       body: "রাত এগারোটার শেষ বাসটায় সেদিন আমরা মাত্র তিনজন। জানালার পাশে বসা বৃদ্ধ লোকটি একটা পুরোনো খাম বারবার খুলছিলেন আর ভাঁজ করছিলেন।\n\nকৌতূহল চাপতে না পেরে জিজ্ঞেস করলাম, \"কারও চিঠি?\" তিনি হাসলেন। \"চল্লিশ বছর আগে লিখেছিলাম, পাঠানো হয়নি। আজ তার বাড়ির সামনে দিয়ে যাব, তাই সাথে আনলাম।\"\n\nবাস থামল একটা অন্ধকার মোড়ে। তিনি নামলেন না। খামটা আবার পকেটে রেখে বললেন, \"কিছু চিঠি না পাঠানোই ভালো, বাবা। তাহলে উত্তরের অপেক্ষাটা সারাজীবন মিষ্টি থাকে।\"" },
     { type: "quote", body: "যে মানুষ নিজের ভুল স্বীকার করতে জানে, তার কাছে হার বলে কিছু নেই।" },
@@ -54,8 +50,8 @@ window.SITE = {
 
   // ইংরেজি সংস্করণ (EN বাটন চাপলে এগুলো দেখায়)। লেখায় title_en / body_en দিলে লেখাও ইংরেজিতে দেখাবে।
   en: {
-    tagline: "Poems, stories and fragments of life",
-    intro: "I love holding the heart's words in writing. Here you will find my poems, stories and a few quotes, along with the story of my studies and career.",
+    tagline: "Thoughts, stories and fragments of life",
+    intro: "I love holding the heart's words in writing. Here you will find my thoughts on many topics, stories and a few quotes, along with the story of my studies and career.",
     career: [
       { when: "2026 – Present", what: "Computer Operator", where: "Misk AlTaqaddom Contracting, Saudi Arabia" },
       { when: "2023 – 2026", what: "AFO", where: "BRAC Bank, Bangladesh" }

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261221-1905">
+<link rel="stylesheet" href="admin.css?v=20261221-1940">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
     <section class="view" id="v-home">
       <div class="stats" id="stats"></div>
       <div class="quick">
-        <button class="qbtn" data-new="poem"><b>＋</b>নতুন কবিতা</button>
+        <button class="qbtn" data-new="thought"><b>＋</b>নতুন ভাবনা</button>
         <button class="qbtn" data-new="story"><b>＋</b>নতুন গল্প</button>
         <button class="qbtn" data-new="quote"><b>＋</b>নতুন উক্তি</button>
         <button class="qbtn" data-go="photos"><b>＋</b>ছবি যোগ</button>
@@ -80,7 +80,7 @@
     <section class="view" id="v-writings" hidden>
       <div class="bar">
         <div class="chips" id="wFilter">
-          <button data-t="all" class="on">সব</button><button data-t="poem">কবিতা</button><button data-t="story">গল্প</button><button data-t="quote">উক্তি</button>
+          <button data-t="all" class="on">সব</button><button data-t="thought">ভাবনা</button><button data-t="story">গল্প</button><button data-t="quote">উক্তি</button>
         </div>
         <input class="search" id="wSearch" type="search" placeholder="খুঁজুন…">
         <button class="btn gold" id="wNew">＋ নতুন লেখা</button>
@@ -165,7 +165,7 @@
   <form id="wForm" novalidate>
     <div class="dhead"><h3 id="wDlgTitle">নতুন লেখা</h3><button type="button" class="ibtn" id="wClose" aria-label="বন্ধ">✕</button></div>
     <div class="seg" id="wType">
-      <button type="button" data-t="poem">কবিতা</button><button type="button" data-t="story">গল্প</button><button type="button" data-t="quote">উক্তি</button>
+      <button type="button" data-t="thought">ভাবনা</button><button type="button" data-t="story">গল্প</button><button type="button" data-t="quote">উক্তি</button>
     </div>
     <label for="wTitle">শিরোনাম <span class="muted" id="wTitleHint"></span></label><input id="wTitle">
     <label for="wBody">লেখা</label><textarea id="wBody" rows="10" required></textarea>
@@ -184,8 +184,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=20261221-1905"></script>
-<script src="bd-map.js?v=20261221-1905"></script>
-<script src="admin.js?v=20261221-1905"></script>
+<script src="config.js?v=20261221-1940"></script>
+<script src="bd-map.js?v=20261221-1940"></script>
+<script src="admin.js?v=20261221-1940"></script>
 </body>
 </html>

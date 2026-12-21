@@ -4,7 +4,7 @@
 -- ১) লেখালেখি: কবিতা, গল্প, উক্তি
 create table if not exists public.writings (
   id bigint generated always as identity primary key,
-  type text not null check (type in ('poem', 'story', 'quote')),  -- poem = কবিতা, story = গল্প, quote = উক্তি
+  type text not null check (type in ('thought', 'poem', 'story', 'quote')),  -- thought = ভাবনা, story = গল্প, quote = উক্তি (poem পুরনো)
   title text,                      -- উক্তির জন্য ফাঁকা রাখা যায়
   body text not null,              -- পুরো লেখা; নতুন লাইন যেমন দেবেন তেমনই দেখাবে
   date text,                       -- যেমন: ২০২৬

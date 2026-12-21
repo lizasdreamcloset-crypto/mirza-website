@@ -22,9 +22,9 @@
     location.reload();
   });
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const TYPES = EN ? { all: "All", poem: "Poems", story: "Stories", quote: "Quotes" } : { all: "সব", poem: "কবিতা", story: "গল্প", quote: "উক্তি" };
+  const TYPES = EN ? { thought: "Thoughts", story: "Stories", quote: "Quotes", all: "All" } : { thought: "ভাবনা", story: "গল্প", quote: "উক্তি", all: "সব" };
   const IMG_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>`;
-  const TYPE1 = EN ? { poem: "Poem", story: "Story", quote: "Quote" } : TYPES;
+  const TYPE1 = EN ? { thought: "Thought", poem: "Poem", story: "Story", quote: "Quote" } : { ...TYPES, poem: "কবিতা" };
   const tw = (w) => EN ? { ...w, title: w.title_en || w.title, body: w.body_en || w.body } : w;
   const hasDb = !!(S.supabaseUrl && S.supabaseAnonKey);
   const api = (path, opts = {}) => fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + path, {
@@ -174,7 +174,9 @@
 
   // ---- লেখালেখি ----
   let writings = S.writings || [];
-  let current = "all";
+  let current = "thought";
+  const pickTab = () => { if (current === "thought" && !writings.some((w) => w.type === "thought")) current = "all"; };
+  pickTab();
   let expanded = false, isSub = false;
   const LIMIT = 2; // প্রতিটি ভাগে প্রথমে কয়টা লেখা দেখাবে
 
@@ -234,22 +236,22 @@
 
   // Supabase থাকলে সেখান থেকে লেখা আনা হয়
   if (hasDb) {
-    api("writings?select=type,title,body,date&published=eq.true&order=created_at.desc")
+    api("writings?select=*&published=eq.true&order=created_at.desc")
       .then((r) => r.ok ? r.json() : Promise.reject(r.status))
-      .then((rows) => { if (Array.isArray(rows) && rows.length) { writings = rows; draw(); } })
+      .then((rows) => { if (Array.isArray(rows) && rows.length) { writings = rows; current = "thought"; pickTab(); draw(); } })
       .catch(() => {});
   }
 
   // ---- আলাদা পেজ: মেনু থেকে খুললে শুধু ওই অংশ নিজের পেজে দেখায় ----
   const PAGES = EN ? {
-    writing: ["Writings", "My poems, stories and quotes, all in one place."],
+    writing: ["Writings", "My thoughts, stories and quotes, all in one place."],
     career: ["Career", "Where I have worked, and what I learned."],
     education: ["Education", "From primary school to Honours."],
     travel: ["My Travels", "My story of exploring Bangladesh: the districts I have seen, and how many remain."],
     voter: ["Find your voter slip", "12 No. Chandra Union Parishad election: choose your ward, then search by name or date of birth to get your voter slip number."],
     contact: ["Contact", "If you liked a piece, or have an opinion or proposal, write to me."]
   } : {
-    writing: ["লেখালেখি", "আমার লেখা কবিতা, গল্প আর উক্তি, সব এক জায়গায়।"],
+    writing: ["লেখালেখি", "বিভিন্ন বিষয়ে আমার ভাবনা, গল্প আর উক্তি, সব এক জায়গায়।"],
     career: ["চাকরি জীবন", "যেখানে কাজ করেছি, যা শিখেছি।"],
     education: ["শিক্ষাগত যোগ্যতা", "প্রাথমিক বিদ্যালয় থেকে অনার্স পর্যন্ত।"],
     travel: ["আমার ভ্রমণ", "বাংলাদেশ ঘুরে দেখা আমার গল্প: কোন কোন জেলা ঘুরেছি, আর কতটা বাকি।"],
@@ -461,7 +463,7 @@
   };
   const runSearch = () => {
     const q = fold(sIn.value.trim());
-    if (!q) { sRes.innerHTML = `<p class="shint">${L("কবিতা, গল্প, উক্তি, চাকরি, পড়াশোনা বা জেলার নাম লিখুন।", "Type a poem, story, quote, job, school or district name.")}</p>`; return; }
+    if (!q) { sRes.innerHTML = `<p class="shint">${L("ভাবনা, গল্প, উক্তি, চাকরি, পড়াশোনা বা জেলার নাম লিখুন।", "Type a thought, story, quote, job, school or district name.")}</p>`; return; }
     const out = [];
     writings.forEach((w0, i) => {
       const w = tw(w0);
