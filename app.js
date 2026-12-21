@@ -335,7 +335,7 @@
       $("slip").innerHTML = `<div class="slhead"><b>${L("ভোটার স্লিপ", "Voter Slip")}</b><span>${ELECTION}</span></div>
         <div class="slno"><span>${L("ক্রমিক নং", "Serial no.")}</span><b>${esc(v.slip_no)}</b></div>
         <dl>${slipFields(v).map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
-        <p class="slfoot">${L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote.")}</p>`;
+        <p class="slfoot">${L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote.")}<br><b>www.mirzaalamin.info</b></p>`;
       slipBlob = null; if (slipUrl) URL.revokeObjectURL(slipUrl); slipUrl = "";
       drawSlip(v).then((blob) => { slipBlob = blob; slipUrl = URL.createObjectURL(blob); $("slipDl").href = slipUrl; });
       $("slipDl").download = `voter-slip-${v.slip_no}.png`;
@@ -344,7 +344,7 @@
     async function drawSlip(v) {
       const W = 1000, P = 60, ui = '"Anek Bangla","Hind Siliguri",sans-serif';
       try { await document.fonts.load(`600 40px ${ui}`, v.name); } catch {}
-      const f = slipFields(v), rowH = 64, H = 330 + f.length * rowH + 110;
+      const f = slipFields(v), rowH = 64, H = 330 + f.length * rowH + 150;
       const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
       g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
       g.strokeStyle = "#000"; g.lineWidth = 3; g.strokeRect(20, 20, W - 40, H - 40);
@@ -365,6 +365,7 @@
       g.fillRect(P, y - 20, W - P * 2, 1.5);
       g.textAlign = "center"; g.font = `500 24px ${ui}`; g.fillStyle = "#333";
       g.fillText(L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote."), W / 2, y + 30);
+      g.font = `600 24px ${ui}`; g.fillStyle = "#000"; g.fillText("www.mirzaalamin.info", W / 2, y + 72);
       return new Promise((r) => c.toBlob(r, "image/png"));
     }
     $("vRes").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) openSlip(lastRows[+b.dataset.s]); });
@@ -375,7 +376,7 @@
       if (!blob) return;
       const file = new File([blob], $("slipDl").download, { type: "image/png" });
       try {
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: L("ভোটার স্লিপ", "Voter slip") }); return; }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: L("ভোটার স্লিপ", "Voter slip"), text: "https://www.mirzaalamin.info/#voter" }); return; }
       } catch (err) { if (err && err.name === "AbortError") return; }
       $("slipDl").click();
     });
@@ -502,7 +503,7 @@
   $("imgShare").addEventListener("click", async () => {
     if (!cardBlob) return;
     const file = new File([cardBlob], "mirza-alamin.png", { type: "image/png" });
-    try { await navigator.share({ files: [file], title: NAME }); } catch {}
+    try { await navigator.share({ files: [file], title: NAME, text: "https://www.mirzaalamin.info" }); } catch {}
   });
   async function makeCard(w) {
     const W = 1080, H = 1350, P = 110;
@@ -561,7 +562,7 @@
     g.fillStyle = "#c9a96a"; g.fillRect(W / 2 - 40, H - 230, 80, 2);
     g.font = `600 40px ${ui}`; g.fillText(NAME, W / 2, H - 175);
     g.fillStyle = "#a39a8d"; g.font = `italic 500 30px "Cormorant Garamond",Georgia,serif`;
-    g.fillText(/^https?:/.test(location.protocol) && !/claude|localhost|usercontent/.test(location.host) ? location.host : "Mirza Alamin", W / 2, H - 125);
+    g.fillText("www.mirzaalamin.info", W / 2, H - 125);
     const url = c.toDataURL("image/png");
     cardBlob = await new Promise((r) => c.toBlob(r, "image/png"));
     $("imgPrev").src = url; $("imgPrev").alt = (w.title || label) + " · " + NAME;
