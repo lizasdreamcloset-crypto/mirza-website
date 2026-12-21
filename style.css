@@ -642,3 +642,4 @@ html:has(#sfDlg[open]){overflow:hidden}
 .sfmove{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.sfmove button{padding:0;font-size:22px}.sfmove .wide{grid-column:1/-1;font-size:15px}
 .sfdone{max-width:520px;margin:auto}.sfdone img{display:block;width:100%;border-radius:12px}
 @media(max-width:700px){.sfdlg{height:100dvh;border-radius:0;padding-inline:16px}.sfedit{grid-template-columns:minmax(0,1fr);gap:6px}#sfCanvas{width:min(100%,42dvh)}}
+.sfrow:has(#sfWardBox[hidden]){grid-template-columns:minmax(0,1fr)}

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-2350">
+<link rel="stylesheet" href="style.css?v=20261222-0010">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -295,7 +295,7 @@
       <div class="sfrow">
         <div><label for="sfPost" data-en="Post">পদ</label>
           <select id="sfPost"><option data-en="Chairman" value="চেয়ারম্যান">চেয়ারম্যান</option><option data-en="Member" value="মেম্বার">মেম্বার</option><option data-en="Women's member" value="মহিলা মেম্বার">মহিলা মেম্বার</option><option data-en="Write my own" value="other">নিজে লিখব</option></select></div>
-        <div><label for="sfWard" data-en="Ward">ওয়ার্ড</label><select id="sfWard"></select></div>
+        <div id="sfWardBox"><label for="sfWard" data-en="Ward">ওয়ার্ড</label><select id="sfWard"></select></div>
       </div>
       <div id="sfOtherBox" hidden><label for="sfOther" data-en="Post (your words)">পদের লেখা</label><input id="sfOther" maxlength="40" autocomplete="off"></div>
       <label for="sfSymbol" data-en="Symbol name (optional)">মার্কার নাম (ঐচ্ছিক)</label>
@@ -342,13 +342,13 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-2350"></script>
-<script src="bd-map.js?v=20261221-2350"></script>
+<script src="config.js?v=20261222-0010"></script>
+<script src="bd-map.js?v=20261222-0010"></script>
 <script>
 // অ্যাডমিন প্যানেলে বদলানো তথ্য (site_settings) আগে এনে তারপর সাইট চালু হয়
 (function () {
   var S = window.SITE || {}, done = false;
-  function go() { if (done) return; done = true; ["app.js", "support-frame.js"].forEach(function (f) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261221-2350"; document.body.appendChild(s); }); }
+  function go() { if (done) return; done = true; ["app.js", "support-frame.js"].forEach(function (f) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261222-0010"; document.body.appendChild(s); }); }
   if (!S.supabaseUrl || !S.supabaseAnonKey) return go();
   var t = setTimeout(go, 2500);
   fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=key,value", { headers: { apikey: S.supabaseAnonKey } })
