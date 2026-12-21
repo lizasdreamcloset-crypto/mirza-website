@@ -250,9 +250,17 @@
 
   // ---- মোবাইল মেনু ----
   const btn = $("menuBtn"), links = $("links");
-  btn.addEventListener("click", () => btn.setAttribute("aria-expanded", links.classList.toggle("open")));
+  const setMenu = (open) => {
+    links.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open);
+    btn.setAttribute("aria-label", open ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+  };
+  $("mSoc").innerHTML = $("socials").innerHTML;
+  btn.addEventListener("click", () => setMenu(!links.classList.contains("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && links.classList.contains("open")) setMenu(false); });
   links.addEventListener("click", (e) => {
-    if (e.target.closest("a")) { links.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    if (e.target.closest("a")) setMenu(false);
   });
 
   // ---- যোগাযোগ ফর্ম → Supabase messages টেবিল ----

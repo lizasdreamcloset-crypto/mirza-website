@@ -416,3 +416,49 @@ form{border:1px solid transparent;background:linear-gradient(165deg,color-mix(in
   .timeline li:first-child::after{top:18px;right:16px}
 }
 @media(hover:none){.piece:hover,.edu li:hover,.timeline li:hover{transform:none}}
+
+/* ===== মোবাইল মেনু: নতুন পর্দা (২১ ডিসেম্বর) ===== */
+.mfoot{display:none}
+.menu .l1,.menu .l2,.menu .l3{transform-box:fill-box;transform-origin:center;transition:transform .45s var(--ease),opacity .3s}
+.menu[aria-expanded=true] .l1{transform:translateY(5px) rotate(45deg)}
+.menu[aria-expanded=true] .l2{opacity:0}
+.menu[aria-expanded=true] .l3{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:900px){
+  body.menu-open{overflow:hidden}
+  .nav:has(.links.open){backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent;border-bottom-color:transparent}
+  .navin > .logo,.navin > .tools{position:relative;z-index:2}
+  .links{position:fixed;inset:0;height:100dvh;z-index:1;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;
+    padding:110px 26px max(28px,env(safe-area-inset-bottom));margin:0;overflow-y:auto;counter-reset:mi;
+    background:radial-gradient(120% 60% at 100% 0%,rgb(201 169 106/.16),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgb(201 169 106/.08),transparent 60%),var(--bg);
+    opacity:1;visibility:hidden;transform:none;clip-path:circle(0 at calc(100% - 48px) 38px);
+    transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+  .links.open{visibility:visible;clip-path:circle(160% at calc(100% - 48px) 38px);transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s}
+  .links a:not(.btn){counter-increment:mi;display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);
+    font:400 clamp(32px,9vw,46px)/1.15 var(--serif);color:var(--ink);text-decoration:none;
+    opacity:0;transform:translateY(28px);transition:opacity .5s,transform .6s var(--ease),color .25s}
+  .links a:not(.btn)::before{content:"০" counter(mi,bengali);font:500 13px var(--ui);color:var(--gold);min-width:24px}
+  .links a:not(.btn)::after{content:"→";position:static;width:auto;height:auto;background:none;transform:none;margin-left:auto;font:400 22px var(--ui);color:var(--soft);transition:transform .3s,color .3s}
+  .links a:not(.btn):active,.links a[aria-current]{color:var(--gold)}
+  .links a[aria-current]::after{color:var(--gold)}
+  .links a:not(.btn):hover::after{transform:translateX(4px)}
+  .links a:first-child{border-top:1px solid var(--line)}
+  .links .btn{margin:30px 0 0;min-height:56px;font-size:18px;opacity:0;transform:translateY(28px);transition:opacity .5s,transform .6s var(--ease)}
+  .mfoot{display:block;margin-top:auto;padding-top:34px;opacity:0;transition:opacity .6s}
+  .mfoot p{margin:0 0 12px;font:500 14px var(--ui);color:var(--soft)}
+  .msoc{display:flex;gap:12px}
+  .links .msoc a.soc{counter-increment:none;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--line);color:var(--ink);opacity:1;transform:none;font:inherit}
+  .links .msoc a.soc::before,.links .msoc a.soc::after{content:none}
+  .links .msoc a.soc:first-child{border-top:1px solid var(--line)}
+  .links.open a,.links.open .btn{opacity:1;transform:none}
+  .links.open .mfoot{opacity:1;transition-delay:.7s}
+  .links.open > :nth-child(1){transition-delay:.25s}
+  .links.open > :nth-child(2){transition-delay:.32s}
+  .links.open > :nth-child(3){transition-delay:.39s}
+  .links.open > :nth-child(4){transition-delay:.46s}
+  .links.open > :nth-child(5){transition-delay:.55s}
+}
+@media(max-width:600px){
+  .piece{padding:22px 16px 18px}
+  .piece::after{font-size:48px;right:12px;top:8px}
+  .piece h3{padding-right:28px}
+}
