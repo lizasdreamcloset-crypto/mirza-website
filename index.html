@@ -17,8 +17,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-2110">
+<link rel="stylesheet" href="style.css?v=20261221-2140">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true"><div class="lname"><span style="--i:0">M</span><span style="--i:1">i</span><span style="--i:2">r</span><span style="--i:3">z</span><span style="--i:4">a</span><span class="gap"> </span><span style="--i:5">A</span><span style="--i:6">l</span><span style="--i:7">a</span><span style="--i:8">m</span><span style="--i:9">i</span><span style="--i:10">n</span></div><div class="lline"></div><p class="lsub" data-en="Writing · Life · Travel">লেখা · জীবন · ভ্রমণ</p></div>
@@ -269,13 +271,13 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-2110"></script>
-<script src="bd-map.js?v=20261221-2110"></script>
+<script src="config.js?v=20261221-2140"></script>
+<script src="bd-map.js?v=20261221-2140"></script>
 <script>
 // অ্যাডমিন প্যানেলে বদলানো তথ্য (site_settings) আগে এনে তারপর সাইট চালু হয়
 (function () {
   var S = window.SITE || {}, done = false;
-  function go() { if (done) return; done = true; var s = document.createElement("script"); s.src = "app.js?v=20261221-2110"; document.body.appendChild(s); }
+  function go() { if (done) return; done = true; var s = document.createElement("script"); s.src = "app.js?v=20261221-2140"; document.body.appendChild(s); }
   if (!S.supabaseUrl || !S.supabaseAnonKey) return go();
   var t = setTimeout(go, 2500);
   fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=key,value", { headers: { apikey: S.supabaseAnonKey } })
