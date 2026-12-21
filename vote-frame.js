@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id), val = (id) => $(id).value.trim();
   const { fonts, view, readPhoto, adjuster, output } = window.FrameTools;
   const cfg = (window.SITE || {}).frames || {}, off = cfg.off || [];
-  const list = cfg.vote === false ? [] : window.VOTE_FRAMES.filter((f) => !off.includes(f.id));
+  const list = cfg.vote !== true ? [] : window.VOTE_FRAMES.filter((f) => !off.includes(f.id));
 
   if (list.length) {
     const canvas = $("vfCanvas"), pic = { im: null, v: view() };
