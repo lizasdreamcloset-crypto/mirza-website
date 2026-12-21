@@ -95,6 +95,9 @@
     text(g, (d.name || "প্রার্থীর নাম") + "-কে", 540, 796, 800, 88, 780, C.on);
     g.restore();
     text(g, "সমর্থন করি", 540, 885, 800, 76, 640, C.hi);
+    // ডান নিচের কোনায় ওয়েবসাইটের ঠিকানা (গোল প্রোফাইল ছবিতে কোনা কাটা পড়ে, পোস্টে পুরোটা দেখা যায়)
+    g.font = `600 27px ${UI}`; g.textAlign = "right"; g.textBaseline = "alphabetic"; g.fillStyle = C.hi;
+    g.fillText("www.mirzaalamin.info", S - 30, S - 30);
     const big = d.note ? 0 : 3; // নিচের লেখা না থাকলে বাকি দুই লাইন একটু বড়
     const lines = [[d.post, 600, 39 + big, "#fff"], [d.area, 500, 33 + big, C.hi], [d.note, 500, 27, C.hi]].filter((l) => l[0]);
     lines.forEach(([t, w, z, c], i) => text(g, t, 540, (d.note ? [953, 996, 1033] : [960, 1010])[i], w, z, [640, 500, 390][i], c));
