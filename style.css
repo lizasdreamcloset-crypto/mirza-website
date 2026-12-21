@@ -552,7 +552,7 @@ body.sub .pageonly.current{display:block}
 .vhelp{margin:6px 0 0;color:var(--soft);font-size:14px}
 .vres:empty{display:none}
 .vres{display:flex;flex-direction:column;gap:12px}
-.vcard{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;border:1px solid transparent;background:linear-gradient(150deg,color-mix(in srgb,var(--goldBg) 12%,var(--card)),var(--card) 70%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 40%,var(--edgeLo)) border-box}
+.vcard{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;border:1px solid transparent;background:linear-gradient(150deg,color-mix(in srgb,var(--goldBg) 12%,var(--card)),var(--card) 70%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 40%,var(--edgeLo)) border-box}
 .vcard h3{font-size:22px}
 .vcard p{margin:4px 0 0;color:var(--soft);font-size:14px}
 .vnum{text-align:right;flex:none}
@@ -568,3 +568,22 @@ body.sub .pageonly.current{display:block}
   .navin{gap:12px}
 }
 @media(min-width:901px) and (max-width:1060px){.navin > .logo > span:last-child{display:none}}
+
+/* ===== ভোটার স্লিপ (সাদা-কালো) ===== */
+.vnum em{display:block;margin-top:4px;font:500 12px var(--ui);font-style:normal;color:var(--gold)}
+.vcard p + p{margin-top:0}
+.slipdlg{width:min(480px,calc(100% - 20px));padding:16px;border:0;border-radius:18px;background:var(--card);box-shadow:0 60px 120px rgb(0 0 0/.6)}
+.slipdlg::backdrop{background:rgb(5 4 3/.75);backdrop-filter:blur(6px)}
+.slip{background:#fff;color:#000;border:2px solid #000;outline:1px dashed #000;outline-offset:-8px;padding:22px 22px 16px;font-family:"Anek Bangla","Hind Siliguri",sans-serif}
+.slhead{text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:12px}
+.slhead b{display:block;font:700 24px "Anek Bangla",sans-serif}
+.slhead span{font:500 14px "Anek Bangla",sans-serif}
+.slno span{display:block;font:500 13px "Anek Bangla",sans-serif;color:#333}
+.slno b{font:700 38px/1.1 "Anek Bangla",sans-serif}
+.slip dl{margin:10px 0 0;display:flex;flex-direction:column;gap:4px}
+.slip dl div{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:15px;line-height:1.5}
+.slip dt{color:#444;font-weight:500}
+.slip dd{margin:0;font-weight:600;color:#000}
+.slfoot{margin:12px 0 0;padding-top:8px;border-top:1px solid #000;text-align:center;font-size:13px;color:#333}
+.slipacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.slipacts .btn{flex:1 1 120px;min-height:46px}

@@ -323,6 +323,62 @@
   {
     const vRes = $("vRes"), vBtn = $("vBtn");
     let ward = 0, counts = {};
+    let lastRows = [], slipBlob = null, slipUrl = "";
+    const ELECTION = L("১২নং চান্দ্রা ইউনিয়ন পরিষদ নির্বাচন", "12 No. Chandra Union Parishad Election");
+    const bnDate = (d) => { if (!d) return ""; const [y, m, dd] = String(d).split("-"); return `${num(+dd).padStart(2, L("০", "0"))}/${num(+m).padStart(2, L("০", "0"))}/${num(+y)}`; };
+    const slipFields = (v) => [
+      [L("নাম", "Name"), v.name], [L("পিতা", "Father"), v.father], [L("মাতা", "Mother"), v.mother],
+      [L("জন্মতারিখ", "Date of birth"), bnDate(v.dob)], [L("ভোটার নং", "Voter no."), v.voter_no ? (EN ? v.voter_no : num(v.voter_no)) : ""],
+      [L("ওয়ার্ড", "Ward"), wardName(ward)], [L("এলাকা", "Area"), v.center]
+    ].filter(([, x]) => x);
+    const openSlip = (v) => {
+      $("slip").innerHTML = `<div class="slhead"><b>${L("ভোটার স্লিপ", "Voter Slip")}</b><span>${ELECTION}</span></div>
+        <div class="slno"><span>${L("ক্রমিক নং", "Serial no.")}</span><b>${esc(v.slip_no)}</b></div>
+        <dl>${slipFields(v).map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
+        <p class="slfoot">${L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote.")}</p>`;
+      slipBlob = null; if (slipUrl) URL.revokeObjectURL(slipUrl); slipUrl = "";
+      drawSlip(v).then((blob) => { slipBlob = blob; slipUrl = URL.createObjectURL(blob); $("slipDl").href = slipUrl; });
+      $("slipDl").download = `voter-slip-${v.slip_no}.png`;
+      $("slipDlg").showModal();
+    };
+    async function drawSlip(v) {
+      const W = 1000, P = 60, ui = '"Anek Bangla","Hind Siliguri",sans-serif';
+      try { await document.fonts.load(`600 40px ${ui}`, v.name); } catch {}
+      const f = slipFields(v), rowH = 64, H = 330 + f.length * rowH + 110;
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+      g.strokeStyle = "#000"; g.lineWidth = 3; g.strokeRect(20, 20, W - 40, H - 40);
+      g.setLineDash([10, 8]); g.lineWidth = 1.5; g.strokeRect(34, 34, W - 68, H - 68); g.setLineDash([]);
+      g.fillStyle = "#000"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.font = `700 46px ${ui}`; g.fillText(L("ভোটার স্লিপ", "Voter Slip"), W / 2, 92);
+      g.font = `500 28px ${ui}`; g.fillText(ELECTION, W / 2, 142);
+      g.fillRect(P, 180, W - P * 2, 2);
+      g.textAlign = "left"; g.font = `500 26px ${ui}`; g.fillText(L("ক্রমিক নং", "Serial no."), P, 228);
+      g.font = `700 64px ${ui}`; g.fillText(v.slip_no, P, 282);
+      let y = 340;
+      f.forEach(([k, x]) => {
+        g.font = `500 28px ${ui}`; g.fillStyle = "#444"; g.fillText(k + ":", P, y);
+        g.fillStyle = "#000"; g.font = `600 32px ${ui}`;
+        let t = String(x); while (g.measureText(t).width > W - P * 2 - 230 && t.length > 4) t = t.slice(0, -2);
+        g.fillText(t === String(x) ? t : t + "…", P + 230, y); y += rowH;
+      });
+      g.fillRect(P, y - 20, W - P * 2, 1.5);
+      g.textAlign = "center"; g.font = `500 24px ${ui}`; g.fillStyle = "#333";
+      g.fillText(L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote."), W / 2, y + 30);
+      return new Promise((r) => c.toBlob(r, "image/png"));
+    }
+    $("vRes").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) openSlip(lastRows[+b.dataset.s]); });
+    $("slipClose").addEventListener("click", () => $("slipDlg").close());
+    $("slipDlg").addEventListener("click", (e) => { if (e.target === $("slipDlg")) $("slipDlg").close(); });
+    $("slipShare").addEventListener("click", async () => {
+      const blob = slipBlob || await new Promise((r) => setTimeout(() => r(slipBlob), 400));
+      if (!blob) return;
+      const file = new File([blob], $("slipDl").download, { type: "image/png" });
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: L("ভোটার স্লিপ", "Voter slip") }); return; }
+      } catch (err) { if (err && err.name === "AbortError") return; }
+      $("slipDl").click();
+    });
     const vSay = (m, k) => { $("vStatus").textContent = m; $("vStatus").className = "status " + (k || ""); };
     const MONTHS = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
       : ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
@@ -367,10 +423,11 @@
         if (!rows.length) { vSay(L("এই ওয়ার্ডে মিল পাওয়া যায়নি। নামের বানান বদলে বা জন্মতারিখ দিয়ে দেখুন।", "No match in this ward. Try another spelling or the date of birth."), "err"); return; }
         vSay(rows.length >= 30 ? L("প্রথম ৩০টি ফলাফল দেখানো হচ্ছে। আরও নির্দিষ্ট করতে পুরো নাম বা জন্মতারিখ দিন।", "Showing the first 30. Add the full name or date of birth to narrow it.")
           : L(`${num(rows.length)}টি ফলাফল`, `${rows.length} result${rows.length > 1 ? "s" : ""}`), "ok");
-        vRes.innerHTML = rows.map((v) => `<article class="vcard">
-          <div><h3>${esc(v.name)}</h3>${v.center ? `<p>${L("এলাকা", "Area")}: ${esc(v.center)}</p>` : ""}</div>
-          <div class="vnum"><span>${L("স্লিপ নম্বর", "Slip no.")}</span><b>${esc(v.slip_no)}</b></div>
-        </article>`).join("");
+        lastRows = rows;
+        vRes.innerHTML = rows.map((v, i) => `<button class="vcard" type="button" data-s="${i}">
+          <div><h3>${esc(v.name)}</h3>${v.father ? `<p>${L("পিতা", "Father")}: ${esc(v.father)}</p>` : ""}${v.mother ? `<p>${L("মাতা", "Mother")}: ${esc(v.mother)}</p>` : ""}</div>
+          <div class="vnum"><span>${L("ক্রমিক নং", "Serial no.")}</span><b>${esc(v.slip_no)}</b><em>${L("স্লিপ দেখুন →", "View slip →")}</em></div>
+        </button>`).join("");
         animate(vRes.children);
         if (innerWidth <= 900) vRes.scrollIntoView({ behavior: calm ? "instant" : "smooth", block: "start" });
       } catch { vSay(L("এখন খোঁজা গেল না। একটু পরে আবার চেষ্টা করুন।", "Could not search right now. Please try again later."), "err"); }

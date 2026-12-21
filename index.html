@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-0730">
+<link rel="stylesheet" href="style.css?v=20261221-0850">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 </head>
 <body>
@@ -225,6 +225,15 @@
   <div class="sresults" id="sResults" role="status"></div>
 </dialog>
 
+<dialog id="slipDlg" class="slipdlg" aria-label="ভোটার স্লিপ">
+  <div class="slip" id="slip"></div>
+  <div class="slipacts">
+    <button class="btn" id="slipShare" type="button" data-en="Share slip">স্লিপ শেয়ার করুন</button>
+    <a class="btn ghost" id="slipDl" download="voter-slip.png" href="#" data-en="Download">ডাউনলোড</a>
+    <button class="btn ghost" id="slipClose" type="button" data-en="Close">বন্ধ করুন</button>
+  </div>
+</dialog>
+
 <dialog id="imgDlg" class="imgdlg" aria-labelledby="imgTitle">
   <div class="rhead">
     <span class="rtype" id="imgTitle" data-en="Image card">ছবি-কার্ড</span>
@@ -239,8 +248,8 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-0730"></script>
-<script src="bd-map.js?v=20261221-0730"></script>
-<script src="app.js?v=20261221-0730"></script>
+<script src="config.js?v=20261221-0850"></script>
+<script src="bd-map.js?v=20261221-0850"></script>
+<script src="app.js?v=20261221-0850"></script>
 </body>
 </html>

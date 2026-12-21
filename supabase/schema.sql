@@ -57,11 +57,17 @@ create index if not exists voters_ward_name on public.voters (ward, name_norm);
 alter table public.voters enable row level security;
 -- ইচ্ছা করে কোনো policy দেওয়া হয়নি: anon বা অন্য কেউ টেবিল পড়তে/লিখতে পারবে না।
 
+-- ভোটার স্লিপের জন্য পিতা, মাতা আর ভোটার নম্বর
+alter table public.voters add column if not exists father text;
+alter table public.voters add column if not exists mother text;
+alter table public.voters add column if not exists voter_no text;
+
 drop function if exists public.find_voter_slip(text, date);
-create or replace function public.find_voter_slip(p_ward smallint, p_name text default null, p_dob date default null)
-  returns table (name text, slip_no text, center text)
+drop function if exists public.find_voter_slip(smallint, text, date);
+create function public.find_voter_slip(p_ward smallint, p_name text default null, p_dob date default null)
+  returns table (name text, slip_no text, center text, father text, mother text, voter_no text, dob date)
   language sql stable security definer set search_path = public as $$
-  select v.name, v.slip_no, v.center
+  select v.name, v.slip_no, v.center, v.father, v.mother, v.voter_no, v.dob
   from public.voters v
   where v.ward = p_ward
     and (p_name is not null or p_dob is not null)
