@@ -1,4 +1,5 @@
 -- Supabase → SQL Editor-এ পুরোটা একবার চালান।
+-- অ্যাডমিন প্যানেলের জন্য আলাদা ফাইল: supabase/admin.sql (এটার পরে চালান)।
 
 -- ১) লেখালেখি: কবিতা, গল্প, উক্তি
 create table if not exists public.writings (

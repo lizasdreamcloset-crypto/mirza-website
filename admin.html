@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অ্যাডমিন · মির্জা আল আমিন</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=20261221-1900">
+</head>
+<body>
+
+<!-- লগইন -->
+<main class="login" id="login" hidden>
+  <div class="lcard">
+    <img class="lavatar" src="images/avatar.jpg" alt="">
+    <div class="lbrand">Mirza Alamin</div>
+    <h1>অ্যাডমিন প্যানেল</h1>
+    <p class="muted">শুধু সাইটের মালিক ঢুকতে পারবেন।</p>
+    <form id="loginForm" novalidate>
+      <label for="lEmail">ইমেইল</label>
+      <input id="lEmail" type="email" autocomplete="username" required>
+      <label for="lPass">পাসওয়ার্ড</label>
+      <div class="pwrap"><input id="lPass" type="password" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="পাসওয়ার্ড দেখুন">👁</button></div>
+      <button class="btn gold wide" id="lBtn" type="submit">লগইন করুন</button>
+      <p class="lerr" id="lErr" role="alert"></p>
+    </form>
+    <a class="muted small back" href="./">← সাইটে ফিরে যান</a>
+  </div>
+</main>
+
+<!-- প্যানেল -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="sbrand"><img src="images/avatar.jpg" alt=""><div><b>Mirza Alamin</b><span>অ্যাডমিন প্যানেল</span></div></div>
+    <nav class="snav" id="nav">
+      <button data-v="home" class="on"><i>◈</i>ড্যাশবোর্ড</button>
+      <button data-v="writings"><i>✎</i>লেখা</button>
+      <button data-v="messages"><i>✉</i>বার্তা<em id="msgBadge" hidden></em></button>
+      <button data-v="profile"><i>☺</i>পরিচিতি</button>
+      <button data-v="career"><i>▤</i>চাকরি</button>
+      <button data-v="education"><i>✦</i>শিক্ষা</button>
+      <button data-v="travel"><i>⌖</i>ভ্রমণ</button>
+      <button data-v="photos"><i>▣</i>ছবি</button>
+    </nav>
+    <div class="sfoot">
+      <a class="btn ghost wide" href="./" target="_blank" rel="noopener">সাইট দেখুন ↗</a>
+      <button class="btn ghost wide" id="logout">লগআউট</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div><span class="kicker" id="vKicker">ড্যাশবোর্ড</span><h2 id="vTitle">স্বাগতম</h2></div>
+      <div class="tacts">
+        <a class="ibtn" href="./" target="_blank" rel="noopener" aria-label="সাইট দেখুন">↗</a>
+        <button class="ibtn" id="logout2" aria-label="লগআউট">⏻</button>
+      </div>
+    </header>
+
+    <!-- ড্যাশবোর্ড -->
+    <section class="view" id="v-home">
+      <div class="stats" id="stats"></div>
+      <div class="quick">
+        <button class="qbtn" data-new="poem"><b>＋</b>নতুন কবিতা</button>
+        <button class="qbtn" data-new="story"><b>＋</b>নতুন গল্প</button>
+        <button class="qbtn" data-new="quote"><b>＋</b>নতুন উক্তি</button>
+        <button class="qbtn" data-go="photos"><b>＋</b>ছবি যোগ</button>
+      </div>
+      <div class="card">
+        <div class="chead"><h3>সাম্প্রতিক বার্তা</h3><button class="link" data-go="messages">সব দেখুন →</button></div>
+        <div id="recentMsgs"></div>
+      </div>
+    </section>
+
+    <!-- লেখা -->
+    <section class="view" id="v-writings" hidden>
+      <div class="bar">
+        <div class="chips" id="wFilter">
+          <button data-t="all" class="on">সব</button><button data-t="poem">কবিতা</button><button data-t="story">গল্প</button><button data-t="quote">উক্তি</button>
+        </div>
+        <input class="search" id="wSearch" type="search" placeholder="খুঁজুন…">
+        <button class="btn gold" id="wNew">＋ নতুন লেখা</button>
+      </div>
+      <p class="note" id="wNote" hidden>এখনো কোনো লেখা যোগ হয়নি, তাই সাইটে নমুনা লেখা দেখাচ্ছে। প্রথম লেখা যোগ করলেই নমুনাগুলো সরে যাবে।</p>
+      <div class="wlist" id="wList"></div>
+    </section>
+
+    <!-- বার্তা -->
+    <section class="view" id="v-messages" hidden>
+      <div class="mlist" id="mList"></div>
+    </section>
+
+    <!-- পরিচিতি -->
+    <section class="view" id="v-profile" hidden>
+      <form class="card form" id="pForm">
+        <label for="pTag">ট্যাগলাইন (নামের নিচের ছোট লাইন)</label><input id="pTag">
+        <label for="pIntro">পরিচিতি</label><textarea id="pIntro" rows="4"></textarea>
+        <label for="pEmail">যোগাযোগের ইমেইল</label><input id="pEmail" type="email">
+        <label for="pWa">হোয়াটসঅ্যাপ নম্বর (দেশের কোডসহ, যেমন 8801XXXXXXXXX)</label><input id="pWa" inputmode="numeric">
+        <label for="pFb">ফেসবুক লিংক</label><input id="pFb" type="url">
+        <div class="factions"><button class="btn gold" type="submit">সংরক্ষণ করুন</button></div>
+      </form>
+    </section>
+
+    <!-- চাকরি / শিক্ষা -->
+    <section class="view" id="v-career" hidden><div id="careerEd"></div></section>
+    <section class="view" id="v-education" hidden><div id="eduEd"></div></section>
+
+    <!-- ভ্রমণ -->
+    <section class="view" id="v-travel" hidden>
+      <div class="tgrid">
+        <div class="card">
+          <p class="muted small">মানচিত্রে জেলায় চাপ দিলে ঘোরা/না-ঘোরা বদলাবে।</p>
+          <svg class="amap" id="aMap" viewBox="0 0 600 760" role="img" aria-label="বাংলাদেশের মানচিত্র"></svg>
+        </div>
+        <div class="card">
+          <div class="tsum" id="tSum"></div>
+          <input class="search" id="tSearch" type="search" placeholder="জেলার নাম খুঁজুন…">
+          <div class="dchips" id="dChips"></div>
+          <div class="factions"><button class="btn gold" id="tSave">সংরক্ষণ করুন</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ছবি -->
+    <section class="view" id="v-photos" hidden>
+      <div class="card">
+        <div class="chead"><h3>হোমপেজের স্লাইডের ছবি</h3>
+          <label class="btn gold upl">＋ ছবি আপলোড<input id="pUp" type="file" accept="image/*" multiple hidden></label></div>
+        <p class="muted small">ক্রম বদলাতে ← → চাপুন। বদলের পর "সংরক্ষণ করুন" চাপতে ভুলবেন না।</p>
+        <div class="pgrid" id="pGrid"></div>
+        <div class="factions"><button class="btn gold" id="phSave">সংরক্ষণ করুন</button></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bnav" id="bnav">
+    <button data-v="home" class="on"><i>◈</i>হোম</button>
+    <button data-v="writings"><i>✎</i>লেখা</button>
+    <button data-v="messages"><i>✉</i>বার্তা<em id="msgBadge2" hidden></em></button>
+    <button data-v="photos"><i>▣</i>ছবি</button>
+    <button data-v="more"><i>☰</i>আরও</button>
+  </nav>
+</div>
+
+<!-- আরও মেনু (মোবাইল) -->
+<dialog class="sheet" id="moreDlg">
+  <div class="sgrip"></div>
+  <div class="mgrid">
+    <button data-v="profile"><i>☺</i>পরিচিতি</button>
+    <button data-v="career"><i>▤</i>চাকরি</button>
+    <button data-v="education"><i>✦</i>শিক্ষা</button>
+    <button data-v="travel"><i>⌖</i>ভ্রমণ</button>
+    <a href="./" target="_blank" rel="noopener"><i>↗</i>সাইট দেখুন</a>
+    <button id="logout3"><i>⏻</i>লগআউট</button>
+  </div>
+</dialog>
+
+<!-- লেখা সম্পাদনা -->
+<dialog class="sheet big" id="wDlg">
+  <form id="wForm" novalidate>
+    <div class="dhead"><h3 id="wDlgTitle">নতুন লেখা</h3><button type="button" class="ibtn" id="wClose" aria-label="বন্ধ">✕</button></div>
+    <div class="seg" id="wType">
+      <button type="button" data-t="poem">কবিতা</button><button type="button" data-t="story">গল্প</button><button type="button" data-t="quote">উক্তি</button>
+    </div>
+    <label for="wTitle">শিরোনাম <span class="muted" id="wTitleHint"></span></label><input id="wTitle">
+    <label for="wBody">লেখা</label><textarea id="wBody" rows="10" required></textarea>
+    <div class="row2">
+      <div><label for="wDate">সাল / তারিখ</label><input id="wDate" placeholder="যেমন: ২০২৬"></div>
+      <div><label>সাইটে দেখাবে?</label><label class="switch"><input type="checkbox" id="wPub" checked><span></span><b id="wPubTxt">হ্যাঁ, প্রকাশিত</b></label></div>
+    </div>
+    <details class="endet"><summary>ইংরেজি সংস্করণ (ঐচ্ছিক)</summary>
+      <label for="wTitleEn">English title</label><input id="wTitleEn">
+      <label for="wBodyEn">English text</label><textarea id="wBodyEn" rows="5"></textarea>
+    </details>
+    <p class="lerr" id="wErr" role="alert"></p>
+    <div class="factions"><button type="button" class="btn danger" id="wDel" hidden>মুছে ফেলুন</button><button class="btn gold" type="submit" id="wSave">সংরক্ষণ করুন</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js?v=20261221-1900"></script>
+<script src="bd-map.js?v=20261221-1900"></script>
+<script src="admin.js?v=20261221-1900"></script>
+</body>
+</html>

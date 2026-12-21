@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-1750">
+<link rel="stylesheet" href="style.css?v=20261221-1900">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 </head>
 <body>
@@ -259,8 +259,28 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-1750"></script>
-<script src="bd-map.js?v=20261221-1750"></script>
-<script src="app.js?v=20261221-1750"></script>
+<script src="config.js?v=20261221-1900"></script>
+<script src="bd-map.js?v=20261221-1900"></script>
+<script>
+// অ্যাডমিন প্যানেলে বদলানো তথ্য (site_settings) আগে এনে তারপর সাইট চালু হয়
+(function () {
+  var S = window.SITE || {}, done = false;
+  function go() { if (done) return; done = true; var s = document.createElement("script"); s.src = "app.js?v=20261221-1900"; document.body.appendChild(s); }
+  if (!S.supabaseUrl || !S.supabaseAnonKey) return go();
+  var t = setTimeout(go, 2500);
+  fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=key,value", { headers: { apikey: S.supabaseAnonKey } })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (rows) {
+      if (done || !Array.isArray(rows)) return;
+      rows.forEach(function (r) {
+        var k = r.key, v = r.value;
+        if (k === "profile" && v && typeof v === "object") { Object.keys(v).forEach(function (p) { if (v[p] !== "" && v[p] != null) S[p] = v[p]; }); if (S.en) { delete S.en.tagline; delete S.en.intro; } }
+        else if (["career", "education", "visited", "photos", "travels", "socials"].indexOf(k) >= 0 && Array.isArray(v)) { S[k] = v; if (S.en) delete S.en[k]; }
+      });
+    })
+    .catch(function () {})
+    .then(function () { clearTimeout(t); go(); });
+})();
+</script>
 </body>
 </html>

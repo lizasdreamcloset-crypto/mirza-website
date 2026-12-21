@@ -1,0 +1,212 @@
+/* অ্যাডমিন প্যানেল: সাইটের মতো ডার্ক-গোল্ড ডিজাইন */
+:root{color-scheme:dark;--bg:#0b0a09;--bg2:#11100e;--card:#151412;--card2:#1c1a17;--ink:#eee8dd;--soft:#a39a8d;--line:#2a2722;
+--gold:#c9a96a;--goldHi:#e3c98f;--onGold:#0e0c09;--red:#e06c5a;--green:#7fb38a;
+--serif:"Tiro Bangla","Hind Siliguri",Georgia,serif;--ui:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Hind Siliguri",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgba(201,169,106,.12),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(201,169,106,.07),transparent 60%);z-index:-1}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--gold)}
+.muted{color:var(--soft)}.small{font-size:14px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.25}
+
+/* বাটন */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:11px 20px;font:600 15px var(--ui);cursor:pointer;text-decoration:none;color:var(--ink);transition:transform .15s,background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(135deg,var(--goldHi),var(--gold));color:var(--onGold);border-color:transparent;box-shadow:0 8px 24px -10px rgba(201,169,106,.7)}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.danger{background:transparent;color:var(--red);border-color:rgba(224,108,90,.45)}
+.btn.danger.sure{background:var(--red);color:#fff}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.6;pointer-events:none}
+.ibtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;cursor:pointer;text-decoration:none;color:var(--ink);font-size:17px;flex:none}
+.ibtn:hover{border-color:var(--gold);color:var(--gold)}
+.link{background:none;border:0;color:var(--gold);font:600 14px var(--ui);cursor:pointer;padding:4px}
+
+/* ফর্ম */
+label{display:block;font:600 14px var(--ui);color:var(--gold);margin:16px 0 7px}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,106,.18)}
+.lerr{color:var(--red);min-height:1.2em;margin:12px 0 0;font-size:14px}
+.factions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+
+/* লগইন */
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
+.lcard{width:min(420px,100%);background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,rgba(201,169,106,.7),rgba(201,169,106,.05) 45%,rgba(201,169,106,.4)) border-box;border:1px solid transparent;border-radius:26px;padding:34px 28px 26px;text-align:center;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.lcard form{text-align:left;margin-top:10px}
+.lavatar{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--gold);padding:3px;background:var(--bg)}
+.lbrand{font:italic 500 26px "Cormorant Garamond",serif;color:var(--gold);margin-top:10px}
+.lcard h1{font-size:30px;margin:4px 0 6px}
+.lcard .btn{margin-top:22px}
+.pwrap{position:relative}.pwrap input{padding-right:48px!important}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:18px;opacity:.7;padding:8px}
+.back{display:inline-block;margin-top:18px;text-decoration:none}
+
+/* লেআউট */
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:rgba(17,16,14,.7);backdrop-filter:blur(10px);padding:22px 16px;display:flex;flex-direction:column;gap:18px}
+.sbrand{display:flex;gap:12px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid var(--line)}
+.sbrand img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top;border:1.5px solid var(--gold)}
+.sbrand b{display:block;font:italic 500 21px "Cormorant Garamond",serif;color:var(--gold);line-height:1.1}
+.sbrand span{font:500 13px var(--ui);color:var(--soft)}
+.snav{display:flex;flex-direction:column;gap:4px;flex:1;overflow:auto}
+.snav button{display:flex;align-items:center;gap:12px;background:none;border:0;border-radius:12px;padding:11px 14px;font:500 16px var(--ui);color:var(--soft);cursor:pointer;text-align:left;position:relative;transition:background .2s,color .2s}
+.snav button i{font-style:normal;width:22px;text-align:center;color:var(--gold);opacity:.8}
+.snav button:hover{background:var(--card);color:var(--ink)}
+.snav button.on{background:linear-gradient(90deg,rgba(201,169,106,.18),rgba(201,169,106,.03));color:var(--ink)}
+.snav button.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--gold)}
+.snav em,.bnav em{font-style:normal;margin-left:auto;background:var(--gold);color:var(--onGold);font:700 12px var(--ui);border-radius:999px;padding:1px 8px}
+.sfoot{display:flex;flex-direction:column;gap:8px}
+.main{padding:28px clamp(16px,4vw,44px) 110px;max-width:1100px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:24px}
+.kicker{font:600 12px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.top h2{font-size:clamp(28px,5vw,40px);margin-top:4px}
+.tacts{display:none;gap:8px}
+.bnav{display:none}
+
+.card{background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(160deg,rgba(201,169,106,.45),rgba(201,169,106,.04) 40%,rgba(201,169,106,.2)) border-box;border:1px solid transparent;border-radius:var(--r);padding:22px;margin-bottom:18px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.chead h3{font-size:22px}
+.note{background:rgba(201,169,106,.08);border:1px dashed rgba(201,169,106,.4);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--soft)}
+
+/* ড্যাশবোর্ড */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+.stat:hover{border-color:var(--gold);transform:translateY(-2px)}
+.stat b{display:block;font:700 34px var(--ui);color:var(--ink);line-height:1.1}
+.stat span{font:500 14px var(--ui);color:var(--soft)}
+.stat i{position:absolute;right:14px;top:12px;font-style:normal;font-size:22px;color:var(--gold);opacity:.55}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.qbtn{background:var(--card2);border:1px dashed rgba(201,169,106,.45);border-radius:16px;padding:16px 12px;cursor:pointer;font:600 15px var(--ui);display:flex;flex-direction:column;align-items:center;gap:4px;transition:background .2s,border-color .2s}
+.qbtn b{color:var(--gold);font-size:22px;line-height:1}
+.qbtn:hover{background:rgba(201,169,106,.1);border-style:solid}
+
+/* লেখার তালিকা */
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar .search{flex:1 1 180px;width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font:500 14px var(--ui);cursor:pointer;color:var(--soft)}
+.chips button.on{background:var(--gold);color:var(--onGold);border-color:var(--gold)}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.witem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+.witem:hover{border-color:var(--gold);transform:translateY(-2px)}
+.witem .wt{display:flex;gap:8px;align-items:center;font:600 12px var(--ui);color:var(--gold);letter-spacing:.05em}
+.witem .wt .off{color:var(--red);border:1px solid rgba(224,108,90,.4);border-radius:999px;padding:0 8px}
+.witem h4{font:400 20px var(--serif);margin:0}
+.witem p{margin:0;color:var(--soft);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.empty{color:var(--soft);text-align:center;padding:40px 10px;border:1px dashed var(--line);border-radius:var(--r);grid-column:1/-1}
+
+/* বার্তা */
+.mlist{display:flex;flex-direction:column;gap:12px}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.msg .mh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.msg .mh b{font:600 17px var(--ui)}
+.msg .mh time{font-size:13px;color:var(--soft)}
+.msg .me{font-size:14px;color:var(--gold);word-break:break-all}
+.msg p{margin:10px 0 12px;white-space:pre-wrap}
+.msg .ma{display:flex;gap:8px;flex-wrap:wrap}
+.msg .ma .btn{padding:8px 16px;font-size:14px}
+.rmsg{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.rmsg:first-child{border-top:0}
+.rmsg b{font:600 15px var(--ui)}.rmsg span{color:var(--soft);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* তালিকা সম্পাদক (চাকরি/শিক্ষা) */
+.litem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;margin-bottom:14px;position:relative}
+.litem .lh{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.litem .lh b{font:700 14px var(--ui);color:var(--gold)}
+.litem .lh .acts{display:flex;gap:6px}
+.litem .lh .acts button{width:34px;height:34px;font-size:14px}
+.litem label{margin-top:12px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fgrid .full{grid-column:1/-1}
+.logoprev{display:flex;gap:10px;align-items:center;margin-top:8px}
+.logoprev img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.addrow{width:100%;border:1px dashed rgba(201,169,106,.5);background:transparent;border-radius:var(--r);padding:16px;font:600 15px var(--ui);color:var(--gold);cursor:pointer}
+.addrow:hover{background:rgba(201,169,106,.07)}
+.savebar{position:sticky;bottom:16px;display:flex;justify-content:flex-end;margin-top:16px;z-index:5}
+
+/* ভ্রমণ */
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.amap{width:100%;height:auto;display:block;max-height:70vh}
+.amap path{fill:#2b2823;stroke:var(--bg);stroke-width:.8;cursor:pointer;transition:fill .2s}
+.amap path.v{fill:var(--gold)}
+.amap path:hover{fill:#5a4f3c}.amap path.v:hover{fill:var(--goldHi)}
+.tsum{display:flex;gap:16px;align-items:baseline;margin-bottom:12px}
+.tsum b{font:700 38px var(--ui);color:var(--gold)}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:46vh;overflow:auto;padding:2px}
+.dchips button{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:500 14px var(--ui);cursor:pointer;color:var(--soft)}
+.dchips button.v{background:rgba(201,169,106,.16);border-color:var(--gold);color:var(--ink)}
+.dchips button.v::before{content:"✓ ";color:var(--gold)}
+
+/* ছবি */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.ph{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .n{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:var(--gold);font:700 12px var(--ui);border-radius:999px;padding:2px 9px}
+.ph .pa{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:4px;padding:8px;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.ph .pa button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:14px;backdrop-filter:blur(6px)}
+.ph .pa button.del{background:rgba(224,108,90,.85)}
+.ph.up{display:grid;place-items:center;color:var(--soft);font:500 14px var(--ui)}
+.upl{cursor:pointer}
+
+/* ডায়ালগ / শিট */
+.sheet{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
+.sheet::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.sheet>form,.sheet>.mgrid{background:var(--card);border:1px solid rgba(201,169,106,.35);border-radius:24px;padding:22px;width:min(640px,94vw);max-height:90vh;overflow:auto}
+.sheet[open]{animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(20px)}}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.dhead h3{font-size:26px}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:10px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font:600 15px var(--ui);cursor:pointer;color:var(--soft)}
+.seg button.on{background:var(--gold);color:var(--onGold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.switch{display:flex!important;align-items:center;gap:10px;cursor:pointer;color:var(--ink)!important;font-weight:500!important;margin-top:4px!important;min-height:46px}
+.switch input{display:none}
+.switch span{width:46px;height:26px;border-radius:999px;background:#3a362f;position:relative;transition:background .2s;flex:none}
+.switch span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked+span{background:var(--gold)}
+.switch input:checked+span::after{transform:translateX(20px)}
+.switch b{font:500 14px var(--ui)}
+.endet{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.endet summary{cursor:pointer;font:600 14px var(--ui);color:var(--soft)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mgrid button,.mgrid a{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 14px var(--ui);cursor:pointer;color:var(--ink);text-decoration:none}
+.mgrid i{font-style:normal;color:var(--gold);font-size:22px}
+.sgrip{display:none}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--card2);border:1px solid var(--gold);color:var(--ink);padding:12px 22px;border-radius:999px;font:500 15px var(--ui);opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:50;box-shadow:0 20px 50px -20px #000;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:var(--red)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading{color:var(--soft);padding:30px;text-align:center}
+
+/* মোবাইল */
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .tacts{display:flex}
+  .main{padding:20px 16px 110px}
+  .top{position:sticky;top:0;z-index:6;background:rgba(11,10,9,.88);backdrop-filter:blur(12px);margin:-20px -16px 18px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+  .top h2{font-size:26px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:20;background:rgba(21,20,18,.92);backdrop-filter:blur(14px);border:1px solid rgba(201,169,106,.3);border-radius:22px;padding:6px;box-shadow:0 20px 50px -15px #000}
+  .bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;font:500 12px var(--ui);color:var(--soft);padding:7px 2px;border-radius:16px;cursor:pointer;position:relative}
+  .bnav button i{font-style:normal;font-size:19px;line-height:1.2}
+  .bnav button.on{color:var(--onGold);background:linear-gradient(135deg,var(--goldHi),var(--gold))}
+  .bnav em{position:absolute;top:2px;right:14%;margin:0;font-size:10px;padding:0 6px}
+  .stats,.quick{grid-template-columns:1fr 1fr}
+  .tgrid{grid-template-columns:1fr}
+  .fgrid,.row2{grid-template-columns:1fr}
+  .sheet.big{margin:auto 0 0;width:100%}
+  .sheet.big>form{width:100vw;border-radius:24px 24px 0 0;max-height:94vh;border-bottom:0;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  #moreDlg{margin:auto 0 0;width:100%}
+  #moreDlg>.mgrid{width:100vw;border-radius:24px 24px 0 0;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .sgrip{display:block;width:44px;height:5px;border-radius:5px;background:var(--line);margin:10px auto -14px;position:relative;z-index:1}
+  .bar .btn.gold{width:100%}
+  .savebar{bottom:96px}
+  .toast{bottom:100px}
+}
