@@ -433,16 +433,16 @@ form{border:1px solid transparent;background:linear-gradient(165deg,color-mix(in
     opacity:1;visibility:hidden;transform:none;clip-path:circle(0 at calc(100% - 48px) 38px);
     transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
   .links.open{visibility:visible;clip-path:circle(160% at calc(100% - 48px) 38px);transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s}
-  .links a:not(.btn){counter-increment:mi;display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);
-    font:400 clamp(32px,9vw,46px)/1.15 var(--serif);color:var(--ink);text-decoration:none;
+  .links a:not(.btn){counter-increment:mi;display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);
+    font:400 clamp(24px,6.4vw,32px)/1.2 var(--serif);color:var(--ink);text-decoration:none;
     opacity:0;transform:translateY(28px);transition:opacity .5s,transform .6s var(--ease),color .25s}
   .links a:not(.btn)::before{content:"০" counter(mi,bengali);font:500 13px var(--ui);color:var(--gold);min-width:24px}
-  .links a:not(.btn)::after{content:"→";position:static;width:auto;height:auto;background:none;transform:none;margin-left:auto;font:400 22px var(--ui);color:var(--soft);transition:transform .3s,color .3s}
+  .links a:not(.btn)::after{content:"→";position:static;width:auto;height:auto;background:none;transform:none;margin-left:auto;font:400 18px var(--ui);color:var(--soft);transition:transform .3s,color .3s}
   .links a:not(.btn):active,.links a[aria-current]{color:var(--gold)}
   .links a[aria-current]::after{color:var(--gold)}
   .links a:not(.btn):hover::after{transform:translateX(4px)}
   .links a:first-child{border-top:1px solid var(--line)}
-  .links .btn{margin:30px 0 0;min-height:56px;font-size:18px;opacity:0;transform:translateY(28px);transition:opacity .5s,transform .6s var(--ease)}
+  .links .btn{margin:26px 0 0;min-height:50px;font-size:16px;opacity:0;transform:translateY(28px);transition:opacity .5s,transform .6s var(--ease)}
   .mfoot{display:block;margin-top:auto;padding-top:34px;opacity:0;transition:opacity .6s}
   .mfoot p{margin:0 0 12px;font:500 14px var(--ui);color:var(--soft)}
   .msoc{display:flex;gap:12px}
