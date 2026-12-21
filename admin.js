@@ -296,7 +296,7 @@
   const toBlob = (c, q) => new Promise((ok) => c.toBlob(ok, "image/jpeg", q));
   function scaled(im, max) { const s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)); const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c; }
   async function put(path, blob) {
-    const r = await fetch(`${URL0}/storage/v1/object/photos/${path}`, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + await token(), "Content-Type": "image/jpeg", "x-upsert": "true" }, body: blob });
+    const r = await fetch(`${URL0}/storage/v1/object/photos/${path}`, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + await token(), "Content-Type": "image/jpeg" }, body: blob });
     if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || j.error || r.status); }
   }
   async function upload(file, max, withBg) {
