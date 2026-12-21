@@ -48,7 +48,7 @@ window.SITE = {
     { degree: "অনার্স, রাষ্ট্রবিজ্ঞান বিভাগ", where: "ফরক্কাবাদ ডিগ্রি কলেজ", when: "শিক্ষাবর্ষ ২০১৯–২০২০", result: "" },
     { degree: "এইচএসসি (HSC)", where: "ফরক্কাবাদ ডিগ্রি কলেজ", when: "২০১৯", group: "মানবিক বিভাগ", result: "" },
     { degree: "এসএসসি (SSC)", where: "চান্দ্রা বাজার ইয়াকুব আলী স্মারক উচ্চ বিদ্যালয়", when: "২০১৭", group: "মানবিক বিভাগ", result: "" },
-    { degree: "জেএসসি (JSC)", where: "চান্দ্রা বাজার ইয়াকুব আলী স্মারক উচ্চ বিদ্যালয়", when: "২০১৫", result: "" },
+    { degree: "জেএসসি (JSC)", where: "চান্দ্রা বাজার ইয়াকুব আলী স্মারক উচ্চ বিদ্যালয়", when: "২০১৪", result: "" },
     { degree: "পিএসসি (PSC)", where: "১০২ নং আখনের হাট সরকারি প্রাথমিক বিদ্যালয়", when: "২০১১", result: "" }
   ],
 
@@ -64,7 +64,7 @@ window.SITE = {
       { degree: "Honours, Political Science", where: "Faraqqabad Degree College", when: "Session 2019–2020" },
       { degree: "HSC", where: "Faraqqabad Degree College", when: "2019", group: "Humanities" },
       { degree: "SSC", where: "Chandra Bazar Yakub Ali Smarak High School", when: "2017", group: "Humanities" },
-      { degree: "JSC", where: "Chandra Bazar Yakub Ali Smarak High School", when: "2015" },
+      { degree: "JSC", where: "Chandra Bazar Yakub Ali Smarak High School", when: "2014" },
       { degree: "PSC", where: "No. 102 Akhoner Hat Government Primary School", when: "2011" }
     ]
   },
