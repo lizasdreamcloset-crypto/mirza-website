@@ -77,13 +77,13 @@
   }
 
   // ---- নেভিগেশন ----
-  const VIEWS = { home: ["ড্যাশবোর্ড", "স্বাগতম, মির্জা"], writings: ["কন্টেন্ট", "লেখা"], messages: ["ইনবক্স", "বার্তা"], profile: ["সাইট", "পরিচিতি"], career: ["জীবন", "চাকরি"], education: ["জীবন", "শিক্ষা"], travel: ["আমার ভ্রমণ", "ভ্রমণ"], photos: ["হোমপেজ", "ছবি"] };
+  const VIEWS = { home: ["ড্যাশবোর্ড", "স্বাগতম, মির্জা"], writings: ["কন্টেন্ট", "লেখা"], messages: ["ইনবক্স", "বার্তা"], profile: ["সাইট", "পরিচিতি"], career: ["জীবন", "চাকরি"], education: ["জীবন", "শিক্ষা"], travel: ["আমার ভ্রমণ", "ভ্রমণ"], photos: ["হোমপেজ", "ছবি"], frames: ["ভোটার স্লিপ পেজ", "ফ্রেম"] };
   function go(v) {
     if (v === "more") { $("moreDlg").showModal(); return; }
     if (!VIEWS[v]) v = "home";
     if ($("moreDlg").open) $("moreDlg").close();
     document.querySelectorAll(".view").forEach((s) => s.hidden = s.id !== "v-" + v);
-    document.querySelectorAll("[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === v || (b.dataset.v === "more" && ["profile", "career", "education", "travel"].includes(v))));
+    document.querySelectorAll("[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === v || (b.dataset.v === "more" && ["profile", "career", "education", "travel", "frames"].includes(v))));
     [$("vKicker").textContent, $("vTitle").textContent] = VIEWS[v];
     history.replaceState(null, "", "#" + v);
     scrollTo({ top: 0 });
@@ -94,7 +94,7 @@
   });
   $("moreDlg").addEventListener("click", (e) => { if (e.target === $("moreDlg")) $("moreDlg").close(); });
 
-  function renderAll() { renderHome(); renderW(); renderM(); renderProfile(); renderElection(); careerEd.render(); eduEd.render(); renderTravel(); renderPhotos(); }
+  function renderAll() { renderHome(); renderW(); renderM(); renderProfile(); renderElection(); careerEd.render(); eduEd.render(); renderTravel(); renderPhotos(); renderFrames(); }
 
   // ---- ড্যাশবোর্ড ----
   function renderHome() {
@@ -202,6 +202,31 @@
     const v = $("eAt").value, election = { at: v ? v + ":00+06:00" : "", hours: Math.max(1, Math.min(24, +$("eHrs").value || 8)) };
     try { await setting("election", election); settings.election = election; toast(v ? "নির্বাচনের সময় সংরক্ষণ হয়েছে ✓" : "সময় মুছে দেওয়া হয়েছে"); }
     catch (err) { toast("সংরক্ষণ হয়নি: " + err.message, 1); }
+  });
+
+  // ---- ফ্রেম চালু/বন্ধ ---- settings.frames = { support, vote, off: [বন্ধ করা ভোটের ফ্রেমের id] }
+  const frames = () => ({ support: true, vote: true, off: [], ...(settings.frames || {}) });
+  $("fGrid").innerHTML = window.VOTE_FRAMES.map((f) => `<div class="fitem" data-id="${f.id}"><canvas width="360" height="360" role="img" aria-label="${f.name}"></canvas><h4>${f.name}</h4>
+    <label class="switch"><input type="checkbox" aria-label="${f.name}"><span></span><b></b></label></div>`).join("");
+  const paintFrames = () => $("fGrid").querySelectorAll(".fitem").forEach((el) => {
+    const g = el.querySelector("canvas").getContext("2d"); g.setTransform(1 / 3, 0, 0, 1 / 3, 0, 0);
+    window.VOTE_FRAMES.find((f) => f.id === el.dataset.id).draw(g, { name: "", note: "আমার ভোট, আমার অধিকার", area: "১২ নং চান্দ্রা ইউনিয়ন" });
+  });
+  function renderFrames() {
+    const f = frames(), put = (i, on) => { i.checked = on; i.parentNode.querySelector("b").textContent = on ? "চালু" : "বন্ধ"; };
+    put($("fSupport"), f.support); put($("fVote"), f.vote);
+    $("fGrid").classList.toggle("dim", !f.vote);
+    $("fGrid").querySelectorAll(".fitem").forEach((el) => { const on = !f.off.includes(el.dataset.id); el.classList.toggle("isoff", !on); const i = el.querySelector("input"); put(i, on); i.disabled = !f.vote; });
+    Promise.all([500, 600, 700, 800].map((w) => document.fonts.load(`${w} 40px "Anek Bangla"`, "আমি ভোট"))).catch(() => {}).then(paintFrames);
+  }
+  $("v-frames").addEventListener("change", async (e) => {
+    const f = frames(), on = e.target.checked, id = e.target.closest(".fitem")?.dataset.id;
+    if (e.target.id === "fSupport") f.support = on; else if (e.target.id === "fVote") f.vote = on;
+    else f.off = on ? f.off.filter((x) => x !== id) : [...f.off, id];
+    const all = $("v-frames").querySelectorAll("input"); all.forEach((i) => i.disabled = true);
+    try { await setting("frames", f); settings.frames = f; toast(on ? "চালু হয়েছে ✓" : "বন্ধ হয়েছে ✓"); }
+    catch (err) { toast("সংরক্ষণ হয়নি: " + err.message, 1); }
+    all.forEach((i) => i.disabled = false); renderFrames();
   });
 
   // ---- তালিকা সম্পাদক (চাকরি ও শিক্ষা) ----

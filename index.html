@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222-0105">
+<link rel="stylesheet" href="style.css?v=20261222-0230">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -161,6 +161,11 @@
         <button class="btn" id="sfOpen" type="button" data-en="Make your frame">ফ্রেম বানান</button>
       </div>
     </div>
+    <div class="vfcard" id="vfCard" hidden>
+      <h3 data-en="I have voted">আমি ভোট দিয়েছি</h3>
+      <p data-en="Pick a design, add your photo and share it.">পছন্দের ডিজাইনে চাপ দিন, নিজের ছবি বসান, শেয়ার করুন।</p>
+      <div class="vfgrid" id="vfGrid"></div>
+    </div>
     <div class="cdown" id="cdown" aria-live="off">
       <div class="cdtop"><span class="cdkick" data-en="Election countdown">নির্বাচনের বাকি</span><span class="cddate" id="cdDate"></span></div>
       <div class="cdgrid" id="cdGrid">
@@ -273,8 +278,8 @@
     </button>
   </div>
   <div class="sfedit" id="sfEdit">
-    <div class="sfstage"><canvas id="sfCanvas" width="1080" height="1080" role="img" aria-label="আপনার ফ্রেম" data-en-label="Your frame"></canvas></div>
-    <form id="sfForm" novalidate>
+    <div class="sfstage"><canvas id="sfCanvas" class="sfcanvas" width="1080" height="1080" role="img" aria-label="আপনার ফ্রেম" data-en-label="Your frame"></canvas></div>
+    <form id="sfForm" class="sfform" novalidate>
       <label class="btn gold sffile"><span data-l="me" data-en="Add your photo">আপনার ছবি দিন</span><input type="file" accept="image/*" data-k="me" aria-label="আপনার ছবি দিন" data-en-label="Add your photo"></label>
       <div id="sfAdjust" hidden>
         <div class="sfpills" id="sfTabs">
@@ -283,7 +288,7 @@
           <button type="button" data-t="sym" data-en="Symbol">মার্কা</button>
         </div>
         <label for="sfZoom" data-en="Resize">ছোট-বড় করুন</label>
-        <input id="sfZoom" type="range" min="0.5" max="4" step="0.01" value="1">
+        <input id="sfZoom" class="sfzoom" type="range" min="0.5" max="4" step="0.01" value="1">
         <div class="sfmove" id="sfMove">
           <button type="button" data-m="up" aria-label="উপরে" data-en-label="Up">↑</button><button type="button" data-m="down" aria-label="নিচে" data-en-label="Down">↓</button><button type="button" data-m="left" aria-label="বামে" data-en-label="Left">←</button><button type="button" data-m="right" aria-label="ডানে" data-en-label="Right">→</button><button type="button" data-m="out" aria-label="ছোট" data-en-label="Smaller">−</button><button type="button" data-m="in" aria-label="বড়" data-en-label="Larger">+</button>
           <button type="button" class="wide" data-m="reset" data-en="Reset">আগের মতো করুন</button>
@@ -328,6 +333,52 @@
   </div>
 </dialog>
 
+<dialog id="vfDlg" class="sfdlg" aria-labelledby="vfTitle">
+  <div class="rhead">
+    <h3 id="vfTitle" data-en="I have voted">আমি ভোট দিয়েছি</h3>
+    <button class="close" id="vfClose" type="button" aria-label="বন্ধ করুন" data-en-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sfedit" id="vfEdit">
+    <div class="sfstage"><canvas id="vfCanvas" class="sfcanvas" width="1080" height="1080" role="img" aria-label="আপনার ফ্রেম" data-en-label="Your frame"></canvas></div>
+    <form id="vfForm" class="sfform" novalidate>
+      <label class="btn gold sffile"><span id="vfPhotoL" data-en="Add your photo">আপনার ছবি দিন</span><input type="file" accept="image/*" id="vfPhoto" aria-label="আপনার ছবি দিন" data-en-label="Add your photo"></label>
+      <div id="vfAdjust" hidden>
+        <label for="vfZoom" data-en="Resize">ছোট-বড় করুন</label>
+        <input id="vfZoom" class="sfzoom" type="range" min="0.5" max="4" step="0.01" value="1">
+        <div class="sfmove" id="vfMove">
+          <button type="button" data-m="up" aria-label="উপরে" data-en-label="Up">↑</button><button type="button" data-m="down" aria-label="নিচে" data-en-label="Down">↓</button><button type="button" data-m="left" aria-label="বামে" data-en-label="Left">←</button><button type="button" data-m="right" aria-label="ডানে" data-en-label="Right">→</button><button type="button" data-m="out" aria-label="ছোট" data-en-label="Smaller">−</button><button type="button" data-m="in" aria-label="বড়" data-en-label="Larger">+</button>
+          <button type="button" class="wide" data-m="reset" data-en="Reset">আগের মতো করুন</button>
+        </div>
+        <p class="vhelp" data-en="You can also drag the photo with your finger.">আঙুল দিয়ে টেনেও ছবি সরাতে পারবেন।</p>
+      </div>
+      <span class="vlabel" data-en="Design">ডিজাইন</span>
+      <div class="sfpills" id="vfPick"></div>
+      <label for="vfName" data-en="Your name (optional)">আপনার নাম (ঐচ্ছিক)</label>
+      <input id="vfName" maxlength="35" autocomplete="off">
+      <label for="vfWard" data-en="Ward (optional)">ওয়ার্ড (ঐচ্ছিক)</label>
+      <select id="vfWard"></select>
+      <label for="vfArea" data-en="Area">এলাকা</label>
+      <input id="vfArea" maxlength="40" autocomplete="off" value="১২ নং চান্দ্রা ইউনিয়ন">
+      <label for="vfNote" data-en="Slogan (shown when there is no name)">স্লোগান (নাম না লিখলে দেখাবে)</label>
+      <input id="vfNote" maxlength="40" autocomplete="off" value="আমার ভোট, আমার অধিকার">
+      <p class="status" id="vfMsg" role="status"></p>
+      <button class="btn" type="submit" data-en="Create picture">ছবি তৈরি করুন</button>
+      <p class="vhelp" data-en="Your photos stay on your phone. Nothing is uploaded.">আপনার ছবি আপনার ফোনেই থাকে, কোথাও আপলোড হয় না।</p>
+    </form>
+  </div>
+  <div class="sfdone" id="vfDone" hidden>
+    <img id="vfOut" alt="আপনার ভোট দেওয়ার ফ্রেম" data-en-alt="Your I-voted frame">
+    <div class="slipacts">
+      <button class="btn" id="vfShare" type="button" data-en="Share">শেয়ার করুন</button>
+      <a class="btn" id="vfDl" download="ami-vote-diyechi.jpg" href="#" data-en="Download">ডাউনলোড</a>
+      <button class="btn ghost" id="vfBack" type="button" data-en="Edit again">আবার বদলান</button>
+    </div>
+    <p class="vhelp" data-en="If the download does not start, press and hold the picture to save it.">ডাউনলোড না হলে ছবিটির উপর আঙুল চেপে ধরে সেভ করুন।</p>
+  </div>
+</dialog>
+
 <dialog id="imgDlg" class="imgdlg" aria-labelledby="imgTitle">
   <div class="rhead">
     <span class="rtype" id="imgTitle" data-en="Image card">ছবি-কার্ড</span>
@@ -342,13 +393,13 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261222-0105"></script>
-<script src="bd-map.js?v=20261222-0105"></script>
+<script src="config.js?v=20261222-0230"></script>
+<script src="bd-map.js?v=20261222-0230"></script>
 <script>
 // অ্যাডমিন প্যানেলে বদলানো তথ্য (site_settings) আগে এনে তারপর সাইট চালু হয়
 (function () {
   var S = window.SITE || {}, done = false;
-  function go() { if (done) return; done = true; ["app.js", "support-frame.js"].forEach(function (f) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261222-0105"; document.body.appendChild(s); }); }
+  function go() { if (done) return; done = true; ["app.js", "frame-tools.js", "support-frame.js", "vote-frames.js", "vote-frame.js"].forEach(function (f) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261222-0230"; document.body.appendChild(s); }); }
   if (!S.supabaseUrl || !S.supabaseAnonKey) return go();
   var t = setTimeout(go, 2500);
   fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=key,value", { headers: { apikey: S.supabaseAnonKey } })
@@ -359,6 +410,7 @@
         var k = r.key, v = r.value;
         if (k === "profile" && v && typeof v === "object") { Object.keys(v).forEach(function (p) { if (v[p] !== "" && v[p] != null) S[p] = v[p]; }); if (S.en) { delete S.en.tagline; delete S.en.intro; } }
         else if (k === "election" && v && typeof v === "object") { if (v.at) S.electionAt = v.at; if (v.hours) S.electionHours = v.hours; }
+        else if (k === "frames" && v && typeof v === "object") S.frames = v;
         else if (["career", "education", "visited", "photos", "travels", "socials"].indexOf(k) >= 0 && Array.isArray(v)) { S[k] = v; if (S.en) delete S.en[k]; }
       });
     })
