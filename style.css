@@ -527,3 +527,32 @@ html[lang=en] .lsub{word-spacing:normal;letter-spacing:.18em;text-transform:uppe
 }
 @media(max-width:420px){.navin > .logo{gap:8px;font-size:15px}.navin > .logo .mark{width:30px;height:37px}}
 @media(max-width:340px){.navin > .logo > span:last-child{display:none}}
+
+/* ===== ভোটার স্লিপ খুঁজুন (২১ ডিসেম্বর) ===== */
+.pageonly{display:none}
+body.sub .pageonly.current{display:block}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.vtag{margin:0 0 18px;color:var(--gold);font:500 15px var(--ui)}
+.vside{display:flex;flex-direction:column;gap:16px}
+.vres:empty{display:none}
+.vres{display:flex;flex-direction:column;gap:14px}
+.vcard{position:relative;padding:26px 28px;border-radius:var(--r);border:1px solid transparent;background:linear-gradient(150deg,color-mix(in srgb,var(--goldBg) 16%,var(--card)),var(--card) 70%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 40%,var(--edgeLo)) border-box;animation:fadeup .5s var(--ease)}
+.vlab{font:500 13px var(--ui);color:var(--soft)}
+.vno{display:block;font:400 clamp(48px,9vw,72px)/1.05 var(--serif);color:var(--gold);margin:4px 0 10px}
+.vcard h3{font-size:24px}
+.vcard dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 0}
+.vcard dt{font:500 13px var(--ui);color:var(--soft)}
+.vcard dd{margin:0;font:500 17px var(--ui)}
+.vnotes{list-style:none;margin:0;padding:22px 24px;border-radius:var(--r);border:1px dashed var(--line);display:flex;flex-direction:column;gap:10px;color:var(--soft);font-size:15px}
+.vnotes li{position:relative;padding-left:22px}
+.vnotes li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
+.vform input[type=date]{color-scheme:light dark}
+@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.links a{white-space:nowrap}.navin > .logo > span:last-child{white-space:nowrap}}
+@media(min-width:901px) and (max-width:1200px){
+  .links a:not(.btn){padding:10px 9px;font-size:15px}
+  .links a:not(.btn)::after{left:9px;right:9px}
+  .links .btn{margin-left:6px;padding:0 18px}
+  .navin{gap:12px}
+}
+@media(min-width:901px) and (max-width:1060px){.navin > .logo > span:last-child{display:none}}

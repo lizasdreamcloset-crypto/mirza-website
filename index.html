@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-0450">
+<link rel="stylesheet" href="style.css?v=20261221-0530">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
       <a href="#career" data-en="Career">চাকরি জীবন</a>
       <a href="#education" data-en="Education">শিক্ষা</a>
       <a href="#travel" data-en="My Travels">আমার ভ্রমণ</a>
+      <a href="#voter" data-en="Find voter slip">ভোটার স্লিপ খুঁজুন</a>
       <a class="btn small" href="#contact" data-en="Contact">যোগাযোগ</a>
       <div class="mfoot"><p aria-hidden="true" data-en="Stay connected">যুক্ত থাকুন</p><div class="msoc" id="mSoc"></div></div>
     </nav>
@@ -142,6 +143,28 @@
     </div>
   </section>
 
+  <section class="wrap sec pageonly" id="voter">
+    <div class="vgrid">
+      <form class="vform" id="vForm" novalidate>
+        <p class="vtag" data-en="12 No. Chandra Union Parishad Election">১২নং চান্দ্রা ইউনিয়ন পরিষদ নির্বাচন</p>
+        <label for="vName" data-en="Voter's name (as in the voter list)">ভোটারের নাম (ভোটার তালিকায় যেমন আছে)</label>
+        <input id="vName" name="vName" required autocomplete="off" placeholder="যেমন: মোঃ আব্দুল করিম" data-en-ph="e.g. মোঃ আব্দুল করিম">
+        <label for="vDob" data-en="Date of birth">জন্মতারিখ</label>
+        <input id="vDob" name="vDob" type="date" required min="1900-01-01">
+        <button class="btn" type="submit" id="vBtn" data-en="Find slip">স্লিপ খুঁজুন</button>
+        <p class="status" id="vStatus" role="status"></p>
+      </form>
+      <div class="vside">
+        <div class="vres" id="vRes" aria-live="polite"></div>
+        <ul class="vnotes">
+          <li data-en="Name and date of birth must both match, only then is the slip shown.">নাম আর জন্মতারিখ দুটোই মিললে তবেই স্লিপ দেখাবে।</li>
+          <li data-en="Only the slip number, ward and polling centre are shown, no other information.">শুধু স্লিপ নম্বর, ওয়ার্ড আর ভোটকেন্দ্র দেখায়, অন্য কোনো তথ্য নয়।</li>
+          <li data-en="Nobody can see the whole voter list at once.">পুরো ভোটার তালিকা কেউ একসাথে দেখতে পারবে না।</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <div class="wrap two">
       <div>
@@ -211,8 +234,8 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-0450"></script>
-<script src="bd-map.js?v=20261221-0450"></script>
-<script src="app.js?v=20261221-0450"></script>
+<script src="config.js?v=20261221-0530"></script>
+<script src="bd-map.js?v=20261221-0530"></script>
+<script src="app.js?v=20261221-0530"></script>
 </body>
 </html>

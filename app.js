@@ -246,12 +246,14 @@
     career: ["Career", "Where I have worked, and what I learned."],
     education: ["Education", "From primary school to Honours."],
     travel: ["My Travels", "My story of exploring Bangladesh: the districts I have seen, and how many remain."],
+    voter: ["Find your voter slip", "12 No. Chandra Union Parishad election: enter your name and date of birth to get your voter slip number."],
     contact: ["Contact", "If you liked a piece, or have an opinion or proposal, write to me."]
   } : {
     writing: ["লেখালেখি", "আমার লেখা কবিতা, গল্প আর উক্তি, সব এক জায়গায়।"],
     career: ["চাকরি জীবন", "যেখানে কাজ করেছি, যা শিখেছি।"],
     education: ["শিক্ষাগত যোগ্যতা", "প্রাথমিক বিদ্যালয় থেকে অনার্স পর্যন্ত।"],
     travel: ["আমার ভ্রমণ", "বাংলাদেশ ঘুরে দেখা আমার গল্প: কোন কোন জেলা ঘুরেছি, আর কতটা বাকি।"],
+    voter: ["ভোটার স্লিপ খুঁজুন", "১২নং চান্দ্রা ইউনিয়ন পরিষদ নির্বাচন: নাম আর জন্মতারিখ লিখে আপনার ভোটার স্লিপ নম্বর জেনে নিন।"],
     contact: ["যোগাযোগ", "কোনো লেখা ভালো লাগলে, মতামত বা প্রস্তাব থাকলে লিখুন।"]
   };
   const loader = $("loader");
@@ -273,7 +275,7 @@
     expanded = isSub; renderList(); careerAll(isSub); eduAll(isSub);
     scrollTo({ top: 0, behavior: "instant" });
     stagger(isSub
-      ? [$("phead").querySelector(".wrap"), ...document.querySelectorAll(".current .piece, .current .tabs, .current .timeline li, .current .edu li, .current .mapcard, .current .statcard, .current .tquote, .current .dlists > div, .current .trip, .current form, .current .two > div:first-child")]
+      ? [$("phead").querySelector(".wrap"), ...document.querySelectorAll(".current .piece, .current .tabs, .current .timeline li, .current .edu li, .current .mapcard, .current .statcard, .current .tquote, .current .dlists > div, .current .trip, .current form, .current .vside, .current .two > div:first-child")]
       : document.querySelectorAll(".hero .intro > *"));
   };
   let first = true;
@@ -317,6 +319,36 @@
     } catch { say(L("বার্তা পাঠানো গেল না। একটু পরে আবার চেষ্টা করুন বা ইমেইল করুন।", "Could not send. Please try again later or email me."), "err"); }
     finally { send.disabled = false; }
   });
+  // ---- ভোটার স্লিপ খুঁজুন: নাম + জন্মতারিখ দুটো মিললে Supabase-এর find_voter_slip ফাংশন উত্তর দেয় ----
+  {
+    const vForm = $("vForm"), vRes = $("vRes"), vBtn = $("vBtn");
+    const vSay = (m, k) => { $("vStatus").textContent = m; $("vStatus").className = "status " + (k || ""); };
+    const toEnDigits = (t) => String(t).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
+    $("vDob").max = new Date().toISOString().slice(0, 10);
+    vForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = $("vName").value.trim(), dob = toEnDigits($("vDob").value);
+      vRes.innerHTML = "";
+      if (name.replace(/\s/g, "").length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) { vSay(L("পুরো নাম আর জন্মতারিখ দুটোই দিন।", "Please enter the full name and date of birth."), "err"); return; }
+      if (!hasDb) { vSay(L("ভোটার তালিকা এখনো যোগ করা হয়নি। শিগগিরই চালু হবে।", "The voter list has not been added yet. Coming soon."), "err"); return; }
+      vBtn.disabled = true; vSay(L("খোঁজা হচ্ছে…", "Searching…"));
+      try {
+        const r = await api("rpc/find_voter_slip", { method: "POST", body: JSON.stringify({ p_name: name, p_dob: dob }) });
+        if (!r.ok) throw 0;
+        const rows = await r.json();
+        if (!rows.length) { vSay(L("মিল পাওয়া যায়নি। নামের বানান ভোটার তালিকার মতো করে আবার লিখে দেখুন।", "No match. Try the name spelled as in the voter list."), "err"); return; }
+        vSay("");
+        vRes.innerHTML = rows.map((v) => `<article class="vcard">
+          <span class="vlab">${L("ভোটার স্লিপ নম্বর", "Voter slip no.")}</span>
+          <b class="vno">${esc(v.slip_no)}</b>
+          <h3>${esc(v.name)}</h3>
+          <dl><div><dt>${L("ওয়ার্ড", "Ward")}</dt><dd>${esc(num(v.ward))}${L(" নং", "")}</dd></div>${v.center ? `<div><dt>${L("ভোটকেন্দ্র", "Polling centre")}</dt><dd>${esc(v.center)}</dd></div>` : ""}</dl>
+        </article>`).join("");
+      } catch { vSay(L("এখন খোঁজা গেল না। একটু পরে আবার চেষ্টা করুন।", "Could not search right now. Please try again later."), "err"); }
+      finally { vBtn.disabled = false; }
+    });
+  }
+
   // ---- খোঁজা: লেখা, চাকরি, শিক্ষা, জেলা ----
   const sDlg = $("searchDlg"), sIn = $("sInput"), sRes = $("sResults");
   const fold = (t) => String(t || "").normalize("NFC").toLowerCase();
