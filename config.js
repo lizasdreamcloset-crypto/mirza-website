@@ -70,6 +70,6 @@ window.SITE = {
   },
 
   // Supabase প্রজেক্ট বানানোর পর এখানে বসান (Project Settings → API)
-  supabaseUrl: "",
+  supabaseUrl: "https://cezgtydmhwwbwdbnnjld.supabase.co",
   supabaseAnonKey: ""
 };
