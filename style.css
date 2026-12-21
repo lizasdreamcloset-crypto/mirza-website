@@ -501,3 +501,29 @@ html[lang=en] .piece::after{content:counter(pc)}
 html[lang=en] .piece.q::after{content:"“"}
 html[lang=en] .lsub{word-spacing:normal;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
 @media(max-width:900px){html[lang=en] .links a:not(.btn)::before{content:"0" counter(mi)}}
+
+/* ===== খোঁজার বক্স (২১ ডিসেম্বর) ===== */
+.sdlg{width:min(640px,calc(100% - 20px));max-height:min(80dvh,720px);margin:clamp(12px,8vh,90px) auto auto;padding:0;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 60px 120px rgb(0 0 0/.6);display:none;flex-direction:column;overflow:hidden}
+.sdlg[open]{display:flex;animation:sdrop .35s var(--ease)}
+.sdlg::backdrop{background:rgb(5 4 3/.7);backdrop-filter:blur(8px)}
+@keyframes sdrop{from{opacity:0;transform:translateY(-14px)}}
+.sbar{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line);color:var(--gold)}
+.sbar input{flex:1;min-height:48px;border:0;background:transparent;color:var(--ink);font:400 18px var(--ui);outline:none}
+.sbar input::-webkit-search-cancel-button{display:none}
+.sbar .close{flex:none;width:40px;height:40px}
+.sresults{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.shint,.scount{margin:6px 10px;color:var(--soft);font:400 15px var(--ui)}
+.sres{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;font:inherit;transition:background .2s,border-color .2s}
+.sres:hover,.sres:focus-visible{background:var(--card2);border-color:var(--line)}
+.sres .st{font:500 12px var(--ui);color:var(--gold)}
+.sres b{font:400 20px/1.35 var(--serif)}
+.sres small{color:var(--soft);font-size:14px;line-height:1.5}
+.sres mark{background:rgb(201 169 106/.3);color:inherit;border-radius:3px;padding:0 1px}
+@media(max-width:600px){
+  .sdlg{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}
+  .tools{gap:4px}
+  .tools .icon{width:40px;height:40px}
+  .icon.lang{min-width:40px;padding:0 10px}
+}
+@media(max-width:420px){.navin > .logo{gap:8px;font-size:15px}.navin > .logo .mark{width:30px;height:37px}}
+@media(max-width:340px){.navin > .logo > span:last-child{display:none}}

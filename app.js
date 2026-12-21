@@ -13,6 +13,7 @@
     document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
     document.querySelectorAll("[data-en-label]").forEach((el) => el.setAttribute("aria-label", el.dataset.enLabel));
     document.querySelectorAll("[data-en-alt]").forEach((el) => { el.alt = el.dataset.enAlt; });
+    document.querySelectorAll("[data-en-ph]").forEach((el) => { el.placeholder = el.dataset.enPh; });
     document.title = NAME;
   }
   $("langBtn").textContent = EN ? "বাং" : "EN";
@@ -212,8 +213,10 @@
     const q = e.target.closest("button[data-q]");
     if (q) { makeCard(tw(writings[+q.dataset.q])); return; }
     const b = e.target.closest("button[data-i]");
-    if (!b) return;
-    const w = openW = tw(writings[+b.dataset.i]);
+    if (b) openReader(+b.dataset.i);
+  });
+  function openReader(i) {
+    const w = openW = tw(writings[i]);
     $("rType").textContent = TYPE1[w.type] || "";
     $("rTitle").textContent = w.title || "";
     $("rDate").textContent = w.date || "";
@@ -221,7 +224,7 @@
     $("rBody").className = "rbody" + (w.type === "poem" ? " poem" : "");
     reader.showModal();
     reader.scrollTop = 0;
-  });
+  }
   $("rClose").addEventListener("click", () => reader.close());
   $("rImg").addEventListener("click", () => { if (openW) makeCard(openW); });
   reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
@@ -314,6 +317,65 @@
     } catch { say(L("বার্তা পাঠানো গেল না। একটু পরে আবার চেষ্টা করুন বা ইমেইল করুন।", "Could not send. Please try again later or email me."), "err"); }
     finally { send.disabled = false; }
   });
+  // ---- খোঁজা: লেখা, চাকরি, শিক্ষা, জেলা ----
+  const sDlg = $("searchDlg"), sIn = $("sInput"), sRes = $("sResults");
+  const fold = (t) => String(t || "").normalize("NFC").toLowerCase();
+  const hi = (txt, q) => {
+    const t = String(txt || ""), i = fold(t).indexOf(q);
+    if (i < 0 || !q) return esc(t);
+    return esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + q.length)) + "</mark>" + esc(t.slice(i + q.length));
+  };
+  const snip = (body, q) => {
+    const t = String(body || "").replace(/\s+/g, " "), i = fold(t).indexOf(q);
+    if (i < 0) return t.slice(0, 90) + (t.length > 90 ? "…" : "");
+    let a = Math.max(0, i - 35);
+    while (a > 0 && /[\u0981-\u0983\u09BC-\u09CD\u09D7]/.test(t[a])) a--;
+    return (a ? "…" : "") + t.slice(a, i + q.length + 55) + (i + q.length + 55 < t.length ? "…" : "");
+  };
+  const runSearch = () => {
+    const q = fold(sIn.value.trim());
+    if (!q) { sRes.innerHTML = `<p class="shint">${L("কবিতা, গল্প, উক্তি, চাকরি, পড়াশোনা বা জেলার নাম লিখুন।", "Type a poem, story, quote, job, school or district name.")}</p>`; return; }
+    const out = [];
+    writings.forEach((w0, i) => {
+      const w = tw(w0);
+      if (fold(w.title).includes(q) || fold(w.body).includes(q))
+        out.push(`<button class="sres" data-k="w" data-v="${i}"><span class="st">${esc(TYPE1[w.type] || "")}</span><b>${w.title ? hi(w.title, q) : hi(snip(w.body, q), q)}</b>${w.title ? `<small>${hi(snip(w.body, q), q)}</small>` : ""}</button>`);
+    });
+    (S.career || []).forEach((c) => {
+      if ([c.what, c.where, c.when].some((x) => fold(x).includes(q)))
+        out.push(`<button class="sres" data-k="p" data-v="career"><span class="st">${L("চাকরি", "Career")}</span><b>${hi(c.what, q)}</b><small>${hi(c.where, q)} · ${hi(c.when, q)}</small></button>`);
+    });
+    (S.education || []).forEach((e) => {
+      if ([e.degree, e.where, e.when, e.group].some((x) => fold(x).includes(q)))
+        out.push(`<button class="sres" data-k="p" data-v="education"><span class="st">${L("পড়াশোনা", "Education")}</span><b>${hi(e.degree, q)}</b><small>${hi(e.where, q)} · ${hi(e.when, q)}</small></button>`);
+    });
+    MAP.forEach((d, i) => {
+      if (fold(d.bn).includes(q) || fold(d.en).includes(q))
+        out.push(`<button class="sres" data-k="d" data-v="${i}"><span class="st">${L("জেলা", "District")}</span><b>${hi(dn(d), q)}</b><small>${isV(d) ? L("ঘুরেছি ✓", "Visited ✓") : L("এখনো বাকি", "Not yet")}</small></button>`);
+    });
+    Object.entries(PAGES).forEach(([k, [t]]) => {
+      if (fold(t).includes(q)) out.push(`<button class="sres" data-k="p" data-v="${k}"><span class="st">${L("পাতা", "Page")}</span><b>${hi(t, q)}</b></button>`);
+    });
+    sRes.innerHTML = out.length
+      ? `<p class="scount">${L(`${num(out.length)}টি ফলাফল`, `${out.length} result${out.length > 1 ? "s" : ""}`)}</p>` + out.slice(0, 40).join("")
+      : `<p class="shint">${L("কিছু পাওয়া যায়নি। অন্য শব্দ লিখে দেখুন।", "Nothing found. Try another word.")}</p>`;
+  };
+  $("searchBtn").addEventListener("click", () => { sIn.value = ""; runSearch(); sDlg.showModal(); setTimeout(() => sIn.focus(), 50); });
+  $("sClose").addEventListener("click", () => sDlg.close());
+  sDlg.addEventListener("click", (e) => { if (e.target === sDlg) sDlg.close(); });
+  sIn.addEventListener("input", runSearch);
+  sRes.addEventListener("click", (e) => {
+    const b = e.target.closest(".sres"); if (!b) return;
+    const { k, v } = b.dataset;
+    sDlg.close();
+    if (k === "w") openReader(+v);
+    else if (k === "p") location.hash = "#" + v;
+    else if (k === "d") {
+      location.hash = "#travel";
+      setTimeout(() => { const p = $("bdMap").querySelector(`path[data-i="${v}"]`); if (p) pick(p); }, 1100);
+    }
+  });
+
   // ---- উক্তি/লেখা থেকে ছবি-কার্ড (ডাউনলোড বা শেয়ার) ----
   const imgDlg = $("imgDlg");
   $("imgClose").addEventListener("click", () => imgDlg.close());
