@@ -29,7 +29,7 @@
   const hasDb = !!(S.supabaseUrl && S.supabaseAnonKey);
   const api = (path, opts = {}) => fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + path, {
     ...opts,
-    headers: { apikey: S.supabaseAnonKey, Authorization: "Bearer " + S.supabaseAnonKey, "Content-Type": "application/json", ...(opts.headers || {}) }
+    headers: { apikey: S.supabaseAnonKey, ...(/^eyJ/.test(S.supabaseAnonKey) ? { Authorization: "Bearer " + S.supabaseAnonKey } : {}), "Content-Type": "application/json", ...(opts.headers || {}) }
   });
 
   $("tagline").textContent = S.tagline || "";
