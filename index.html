@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-0530">
+<link rel="stylesheet" href="style.css?v=20261221-0615">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 </head>
 <body>
@@ -144,23 +144,28 @@
   </section>
 
   <section class="wrap sec pageonly" id="voter">
-    <div class="vgrid">
-      <form class="vform" id="vForm" novalidate>
-        <p class="vtag" data-en="12 No. Chandra Union Parishad Election">১২নং চান্দ্রা ইউনিয়ন পরিষদ নির্বাচন</p>
-        <label for="vName" data-en="Voter's name (as in the voter list)">ভোটারের নাম (ভোটার তালিকায় যেমন আছে)</label>
-        <input id="vName" name="vName" required autocomplete="off" placeholder="যেমন: মোঃ আব্দুল করিম" data-en-ph="e.g. মোঃ আব্দুল করিম">
-        <label for="vDob" data-en="Date of birth">জন্মতারিখ</label>
-        <input id="vDob" name="vDob" type="date" required min="1900-01-01">
-        <button class="btn" type="submit" id="vBtn" data-en="Find slip">স্লিপ খুঁজুন</button>
-        <p class="status" id="vStatus" role="status"></p>
-      </form>
-      <div class="vside">
+    <div id="vWards">
+      <h3 class="vh" data-en="Choose your ward">আপনার ওয়ার্ড বেছে নিন</h3>
+      <div class="wards" id="wardGrid"></div>
+    </div>
+    <div id="vSearch" hidden>
+      <button class="back vback" id="vBack" type="button" data-en="← All wards">← সব ওয়ার্ড</button>
+      <div class="vgrid">
+        <form class="vform" id="vForm" novalidate>
+          <h3 class="vward" id="vWardTitle"></h3>
+          <label for="vName" data-en="Voter's name (part of the name also works)">ভোটারের নাম (নামের অংশ লিখলেও হবে)</label>
+          <input id="vName" name="vName" autocomplete="off" placeholder="যেমন: আলামিন" data-en-ph="e.g. আলামিন">
+          <span class="vlabel" data-en="Date of birth (optional)">জন্মতারিখ (ঐচ্ছিক)</span>
+          <div class="dob">
+            <select id="vDay" aria-label="তারিখ" data-en-label="Day"></select>
+            <select id="vMonth" aria-label="মাস" data-en-label="Month"></select>
+            <select id="vYear" aria-label="সাল" data-en-label="Year"></select>
+          </div>
+          <p class="vhelp" data-en="Search with the name, the date of birth, or both.">নাম, জন্মতারিখ, অথবা দুটো দিয়েই খুঁজতে পারবেন।</p>
+          <button class="btn" type="submit" id="vBtn" data-en="Find slip">স্লিপ খুঁজুন</button>
+          <p class="status" id="vStatus" role="status"></p>
+        </form>
         <div class="vres" id="vRes" aria-live="polite"></div>
-        <ul class="vnotes">
-          <li data-en="Name and date of birth must both match, only then is the slip shown.">নাম আর জন্মতারিখ দুটোই মিললে তবেই স্লিপ দেখাবে।</li>
-          <li data-en="Only the slip number, ward and polling centre are shown, no other information.">শুধু স্লিপ নম্বর, ওয়ার্ড আর ভোটকেন্দ্র দেখায়, অন্য কোনো তথ্য নয়।</li>
-          <li data-en="Nobody can see the whole voter list at once.">পুরো ভোটার তালিকা কেউ একসাথে দেখতে পারবে না।</li>
-        </ul>
       </div>
     </div>
   </section>
@@ -234,8 +239,8 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-0530"></script>
-<script src="bd-map.js?v=20261221-0530"></script>
-<script src="app.js?v=20261221-0530"></script>
+<script src="config.js?v=20261221-0615"></script>
+<script src="bd-map.js?v=20261221-0615"></script>
+<script src="app.js?v=20261221-0615"></script>
 </body>
 </html>

@@ -531,22 +531,34 @@ html[lang=en] .lsub{word-spacing:normal;letter-spacing:.18em;text-transform:uppe
 /* ===== ভোটার স্লিপ খুঁজুন (২১ ডিসেম্বর) ===== */
 .pageonly{display:none}
 body.sub .pageonly.current{display:block}
-.vgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
-.vtag{margin:0 0 18px;color:var(--gold);font:500 15px var(--ui)}
-.vside{display:flex;flex-direction:column;gap:16px}
+.vtag{margin:0 0 22px;color:var(--gold);font:500 15px var(--ui)}
+.vh{font-size:clamp(26px,3vw,34px);margin-bottom:22px}
+.wards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wtile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:24px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;color:var(--ink);font:inherit;text-align:left;
+  background:linear-gradient(165deg,var(--card2),var(--card) 55%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 32%,var(--line) 68%,var(--edgeLo)) border-box;transition:transform .35s var(--ease),box-shadow .35s}
+.wtile:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgb(0 0 0/.8),0 0 0 1px var(--edgeLo)}
+.wtile b{font:400 clamp(44px,6vw,64px)/1 var(--serif);color:var(--gold)}
+.wtile span{font:500 16px var(--ui)}
+.wtile small{color:var(--soft);font-size:13px}
+.wtile::after{content:"→";position:absolute;top:22px;right:22px;color:var(--soft);transition:transform .3s,color .3s}
+.wtile:hover::after{transform:translateX(4px);color:var(--gold)}
+.vback{display:inline-block;margin-bottom:18px;background:none;border:0;cursor:pointer;font:500 15px var(--ui);color:var(--gold);padding:6px 0}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.vward{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px;color:var(--gold)}
+.vlabel{font:500 14px var(--ui);color:var(--soft);margin-top:6px}
+.dob{display:grid;grid-template-columns:1fr 1.35fr 1.05fr;gap:8px;margin:6px 0 4px}
+.dob select{min-height:48px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:400 16px var(--ui);appearance:auto}
+.dob select:focus{border-color:var(--goldBg);outline:none}
+.vhelp{margin:6px 0 0;color:var(--soft);font-size:14px}
 .vres:empty{display:none}
-.vres{display:flex;flex-direction:column;gap:14px}
-.vcard{position:relative;padding:26px 28px;border-radius:var(--r);border:1px solid transparent;background:linear-gradient(150deg,color-mix(in srgb,var(--goldBg) 16%,var(--card)),var(--card) 70%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 40%,var(--edgeLo)) border-box;animation:fadeup .5s var(--ease)}
-.vlab{font:500 13px var(--ui);color:var(--soft)}
-.vno{display:block;font:400 clamp(48px,9vw,72px)/1.05 var(--serif);color:var(--gold);margin:4px 0 10px}
-.vcard h3{font-size:24px}
-.vcard dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 0}
-.vcard dt{font:500 13px var(--ui);color:var(--soft)}
-.vcard dd{margin:0;font:500 17px var(--ui)}
-.vnotes{list-style:none;margin:0;padding:22px 24px;border-radius:var(--r);border:1px dashed var(--line);display:flex;flex-direction:column;gap:10px;color:var(--soft);font-size:15px}
-.vnotes li{position:relative;padding-left:22px}
-.vnotes li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
-.vform input[type=date]{color-scheme:light dark}
+.vres{display:flex;flex-direction:column;gap:12px}
+.vcard{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;border-radius:18px;border:1px solid transparent;background:linear-gradient(150deg,color-mix(in srgb,var(--goldBg) 12%,var(--card)),var(--card) 70%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 40%,var(--edgeLo)) border-box}
+.vcard h3{font-size:22px}
+.vcard p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.vnum{text-align:right;flex:none}
+.vnum span{display:block;font:500 12px var(--ui);color:var(--soft)}
+.vnum b{font:400 clamp(30px,5vw,40px)/1.1 var(--serif);color:var(--gold)}
+@media(max-width:600px){.wards{gap:10px}.wtile{padding:18px 14px}.wtile::after{top:14px;right:14px}.wtile span{font-size:14px}}
 @media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:901px){.links a{white-space:nowrap}.navin > .logo > span:last-child{white-space:nowrap}}
 @media(min-width:901px) and (max-width:1200px){

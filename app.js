@@ -246,14 +246,14 @@
     career: ["Career", "Where I have worked, and what I learned."],
     education: ["Education", "From primary school to Honours."],
     travel: ["My Travels", "My story of exploring Bangladesh: the districts I have seen, and how many remain."],
-    voter: ["Find your voter slip", "12 No. Chandra Union Parishad election: enter your name and date of birth to get your voter slip number."],
+    voter: ["Find your voter slip", "12 No. Chandra Union Parishad election: choose your ward, then search by name or date of birth to get your voter slip number."],
     contact: ["Contact", "If you liked a piece, or have an opinion or proposal, write to me."]
   } : {
     writing: ["লেখালেখি", "আমার লেখা কবিতা, গল্প আর উক্তি, সব এক জায়গায়।"],
     career: ["চাকরি জীবন", "যেখানে কাজ করেছি, যা শিখেছি।"],
     education: ["শিক্ষাগত যোগ্যতা", "প্রাথমিক বিদ্যালয় থেকে অনার্স পর্যন্ত।"],
     travel: ["আমার ভ্রমণ", "বাংলাদেশ ঘুরে দেখা আমার গল্প: কোন কোন জেলা ঘুরেছি, আর কতটা বাকি।"],
-    voter: ["ভোটার স্লিপ খুঁজুন", "১২নং চান্দ্রা ইউনিয়ন পরিষদ নির্বাচন: নাম আর জন্মতারিখ লিখে আপনার ভোটার স্লিপ নম্বর জেনে নিন।"],
+    voter: ["ভোটার স্লিপ খুঁজুন", "১২নং চান্দ্রা ইউনিয়ন পরিষদ নির্বাচন: ওয়ার্ড বেছে নিয়ে নাম বা জন্মতারিখ দিয়ে আপনার ভোটার স্লিপ নম্বর জেনে নিন।"],
     contact: ["যোগাযোগ", "কোনো লেখা ভালো লাগলে, মতামত বা প্রস্তাব থাকলে লিখুন।"]
   };
   const loader = $("loader");
@@ -319,31 +319,60 @@
     } catch { say(L("বার্তা পাঠানো গেল না। একটু পরে আবার চেষ্টা করুন বা ইমেইল করুন।", "Could not send. Please try again later or email me."), "err"); }
     finally { send.disabled = false; }
   });
-  // ---- ভোটার স্লিপ খুঁজুন: নাম + জন্মতারিখ দুটো মিললে Supabase-এর find_voter_slip ফাংশন উত্তর দেয় ----
+  // ---- ভোটার স্লিপ খুঁজুন: ১–৯ নং ওয়ার্ড আলাদা; Supabase-এর find_voter_slip শুধু বাছাই করা ওয়ার্ডে খোঁজে ----
   {
-    const vForm = $("vForm"), vRes = $("vRes"), vBtn = $("vBtn");
+    const vRes = $("vRes"), vBtn = $("vBtn");
+    let ward = 0, counts = {};
     const vSay = (m, k) => { $("vStatus").textContent = m; $("vStatus").className = "status " + (k || ""); };
-    const toEnDigits = (t) => String(t).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
-    $("vDob").max = new Date().toISOString().slice(0, 10);
-    vForm.addEventListener("submit", async (e) => {
+    const MONTHS = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+      : ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+    const opt = (v, t) => `<option value="${v}">${t}</option>`;
+    const thisYear = new Date().getFullYear();
+    $("vDay").innerHTML = opt("", L("তারিখ", "Day")) + Array.from({ length: 31 }, (_, i) => opt(i + 1, num(i + 1))).join("");
+    $("vMonth").innerHTML = opt("", L("মাস", "Month")) + MONTHS.map((m, i) => opt(i + 1, m)).join("");
+    $("vYear").innerHTML = opt("", L("সাল", "Year")) + Array.from({ length: thisYear - 17 - 1920 + 1 }, (_, i) => thisYear - 17 - i).map((y) => opt(y, num(y))).join("");
+    const wardName = (n) => L(`${num(n)} নং ওয়ার্ড`, `Ward ${n}`);
+    const drawWards = () => {
+      $("wardGrid").innerHTML = Array.from({ length: 9 }, (_, i) => i + 1).map((n) => `<button class="wtile" type="button" data-w="${n}">
+        <b>${num(n)}</b><span>${L("নং ওয়ার্ড", "Ward")}</span>${counts[n] ? `<small>${L(`${num(counts[n])} জন ভোটার`, `${counts[n]} voters`)}</small>` : ""}</button>`).join("");
+    };
+    drawWards();
+    if (hasDb) api("rpc/voter_ward_counts", { method: "POST", body: "{}" }).then((r) => r.ok ? r.json() : []).then((rows) => {
+      rows.forEach((r) => { counts[r.ward] = r.total; }); drawWards();
+    }).catch(() => {});
+    const openWard = (n) => {
+      ward = n;
+      $("vWards").hidden = !!n; $("vSearch").hidden = !n;
+      if (n) { $("vWardTitle").textContent = wardName(n); vRes.innerHTML = ""; vSay(""); stagger([$("vSearch")]); $("voter").scrollIntoView({ block: "start" }); }
+    };
+    $("wardGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-w]"); if (b) openWard(+b.dataset.w); });
+    $("vBack").addEventListener("click", () => { openWard(0); stagger([$("vWards")]); });
+    addEventListener("hashchange", () => { if (location.hash !== "#voter") openWard(0); });
+    $("vForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = $("vName").value.trim(), dob = toEnDigits($("vDob").value);
+      const name = $("vName").value.trim();
+      const d = $("vDay").value, m = $("vMonth").value, y = $("vYear").value;
       vRes.innerHTML = "";
-      if (name.replace(/\s/g, "").length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) { vSay(L("পুরো নাম আর জন্মতারিখ দুটোই দিন।", "Please enter the full name and date of birth."), "err"); return; }
-      if (!hasDb) { vSay(L("ভোটার তালিকা এখনো যোগ করা হয়নি। শিগগিরই চালু হবে।", "The voter list has not been added yet. Coming soon."), "err"); return; }
+      const anyDob = d || m || y;
+      if (anyDob && !(d && m && y)) { vSay(L("জন্মতারিখের তারিখ, মাস আর সাল তিনটিই বাছাই করুন।", "Please choose day, month and year."), "err"); return; }
+      const dob = anyDob ? `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : null;
+      if (dob && new Date(dob + "T00:00:00Z").getUTCDate() !== +d) { vSay(L("এই তারিখটা সঠিক নয়।", "That date does not exist."), "err"); return; }
+      if (name.replace(/\s/g, "").length < 2 && !dob) { vSay(L("নাম (অন্তত ২ অক্ষর) অথবা জন্মতারিখ দিন।", "Enter a name (at least 2 letters) or a date of birth."), "err"); return; }
+      if (!hasDb) { vSay(L("এই ওয়ার্ডের ভোটার তালিকা এখনো যোগ করা হয়নি। শিগগিরই চালু হবে।", "This ward's voter list has not been added yet. Coming soon."), "err"); return; }
       vBtn.disabled = true; vSay(L("খোঁজা হচ্ছে…", "Searching…"));
       try {
-        const r = await api("rpc/find_voter_slip", { method: "POST", body: JSON.stringify({ p_name: name, p_dob: dob }) });
+        const r = await api("rpc/find_voter_slip", { method: "POST", body: JSON.stringify({ p_ward: ward, p_name: name || null, p_dob: dob }) });
         if (!r.ok) throw 0;
         const rows = await r.json();
-        if (!rows.length) { vSay(L("মিল পাওয়া যায়নি। নামের বানান ভোটার তালিকার মতো করে আবার লিখে দেখুন।", "No match. Try the name spelled as in the voter list."), "err"); return; }
-        vSay("");
+        if (!rows.length) { vSay(L("এই ওয়ার্ডে মিল পাওয়া যায়নি। নামের বানান বদলে বা জন্মতারিখ দিয়ে দেখুন।", "No match in this ward. Try another spelling or the date of birth."), "err"); return; }
+        vSay(rows.length >= 30 ? L("প্রথম ৩০টি ফলাফল দেখানো হচ্ছে। আরও নির্দিষ্ট করতে পুরো নাম বা জন্মতারিখ দিন।", "Showing the first 30. Add the full name or date of birth to narrow it.")
+          : L(`${num(rows.length)}টি ফলাফল`, `${rows.length} result${rows.length > 1 ? "s" : ""}`), "ok");
         vRes.innerHTML = rows.map((v) => `<article class="vcard">
-          <span class="vlab">${L("ভোটার স্লিপ নম্বর", "Voter slip no.")}</span>
-          <b class="vno">${esc(v.slip_no)}</b>
-          <h3>${esc(v.name)}</h3>
-          <dl><div><dt>${L("ওয়ার্ড", "Ward")}</dt><dd>${esc(num(v.ward))}${L(" নং", "")}</dd></div>${v.center ? `<div><dt>${L("ভোটকেন্দ্র", "Polling centre")}</dt><dd>${esc(v.center)}</dd></div>` : ""}</dl>
+          <div><h3>${esc(v.name)}</h3>${v.center ? `<p>${L("ভোটকেন্দ্র", "Polling centre")}: ${esc(v.center)}</p>` : ""}</div>
+          <div class="vnum"><span>${L("স্লিপ নম্বর", "Slip no.")}</span><b>${esc(v.slip_no)}</b></div>
         </article>`).join("");
+        animate(vRes.children);
+        if (innerWidth <= 900) vRes.scrollIntoView({ behavior: calm ? "instant" : "smooth", block: "start" });
       } catch { vSay(L("এখন খোঁজা গেল না। একটু পরে আবার চেষ্টা করুন।", "Could not search right now. Please try again later."), "err"); }
       finally { vBtn.disabled = false; }
     });
