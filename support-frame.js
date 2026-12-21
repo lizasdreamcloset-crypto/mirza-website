@@ -33,6 +33,29 @@
     g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
     g.fillStyle = bg; g.fillRect(x - r, y - r, r * 2, r * 2); draw(); g.restore();
   };
+  // ফিতার উপরে বসানো নামফলক: "আমি" সোনালি, নিজের নাম সাদা
+  const plate = (g, mine, C, ring) => {
+    const gap = 14, me = "আমি", wide = (t, z) => { g.font = `700 ${z}px ${UI}`; return g.measureText(t).width; };
+    let size = 50;
+    while (mine && size > 38 && wide(me, size) + gap + wide(mine, size) > 340) size -= 1;
+    const two = !!mine && wide(me, size) + gap + wide(mine, size) > 340; // লম্বা নাম আলাদা লাইনে
+    if (two) { size = 46; while (size > 16 && wide(mine, size) > 376) size -= 1; }
+    const a = wide(me, two ? 34 : size), b = mine ? wide(mine, size) : 0, row = two ? a : a + (mine ? gap + b : 0);
+    const half = two ? Math.max(a / 2 + 58, b / 2 + 30) : row / 2 + 58, top = two ? 614 : 650, bot = 731, cut = 26, mid = two ? 646 : 692;
+    g.beginPath(); g.moveTo(540 - half, bot); g.lineTo(540 - half, top + cut);
+    g.quadraticCurveTo(540 - half + cut, top + cut, 540 - half + cut, top); g.lineTo(540 + half - cut, top);
+    g.quadraticCurveTo(540 + half - cut, top + cut, 540 + half, top + cut); g.lineTo(540 + half, bot); g.closePath();
+    g.fillStyle = C.bg; g.fill(); g.strokeStyle = ring; g.lineWidth = 5; g.stroke();
+    g.fillStyle = C.mid;
+    for (const s of [-1, 1]) { // দুই পাশে ছোট হীরা-নকশা
+      const x = 540 + s * (row / 2 + 28);
+      g.beginPath(); g.moveTo(x, mid - 9); g.lineTo(x + 9, mid); g.lineTo(x, mid + 9); g.lineTo(x - 9, mid); g.fill();
+    }
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    const put = (t, x, y, z, color) => { g.font = `700 ${z}px ${UI}`; g.fillStyle = color; g.fillText(t, x, y + z * 0.33); };
+    put(me, 540 - row / 2, mid, two ? 34 : size, C.hi);
+    if (mine) put(mine, two ? 540 - b / 2 : 540 - row / 2 + a + gap, two ? 694 : mid, size, "#fff");
+  };
   // সব লেখা মাঝের গোল অংশের ভেতরে, যাতে ফেসবুকের গোল প্রোফাইল ছবিতে না কাটে
   const paint = (c, d) => {
     const g = c.getContext("2d"), C = d.color, k = c.width / S;
@@ -59,7 +82,6 @@
       if (d.symbol) { text(g, "মার্কা", 884, 570, 500, 28, 140, "#333"); text(g, d.symbol, 884, 620, 800, 52, 160, "#111"); }
       else text(g, "মার্কা", 884, 606, 700, 48, 150, "#111");
     });
-    text(g, d.mine ? "আমি " + d.mine : "আমি", 540, 684, 700, 54, 440, "#fff");
     g.fillStyle = C.low;
     for (const s of [-1, 1]) {
       g.beginPath(); g.moveTo(540 + s * 400, 752); g.lineTo(540 + s * 470, 752); g.lineTo(540 + s * 440, 808);
@@ -68,6 +90,7 @@
     const rb = g.createLinearGradient(130, 0, 950, 0);
     rb.addColorStop(0, C.mid); rb.addColorStop(0.5, C.hi); rb.addColorStop(1, C.mid);
     g.fillStyle = rb; g.fillRect(130, 730, 820, 116);
+    plate(g, d.mine, C, ring);
     text(g, (d.name || "প্রার্থীর নাম") + "-কে", 540, 791, 800, 80, 760, C.on);
     text(g, "সমর্থন করি", 540, 900, 800, 66, 600, C.hi);
     const lines = [d.post, d.area, d.note].filter(Boolean);
@@ -93,12 +116,14 @@
   teaser(); fonts().then(() => { teaser(); draw(); });
 
   const say = (m, bad) => { $("sfMsg").textContent = m; $("sfMsg").className = "status " + (bad ? "err" : ""); };
+  // চেয়ারম্যান: ওয়ার্ড লাগে না; মহিলা মেম্বার: ৩টি সংরক্ষিত আসন; মেম্বার: সব ওয়ার্ড; নিজে লিখলে ঐচ্ছিক
   const wards = () => {
-    const women = $("sfPost").value === "মহিলা মেম্বার", keep = $("sfWard").value;
-    const list = women ? ["১, ২, ৩", "৪, ৫, ৬", "৭, ৮, ৯"] : [..."১২৩৪৫৬৭৮৯"];
-    $("sfWard").innerHTML = `<option value="">${L("ওয়ার্ড নেই", "No ward")}</option>` + list.map((x) => `<option value="${x}">${x} ${L("নং ওয়ার্ড", "")}</option>`).join("");
+    const p = $("sfPost").value, keep = $("sfWard").value;
+    const list = p === "চেয়ারম্যান" ? [""] : p === "মহিলা মেম্বার" ? ["১, ২, ৩", "৪, ৫, ৬", "৭, ৮, ৯"] : [...(p === "other" ? [""] : []), ..."১২৩৪৫৬৭৮৯"];
+    $("sfWard").innerHTML = list.map((x) => `<option value="${x}">${x ? x + L(" নং ওয়ার্ড", " (ward)") : L("ওয়ার্ড নেই", "No ward")}</option>`).join("");
     if (list.includes(keep)) $("sfWard").value = keep;
-    $("sfOtherBox").hidden = $("sfPost").value !== "other";
+    $("sfWardBox").hidden = p === "চেয়ারম্যান";
+    $("sfOtherBox").hidden = p !== "other";
   };
   wards();
 
