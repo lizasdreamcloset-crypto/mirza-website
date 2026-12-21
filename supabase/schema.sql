@@ -81,3 +81,9 @@ create or replace function public.voter_ward_counts()
 $$;
 revoke all on function public.voter_ward_counts() from public;
 grant execute on function public.voter_ward_counts() to anon;
+
+-- ৪) নতুন Supabase প্রজেক্টে anon-কে নিজে থেকে অনুমতি দেওয়া থাকে না, তাই আলাদা করে দেওয়া হলো।
+-- (voters টেবিলে কোনো অনুমতি নেই; ভোটার খোঁজা শুধু ফাংশন দিয়ে।)
+grant usage on schema public to anon;
+grant select on public.writings to anon;
+grant insert on public.messages to anon;
