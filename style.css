@@ -587,3 +587,11 @@ body.sub .pageonly.current{display:block}
 .slfoot{margin:12px 0 0;padding-top:8px;border-top:1px solid #000;text-align:center;font-size:13px;color:#333}
 .slipacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .slipacts .btn{flex:1 1 120px;min-height:46px}
+
+/* ইউনিয়নের ফেসবুক গ্রুপ */
+.fbgroup{display:flex;align-items:center;gap:16px;margin:0 0 28px;padding:16px 20px;border-radius:16px;border:1px solid rgba(201,169,106,.35);background:linear-gradient(135deg,rgba(24,119,242,.16),rgba(201,169,106,.06));color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+.fbgroup:hover{transform:translateY(-2px);border-color:#1877f2}
+.fbgroup svg{flex:none;width:46px;height:46px;padding:9px;border-radius:50%;background:#1877f2;color:#fff}
+.fbgroup span{display:flex;flex-direction:column;gap:4px}
+.fbgroup b{font-weight:600;line-height:1.5}
+.fbgroup em{font-style:normal;font-size:14px;color:light-dark(#1260c9,#5ea2ff);font-weight:700}
