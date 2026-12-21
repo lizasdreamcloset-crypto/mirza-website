@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b0a09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261221-2110">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css?v=20261222-0230">
 </head>
 <body>
 
@@ -45,6 +45,7 @@
       <button data-v="education"><i>✦</i>শিক্ষা</button>
       <button data-v="travel"><i>⌖</i>ভ্রমণ</button>
       <button data-v="photos"><i>▣</i>ছবি</button>
+      <button data-v="frames"><i>❏</i>ফ্রেম</button>
     </nav>
     <div class="sfoot">
       <a class="btn ghost wide" href="./" target="_blank" rel="noopener">সাইট দেখুন ↗</a>
@@ -135,6 +136,21 @@
       </div>
     </section>
 
+    <!-- ফ্রেম -->
+    <section class="view" id="v-frames" hidden>
+      <div class="card">
+        <h3>সমর্থনকারী ফ্রেম</h3>
+        <p class="muted small">ভোটার স্লিপ পেজের প্রথম ফ্রেমটি।</p>
+        <label class="switch"><input type="checkbox" id="fSupport"><span></span><b></b></label>
+      </div>
+      <div class="card">
+        <h3>"আমি ভোট দিয়েছি" ফ্রেম</h3>
+        <p class="muted small">চাপ দিলেই সংরক্ষণ হয়ে যাবে। বন্ধ করা ফ্রেম সাইটে দেখাবে না, পরে আবার চালু করতে পারবেন।</p>
+        <label class="switch"><input type="checkbox" id="fVote"><span></span><b></b></label>
+        <div class="fgrid" id="fGrid"></div>
+      </div>
+    </section>
+
     <!-- ছবি -->
     <section class="view" id="v-photos" hidden>
       <div class="card">
@@ -164,6 +180,7 @@
     <button data-v="career"><i>▤</i>চাকরি</button>
     <button data-v="education"><i>✦</i>শিক্ষা</button>
     <button data-v="travel"><i>⌖</i>ভ্রমণ</button>
+    <button data-v="frames"><i>❏</i>ফ্রেম</button>
     <a href="./" target="_blank" rel="noopener"><i>↗</i>সাইট দেখুন</a>
     <button id="logout3"><i>⏻</i>লগআউট</button>
   </div>
@@ -193,8 +210,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=20261221-2110"></script>
-<script src="bd-map.js?v=20261221-2110"></script>
-<script src="admin.js?v=20261221-2110"></script>
+<script src="config.js?v=20261222-0230"></script>
+<script src="bd-map.js?v=20261222-0230"></script>
+<script src="vote-frames.js?v=20261222-0230"></script>
+<script src="admin.js?v=20261222-0230"></script>
 </body>
 </html>

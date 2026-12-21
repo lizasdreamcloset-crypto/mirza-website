@@ -103,10 +103,12 @@
     lines.forEach(([t, w, z, c], i) => text(g, t, 540, (d.note ? [953, 996, 1033] : [960, 1010])[i], w, z, [640, 500, 390][i], c));
   };
 
+  document.querySelector(".sfcard").hidden = ((window.SITE || {}).frames || {}).support === false; // অ্যাডমিন থেকে বন্ধ করা যায়
+
   // ---- অবস্থা ----
-  const view = () => ({ z: 1, x: 0, y: 0 });
+  const { fonts, view, readPhoto, adjuster, output } = window.FrameTools;
   const pics = { me: { im: null, v: view() }, cand: { im: null, v: view() }, sym: { im: null, v: view() } };
-  let color = COLORS[0], target = "me", queued = 0, outUrl = "", outBlob = null;
+  let color = COLORS[0], target = "me", queued = 0;
   const val = (id) => $(id).value.trim();
   const data = () => {
     const p = $("sfPost").value === "other" ? val("sfOther") : $("sfPost").value + " পদপ্রার্থী", w = $("sfWard").value;
@@ -115,7 +117,6 @@
   };
   const canvas = $("sfCanvas");
   const draw = () => { queued = queued || requestAnimationFrame(() => { queued = 0; paint(canvas, data()); }); };
-  const fonts = () => Promise.all([500, 600, 700, 800].map((w) => document.fonts.load(`${w} 40px "Anek Bangla"`, "আমি সমর্থন করি ২"))).catch(() => {});
   const teaser = () => paint($("sfTeaser"), { ...{ me: {}, cand: {}, sym: {} }, demo: true, color: COLORS[0], post: "চেয়ারম্যান পদপ্রার্থী", area: val("sfArea"), note: val("sfNote") });
   teaser(); fonts().then(() => { teaser(); draw(); });
 
@@ -138,43 +139,17 @@
     $("sfTabs").hidden = Object.values(pics).filter((p) => p.im).length < 2;
     $("sfAdjust").hidden = !pics[t].im; $("sfZoom").value = pics[t].v.z;
   };
-  const load = (key, file) => {
+  const load = async (key, file) => {
     if (!file) return;
-    const im = new Image(), u = URL.createObjectURL(file);
-    im.onload = () => {
-      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
-      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-      pics[key] = { im: c, v: view() }; document.querySelector(`[data-l=${key}]`).textContent = L("ছবি বদলান", "Change photo");
-      say(""); pick(key); draw();
-      if (key !== "me") $("sfAdjust").scrollIntoView({ block: "end" }); // সরানোর বোতামগুলো সামনে আনা
-    };
-    im.onerror = () => { URL.revokeObjectURL(u); say(L("ছবিটি খোলা গেল না। JPG বা PNG ছবি দিন।", "Could not open that picture. Use a JPG or PNG."), true); };
-    im.src = u;
+    try { pics[key] = { im: await readPhoto(file), v: view() }; }
+    catch { say(L("ছবিটি খোলা গেল না। JPG বা PNG ছবি দিন।", "Could not open that picture. Use a JPG or PNG."), true); return; }
+    document.querySelector(`#sfDlg [data-l=${key}]`).textContent = L("ছবি বদলান", "Change photo");
+    say(""); pick(key); draw();
+    if (key !== "me") $("sfAdjust").scrollIntoView({ block: "end" }); // সরানোর বোতামগুলো সামনে আনা
   };
   document.querySelectorAll("#sfDlg input[type=file]").forEach((i) => i.addEventListener("change", () => { load(i.dataset.k, i.files[0]); i.value = ""; }));
   $("sfTabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.t); });
-  const zoom = (z) => { const v = pics[target].v; v.z = Math.max(0.5, Math.min(4, z)); $("sfZoom").value = v.z; draw(); };
-  $("sfZoom").addEventListener("input", () => zoom(+$("sfZoom").value));
-  $("sfMove").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    const v = pics[target].v, m = b.dataset.m;
-    if (m === "in") zoom(v.z * 1.1); else if (m === "out") zoom(v.z / 1.1);
-    else if (m === "reset") { pics[target].v = view(); zoom(1); }
-    else { v.x += { left: -0.04, right: 0.04 }[m] || 0; v.y += { up: -0.04, down: 0.04 }[m] || 0; draw(); }
-  });
-  // আঙুলে টেনে সরানো, দুই আঙুলে ছোট-বড়
-  const pts = new Map(), span = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-  canvas.addEventListener("pointerdown", (e) => { if (!pics[target].im) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener("pointermove", (e) => {
-    const p = pts.get(e.pointerId); if (!p) return;
-    const before = pts.size === 2 ? span() : 0, dx = e.clientX - p.x, dy = e.clientY - p.y;
-    p.x = e.clientX; p.y = e.clientY;
-    if (before) { zoom(pics[target].v.z * span() / before); return; }
-    const box = (target === "me" ? 768 : 192) * canvas.clientWidth / S, v = pics[target].v;
-    v.x += dx / box; v.y += dy / box; draw();
-  });
-  for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, (e) => pts.delete(e.pointerId));
+  adjuster({ canvas, slider: $("sfZoom"), buttons: $("sfMove"), pic: () => pics[target], box: () => target === "me" ? 768 : 192, draw });
 
   // ---- লেখা ও রং ----
   $("sfForm").addEventListener("input", (e) => { if (e.target.id === "sfPost") wards(); if (e.target.type !== "file") { say(""); draw(); } });
@@ -186,22 +161,14 @@
   });
 
   // ---- তৈরি, ডাউনলোড, শেয়ার ----
-  const FILE = "somorthon-frame.jpg";
+  const render = output({ canvas, img: $("sfOut"), link: $("sfDl"), share: $("sfShare") });
   const step = (done) => { $("sfEdit").hidden = done; $("sfDone").hidden = !done; $("sfDlg").scrollTop = 0; };
   async function make() {
     if (!pics.me.im) { say(L("আগে আপনার ছবি দিন।", "Add your photo first."), true); return; }
     if (!val("sfName")) { say(L("প্রার্থীর নাম লিখুন।", "Enter the candidate's name."), true); $("sfName").focus(); return; }
     await fonts(); paint(canvas, data());
-    outBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.94));
-    outUrl = canvas.toDataURL("image/jpeg", 0.94);
-    $("sfOut").src = outUrl; $("sfDl").href = outUrl;
-    let can = false;
-    try { can = !!(outBlob && navigator.canShare && navigator.canShare({ files: [new File([outBlob], FILE, { type: "image/jpeg" })] })); } catch {}
-    $("sfShare").hidden = !can; step(true);
+    await render(); step(true);
   }
-  $("sfShare").addEventListener("click", async () => {
-    try { await navigator.share({ files: [new File([outBlob], FILE, { type: "image/jpeg" })], text: "https://www.mirzaalamin.info/#voter" }); } catch {}
-  });
   $("sfBack").addEventListener("click", () => step(false));
   $("sfOpen").addEventListener("click", () => { step(false); pick(target); draw(); $("sfDlg").showModal(); });
   $("sfClose").addEventListener("click", () => $("sfDlg").close());

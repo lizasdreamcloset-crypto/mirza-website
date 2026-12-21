@@ -618,7 +618,7 @@ body.sub .pageonly.current{display:block}
 .sfcard h3{font-size:clamp(25px,4.4vw,38px)}
 .sfcard p{margin:8px 0 16px;color:var(--soft)}
 @media(max-width:480px){.sfcard{grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:14px;padding:12px}.sfcard p{font-size:15px;line-height:1.5;margin:4px 0 10px}.sfcard .btn{width:100%;padding:0 10px;min-height:46px}}
-html:has(#sfDlg[open]){overflow:hidden}
+html:has(.sfdlg[open]){overflow:hidden}
 .sfdlg{width:min(940px,100%);max-width:100%;max-height:100dvh;margin:auto;padding:0 18px 24px;border:0;border-radius:20px;background:var(--card);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 .sfdlg::backdrop{background:rgb(5 4 3/.8)}
 .sfdlg [hidden]{display:none!important}
@@ -626,20 +626,30 @@ html:has(#sfDlg[open]){overflow:hidden}
 .sfdlg .rhead h3{font-size:25px;margin:0}
 .sfedit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
 .sfstage{position:sticky;top:64px;z-index:2;background:var(--card);padding-bottom:10px}
-#sfCanvas{display:block;width:100%;margin:auto;border-radius:12px;touch-action:none;cursor:grab}
-#sfForm{display:grid;gap:8px;padding:0;margin:0;background:none;border:0;box-shadow:none}
-#sfForm label:not(.btn),#sfForm .vlabel{margin-top:8px;font:500 16px var(--ui);color:var(--ink)}
-#sfForm input:not([type=file],[type=range]),#sfForm select{width:100%;min-height:48px;margin:0;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px var(--ui)}
+.sfcanvas{display:block;width:100%;margin:auto;border-radius:12px;touch-action:none;cursor:grab}
+.sfdlg .sfform{display:grid;gap:8px;padding:0;margin:0;background:none;border:0;box-shadow:none}
+.sfdlg .sfform label:not(.btn),.sfdlg .sfform .vlabel{margin-top:8px;font:500 16px var(--ui);color:var(--ink)}
+.sfdlg .sfform input:not([type=file],[type=range]),.sfdlg .sfform select{width:100%;min-height:48px;margin:0;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px var(--ui)}
 #sfOtherBox{display:grid;gap:8px}
 .sfrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sfrow>div{display:grid;gap:8px}
 .sffile{position:relative;padding:0 12px}.sffile input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
 .sffile:focus-within{outline:2px solid var(--goldBg);outline-offset:3px}
-#sfZoom{width:100%;height:44px;accent-color:var(--goldBg)}
+.sfdlg .sfzoom{width:100%;height:44px;accent-color:var(--goldBg)}
 .sfpills{display:flex;flex-wrap:wrap;gap:8px}
 .sfpills button,.sfmove button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px var(--ui);cursor:pointer}
 .sfpills button[aria-pressed=true]{border-color:var(--goldBg);color:var(--gold)}
 .sfpills i{display:inline-block;width:20px;height:20px;margin-right:8px;border-radius:50%;vertical-align:-4px;border:1px solid var(--line)}
 .sfmove{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.sfmove button{padding:0;font-size:22px}.sfmove .wide{grid-column:1/-1;font-size:15px}
 .sfdone{max-width:520px;margin:auto}.sfdone img{display:block;width:100%;border-radius:12px}
-@media(max-width:700px){.sfdlg{height:100dvh;border-radius:0;padding-inline:16px}.sfedit{grid-template-columns:minmax(0,1fr);gap:6px}#sfCanvas{width:min(100%,42dvh)}}
+@media(max-width:700px){.sfdlg{height:100dvh;border-radius:0;padding-inline:16px}.sfedit{grid-template-columns:minmax(0,1fr);gap:6px}.sfcanvas{width:min(100%,42dvh)}}
 .sfrow:has(#sfWardBox[hidden]){grid-template-columns:minmax(0,1fr)}
+.sfcard[hidden],.vfcard[hidden]{display:none}
+/* "আমি ভোট দিয়েছি" ফ্রেম */
+.vfcard{margin:0 0 22px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--card)}
+.vfcard h3{font-size:clamp(25px,4.4vw,38px)}
+.vfcard p{margin:6px 0 14px;color:var(--soft)}
+.vfgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.vfgrid button{max-width:260px;padding:0 0 8px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);color:var(--ink);font:500 15px var(--ui);cursor:pointer;transition:border-color .2s,transform .2s}
+.vfgrid button:hover{border-color:var(--goldBg);transform:translateY(-2px)}
+.vfgrid canvas{display:block;width:100%;margin-bottom:8px}
+@media(max-width:480px){.vfcard{padding:14px 12px}.vfgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vfgrid button{font-size:13px}}
