@@ -210,3 +210,4 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
   .savebar{bottom:96px}
   .toast{bottom:100px}
 }
+.form h3{font-size:22px;margin-bottom:4px}

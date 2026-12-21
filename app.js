@@ -327,6 +327,29 @@
     let ward = 0, counts = {};
     let lastRows = [], slipBlob = null, slipUrl = "";
     const ELECTION = L("১২নং চান্দ্রা ইউনিয়ন পরিষদ নির্বাচন", "12 No. Chandra Union Parishad Election");
+    // ---- নির্বাচনের কাউন্টডাউন ----
+    {
+      const at = S.electionAt ? new Date(S.electionAt) : null, hrs = +S.electionHours || 8;
+      const ok = at && !isNaN(at), pad = (n) => (n < 10 ? num(0) : "") + num(n);
+      const msg = (t) => { $("cdGrid").hidden = true; $("cdMsg").hidden = false; $("cdMsg").textContent = t; };
+      if (ok) {
+        const bd = new Date(+at + 6 * 3600e3), h = bd.getUTCHours(), m = bd.getUTCMinutes();
+        const day = at.toLocaleDateString(LOC, { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" });
+        const part = h < 4 ? "রাত" : h < 12 ? "সকাল" : h < 15 ? "দুপুর" : h < 18 ? "বিকাল" : h < 20 ? "সন্ধ্যা" : "রাত";
+        const h12 = h % 12 || 12, tm = EN ? at.toLocaleTimeString("en-US", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" }) : `${part} ${num(h12)}${m ? ":" + pad(m) : "টা"}`;
+        $("cdDate").textContent = L("ভোটগ্রহণ: ", "Voting: ") + day + ", " + tm;
+      }
+      let timer;
+      const tick = () => {
+        if (!ok) { msg(L("নির্বাচনের তারিখ শীঘ্রই জানানো হবে।", "Election date will be announced soon.")); return; }
+        const now = Date.now(), d = at - now, end = +at + hrs * 3600e3;
+        if (d <= 0) { clearInterval(timer); $("cdown").classList.add("live"); msg(now < end ? L("আজ ভোট! ভোটগ্রহণ চলছে, আপনার ভোট দিন।", "Today is election day! Voting is open.") : L("নির্বাচন সম্পন্ন হয়েছে। সবাইকে ধন্যবাদ।", "The election is over. Thank you all.")); if (now < end) setTimeout(tick, end - now + 1000); return; }
+        const s = Math.floor(d / 1000);
+        $("cdD").textContent = num(Math.floor(s / 86400)); $("cdH").textContent = pad(Math.floor(s / 3600) % 24);
+        $("cdM").textContent = pad(Math.floor(s / 60) % 60); $("cdS").textContent = pad(s % 60);
+      };
+      tick(); if (ok && at > Date.now()) timer = setInterval(tick, 1000);
+    }
     const bnDate = (d) => { if (!d) return ""; const [y, m, dd] = String(d).split("-"); return `${num(+dd).padStart(2, L("০", "0"))}/${num(+m).padStart(2, L("০", "0"))}/${num(+y)}`; };
     const slipFields = (v) => [
       [L("নাম", "Name"), v.name], [L("পিতা", "Father"), v.father], [L("মাতা", "Mother"), v.mother],

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261221-1940">
+<link rel="stylesheet" href="admin.css?v=20261221-2045">
 </head>
 <body>
 
@@ -104,6 +104,15 @@
         <label for="pFb">ফেসবুক লিংক</label><input id="pFb" type="url">
         <div class="factions"><button class="btn gold" type="submit">সংরক্ষণ করুন</button></div>
       </form>
+      <form class="card form" id="eForm">
+        <h3>ইউপি নির্বাচনের সময়</h3>
+        <p class="muted small">ভোটার স্লিপ পেজে এই সময় পর্যন্ত কাউন্টডাউন চলবে (বাংলাদেশ সময়)। ফাঁকা রাখলে "তারিখ শীঘ্রই" দেখাবে।</p>
+        <div class="row2">
+          <div><label for="eAt">ভোটগ্রহণ শুরু</label><input id="eAt" type="datetime-local"></div>
+          <div><label for="eHrs">কত ঘণ্টা চলবে</label><input id="eHrs" type="number" min="1" max="24" value="8"></div>
+        </div>
+        <div class="factions"><button class="btn gold" type="submit">সংরক্ষণ করুন</button></div>
+      </form>
     </section>
 
     <!-- চাকরি / শিক্ষা -->
@@ -184,8 +193,8 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js?v=20261221-1940"></script>
-<script src="bd-map.js?v=20261221-1940"></script>
-<script src="admin.js?v=20261221-1940"></script>
+<script src="config.js?v=20261221-2045"></script>
+<script src="bd-map.js?v=20261221-2045"></script>
+<script src="admin.js?v=20261221-2045"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-1945">
+<link rel="stylesheet" href="style.css?v=20261221-2045">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 </head>
 <body>
@@ -151,6 +151,16 @@
   </section>
 
   <section class="wrap sec pageonly" id="voter">
+    <div class="cdown" id="cdown" aria-live="off">
+      <div class="cdtop"><span class="cdkick" data-en="Election countdown">নির্বাচনের বাকি</span><span class="cddate" id="cdDate"></span></div>
+      <div class="cdgrid" id="cdGrid">
+        <div><b id="cdD">--</b><span data-en="Days">দিন</span></div>
+        <div><b id="cdH">--</b><span data-en="Hours">ঘণ্টা</span></div>
+        <div><b id="cdM">--</b><span data-en="Minutes">মিনিট</span></div>
+        <div><b id="cdS">--</b><span data-en="Seconds">সেকেন্ড</span></div>
+      </div>
+      <p class="cdmsg" id="cdMsg" hidden></p>
+    </div>
     <a class="fbgroup" id="fbGroup" href="https://www.facebook.com/share/g/1G5sFhqXLy/" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
       <span><b data-en="Visit our union's Facebook group for all updates and to share your opinion.">ইউনিয়ন এর সকল আপডেট এবং আপনার মতামত প্রকাশ করতে ভিজিট করুন।</b><em data-en="Open Facebook group →">ফেসবুক গ্রুপে যান →</em></span>
@@ -259,13 +269,13 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-1945"></script>
-<script src="bd-map.js?v=20261221-1945"></script>
+<script src="config.js?v=20261221-2045"></script>
+<script src="bd-map.js?v=20261221-2045"></script>
 <script>
 // অ্যাডমিন প্যানেলে বদলানো তথ্য (site_settings) আগে এনে তারপর সাইট চালু হয়
 (function () {
   var S = window.SITE || {}, done = false;
-  function go() { if (done) return; done = true; var s = document.createElement("script"); s.src = "app.js?v=20261221-1945"; document.body.appendChild(s); }
+  function go() { if (done) return; done = true; var s = document.createElement("script"); s.src = "app.js?v=20261221-2045"; document.body.appendChild(s); }
   if (!S.supabaseUrl || !S.supabaseAnonKey) return go();
   var t = setTimeout(go, 2500);
   fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=key,value", { headers: { apikey: S.supabaseAnonKey } })
@@ -275,6 +285,7 @@
       rows.forEach(function (r) {
         var k = r.key, v = r.value;
         if (k === "profile" && v && typeof v === "object") { Object.keys(v).forEach(function (p) { if (v[p] !== "" && v[p] != null) S[p] = v[p]; }); if (S.en) { delete S.en.tagline; delete S.en.intro; } }
+        else if (k === "election" && v && typeof v === "object") { if (v.at) S.electionAt = v.at; if (v.hours) S.electionHours = v.hours; }
         else if (["career", "education", "visited", "photos", "travels", "socials"].indexOf(k) >= 0 && Array.isArray(v)) { S[k] = v; if (S.en) delete S.en[k]; }
       });
     })

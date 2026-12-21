@@ -94,7 +94,7 @@
   });
   $("moreDlg").addEventListener("click", (e) => { if (e.target === $("moreDlg")) $("moreDlg").close(); });
 
-  function renderAll() { renderHome(); renderW(); renderM(); renderProfile(); careerEd.render(); eduEd.render(); renderTravel(); renderPhotos(); }
+  function renderAll() { renderHome(); renderW(); renderM(); renderProfile(); renderElection(); careerEd.render(); eduEd.render(); renderTravel(); renderPhotos(); }
 
   // ---- ড্যাশবোর্ড ----
   function renderHome() {
@@ -188,6 +188,19 @@
     const fb = $("pFb").value.trim();
     const socials = [...(cfg("socials") || []).filter((s) => s.name !== "Facebook"), ...(fb ? [{ name: "Facebook", url: fb }] : [])];
     try { await setting("profile", profile); await setting("socials", socials); settings.profile = profile; settings.socials = socials; toast("পরিচিতি সংরক্ষণ হয়েছে ✓"); }
+    catch (err) { toast("সংরক্ষণ হয়নি: " + err.message, 1); }
+  });
+
+  // ---- নির্বাচনের সময় ----
+  function renderElection() {
+    const e = settings.election || { at: C.electionAt, hours: C.electionHours };
+    $("eAt").value = e.at ? new Date(new Date(e.at).getTime() + 6 * 3600e3).toISOString().slice(0, 16) : "";
+    $("eHrs").value = e.hours || 8;
+  }
+  $("eForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = $("eAt").value, election = { at: v ? v + ":00+06:00" : "", hours: Math.max(1, Math.min(24, +$("eHrs").value || 8)) };
+    try { await setting("election", election); settings.election = election; toast(v ? "নির্বাচনের সময় সংরক্ষণ হয়েছে ✓" : "সময় মুছে দেওয়া হয়েছে"); }
     catch (err) { toast("সংরক্ষণ হয়নি: " + err.message, 1); }
   });
 
