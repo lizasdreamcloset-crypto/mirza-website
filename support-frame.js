@@ -36,12 +36,12 @@
   // ফিতার উপরে বসানো নামফলক: "আমি" সোনালি, নিজের নাম সাদা
   const plate = (g, mine, C, ring) => {
     const gap = 14, me = "আমি", wide = (t, z) => { g.font = `700 ${z}px ${UI}`; return g.measureText(t).width; };
-    let size = 50;
-    while (mine && size > 38 && wide(me, size) + gap + wide(mine, size) > 340) size -= 1;
-    const two = !!mine && wide(me, size) + gap + wide(mine, size) > 340; // লম্বা নাম আলাদা লাইনে
-    if (two) { size = 46; while (size > 16 && wide(mine, size) > 376) size -= 1; }
-    const a = wide(me, two ? 34 : size), b = mine ? wide(mine, size) : 0, row = two ? a : a + (mine ? gap + b : 0);
-    const half = two ? Math.max(a / 2 + 58, b / 2 + 30) : row / 2 + 58, top = two ? 614 : 650, bot = 731, cut = 26, mid = two ? 646 : 692;
+    let size = 56;
+    while (mine && size > 42 && wide(me, size) + gap + wide(mine, size) > 350) size -= 1;
+    const two = !!mine && wide(me, size) + gap + wide(mine, size) > 350; // লম্বা নাম আলাদা লাইনে
+    if (two) { size = 50; while (size > 16 && wide(mine, size) > 396) size -= 1; }
+    const a = wide(me, two ? 38 : size), b = mine ? wide(mine, size) : 0, row = two ? a : a + (mine ? gap + b : 0);
+    const half = two ? Math.max(a / 2 + 58, b / 2 + 24) : row / 2 + 58, top = two ? 614 : 650, bot = 731, cut = 26, mid = two ? 646 : 692;
     g.beginPath(); g.moveTo(540 - half, bot); g.lineTo(540 - half, top + cut);
     g.quadraticCurveTo(540 - half + cut, top + cut, 540 - half + cut, top); g.lineTo(540 + half - cut, top);
     g.quadraticCurveTo(540 + half - cut, top + cut, 540 + half, top + cut); g.lineTo(540 + half, bot); g.closePath();
@@ -53,7 +53,7 @@
     }
     g.textAlign = "left"; g.textBaseline = "alphabetic";
     const put = (t, x, y, z, color) => { g.font = `700 ${z}px ${UI}`; g.fillStyle = color; g.fillText(t, x, y + z * 0.33); };
-    put(me, 540 - row / 2, mid, two ? 34 : size, C.hi);
+    put(me, 540 - row / 2, mid, two ? 38 : size, C.hi);
     if (mine) put(mine, two ? 540 - b / 2 : 540 - row / 2 + a + gap, two ? 694 : mid, size, "#fff");
   };
   // সব লেখা মাঝের গোল অংশের ভেতরে, যাতে ফেসবুকের গোল প্রোফাইল ছবিতে না কাটে
@@ -79,9 +79,10 @@
     if (d.cand.im || d.demo) badge(196, "#5d5850", () => d.cand.im ? photo(g, d.cand.im, 100, 510, 192, d.cand.v) : person(g, 100, 510, 192));
     if (d.sym.im) badge(884, "#fff", () => photo(g, d.sym.im, 788, 510, 192, d.sym.v, true));
     else if (d.symbol || d.demo) badge(884, "#fff", () => {
-      if (d.symbol) { text(g, "মার্কা", 884, 570, 500, 28, 140, "#333"); text(g, d.symbol, 884, 620, 800, 52, 160, "#111"); }
+      if (d.symbol) { text(g, "মার্কা", 884, 568, 500, 33, 140, "#333"); text(g, d.symbol, 884, 620, 800, 58, 168, "#111"); }
       else text(g, "মার্কা", 884, 606, 700, 48, 150, "#111");
     });
+    g.save(); g.translate(0, -12); // ফিতা একটু উপরে, নিচের বড় লেখার জায়গা রাখতে
     g.fillStyle = C.low;
     for (const s of [-1, 1]) {
       g.beginPath(); g.moveTo(540 + s * 400, 752); g.lineTo(540 + s * 470, 752); g.lineTo(540 + s * 440, 808);
@@ -91,10 +92,11 @@
     rb.addColorStop(0, C.mid); rb.addColorStop(0.5, C.hi); rb.addColorStop(1, C.mid);
     g.fillStyle = rb; g.fillRect(130, 730, 820, 116);
     plate(g, d.mine, C, ring);
-    text(g, (d.name || "প্রার্থীর নাম") + "-কে", 540, 791, 800, 80, 760, C.on);
-    text(g, "সমর্থন করি", 540, 900, 800, 66, 600, C.hi);
-    const lines = [d.post, d.area, d.note].filter(Boolean);
-    lines.forEach((t, i) => text(g, t, 540, 963 + i * 34, i ? 500 : 600, i ? 27 : 32, [600, 500, 390][i], i ? C.hi : "#fff"));
+    text(g, (d.name || "প্রার্থীর নাম") + "-কে", 540, 796, 800, 88, 780, C.on);
+    g.restore();
+    text(g, "সমর্থন করি", 540, 885, 800, 76, 640, C.hi);
+    const lines = [[d.post, 600, 39, "#fff"], [d.area, 500, 33, C.hi], [d.note, 500, 27, C.hi]].filter((l) => l[0]);
+    lines.forEach(([t, w, z, c], i) => text(g, t, 540, [953, 996, 1033][i], w, z, [640, 540, 390][i], c));
   };
 
   // ---- অবস্থা ----
