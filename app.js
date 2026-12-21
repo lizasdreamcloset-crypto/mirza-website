@@ -272,3 +272,14 @@
     finally { send.disabled = false; }
   });
 }
+
+// বক্সের উপর মাউসের আলো
+if (matchMedia("(hover:hover)").matches) {
+  document.addEventListener("pointermove", (e) => {
+    const c = e.target.closest && e.target.closest(".piece,.timeline li,.edu li");
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    c.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+}

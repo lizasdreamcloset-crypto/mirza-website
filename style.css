@@ -357,3 +357,62 @@ body::after{content:"";position:fixed;inset:0;z-index:55;pointer-events:none;opa
 :root[data-theme=light] body::after{opacity:.05;filter:invert(1)}
 @media(max-width:900px){.hbg::after{background:linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent),color-mix(in srgb,var(--bg) 45%,transparent) 50%,var(--bg))}}
 @media(max-width:600px){.hgrid{background-size:64px 64px;opacity:.4}}
+
+/* ===== বক্সের নতুন ডিজাইন (২১ ডিসেম্বর) ===== */
+:root{--edge:light-dark(rgb(138 104 43/.55),rgb(201 169 106/.6));--edgeLo:light-dark(rgb(138 104 43/.12),rgb(201 169 106/.1))}
+.piece,.timeline li,.edu li,.mapcard,.statcard,.dlists > div,.tquote,.trip{
+  border:1px solid transparent!important;
+  background:linear-gradient(165deg,var(--card2),var(--card) 55%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 32%,var(--line) 68%,var(--edgeLo)) border-box!important;
+  box-shadow:0 1px 0 rgb(255 255 255/.04) inset,0 30px 60px -40px rgb(0 0 0/.7);
+  isolation:isolate}
+/* মাউসের আলো */
+.piece::before,.timeline li::before,.edu li::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgb(201 169 106/.14),transparent 60%)}
+.piece:hover::before,.timeline li:hover::before,.edu li:hover::before{opacity:1}
+.piece:hover,.edu li:hover,.timeline li:hover{box-shadow:0 1px 0 rgb(255 255 255/.05) inset,0 40px 70px -40px rgb(0 0 0/.8),0 0 0 1px var(--edgeLo)}
+
+/* লেখার কার্ড */
+.grid{gap:20px;border-top:0;counter-reset:pc}
+.piece{counter-increment:pc;border-radius:var(--r);padding:32px 32px 28px;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.piece:hover{transform:translateY(-6px)}
+.piece::after{content:counter(pc,bengali);position:absolute;top:10px;right:22px;font:400 86px/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--edge);opacity:.55;pointer-events:none;transition:opacity .4s,transform .5s var(--ease)}
+.piece:hover::after{opacity:.9;transform:translateY(-4px)}
+.piece .t{align-self:flex-start;padding:3px 14px;border-radius:999px;border:1px solid var(--edge);font-size:13px;background:var(--edgeLo)}
+.piece h3{padding-right:70px}
+.piece .more{display:inline-flex;align-items:center;gap:10px;color:var(--gold)}
+.piece.q{background:linear-gradient(150deg,color-mix(in srgb,var(--goldBg) 16%,var(--card)),var(--card) 70%) padding-box,linear-gradient(135deg,var(--edge),var(--line) 40%,var(--edgeLo)) border-box!important}
+.piece.q::after{content:"“";font-size:150px;top:-14px;-webkit-text-stroke:0;color:var(--gold);opacity:.18}
+
+/* কর্মজীবন কার্ড */
+.timeline li{overflow:hidden;padding:30px 32px}
+.timeline li:hover{transform:translateY(-4px)}
+.timeline li:first-child{box-shadow:inset 3px 0 0 var(--goldBg),0 30px 60px -40px rgb(0 0 0/.7)}
+.timeline .clogo{box-shadow:0 0 0 1px var(--edge),0 0 0 6px var(--edgeLo);transition:transform .5s var(--ease)}
+.timeline li:hover .clogo{transform:rotate(-4deg) scale(1.05)}
+.timeline li:first-child::after{content:"● বর্তমান";background:var(--edgeLo);color:var(--gold);border:1px solid var(--edge);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgb(201 169 106/0)}0%,100%{box-shadow:0 0 0 0 rgb(201 169 106/.35)}}
+
+/* শিক্ষা কার্ড */
+.edu{gap:20px;counter-reset:ec}
+.edu li{counter-increment:ec;overflow:hidden;padding:30px 28px 28px}
+.edu li::after{content:"";position:absolute;left:28px;right:28px;top:0;height:2px;background:linear-gradient(90deg,var(--goldBg),transparent);transform:scaleX(.25);transform-origin:left;transition:transform .6s var(--ease)}
+.edu li:hover::after{transform:scaleX(1)}
+.edu .yr{color:transparent;-webkit-text-stroke:1px var(--gold);font-size:52px}
+.edu .yr.long{font-size:30px;color:var(--gold);-webkit-text-stroke:0}
+.edu li:hover .yr{color:var(--gold)}
+.edu .yr{transition:color .4s}
+.edu li:first-child{box-shadow:0 0 0 1px var(--edgeLo),0 30px 60px -40px rgb(0 0 0/.7)}
+
+/* ভ্রমণ ও যোগাযোগ */
+.mapcard,.statcard{border-radius:var(--r)}
+form{border:1px solid transparent;background:linear-gradient(165deg,color-mix(in srgb,var(--card2) 80%,transparent),color-mix(in srgb,var(--card) 70%,transparent)) padding-box,linear-gradient(135deg,var(--edge),var(--line) 35%,var(--line) 70%,var(--edgeLo)) border-box;box-shadow:0 40px 80px -50px rgb(0 0 0/.8)}
+
+@media(max-width:700px){
+  .grid{gap:16px}
+  .piece{padding:26px 22px 22px}
+  .piece::after{font-size:64px;right:16px}
+  .piece h3{padding-right:46px}
+  .timeline li{padding:24px 22px}
+  .timeline li:first-child::after{top:18px;right:16px}
+}
+@media(hover:none){.piece:hover,.edu li:hover,.timeline li:hover{transform:none}}
