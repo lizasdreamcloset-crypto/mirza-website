@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-2200">
+<link rel="stylesheet" href="style.css?v=20261221-2350">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -153,6 +153,14 @@
   </section>
 
   <section class="wrap sec pageonly" id="voter">
+    <div class="sfcard">
+      <canvas id="sfTeaser" width="540" height="540" role="img" aria-label="সমর্থনকারী ফ্রেমের নমুনা" data-en-label="Sample support frame"></canvas>
+      <div>
+        <h3 data-en="Support frame">সমর্থনকারী ফ্রেম</h3>
+        <p data-en="Add your photo and your candidate's name to make a profile picture.">আপনার ছবি আর পছন্দের প্রার্থীর নাম বসিয়ে প্রোফাইল ছবি বানান।</p>
+        <button class="btn" id="sfOpen" type="button" data-en="Make your frame">ফ্রেম বানান</button>
+      </div>
+    </div>
     <div class="cdown" id="cdown" aria-live="off">
       <div class="cdtop"><span class="cdkick" data-en="Election countdown">নির্বাচনের বাকি</span><span class="cddate" id="cdDate"></span></div>
       <div class="cdgrid" id="cdGrid">
@@ -257,6 +265,69 @@
   </div>
 </dialog>
 
+<dialog id="sfDlg" class="sfdlg" aria-labelledby="sfTitle">
+  <div class="rhead">
+    <h3 id="sfTitle" data-en="Support frame">সমর্থনকারী ফ্রেম</h3>
+    <button class="close" id="sfClose" type="button" aria-label="বন্ধ করুন" data-en-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sfedit" id="sfEdit">
+    <div class="sfstage"><canvas id="sfCanvas" width="1080" height="1080" role="img" aria-label="আপনার ফ্রেম" data-en-label="Your frame"></canvas></div>
+    <form id="sfForm" novalidate>
+      <label class="btn gold sffile"><span data-l="me" data-en="Add your photo">আপনার ছবি দিন</span><input type="file" accept="image/*" data-k="me" aria-label="আপনার ছবি দিন" data-en-label="Add your photo"></label>
+      <div id="sfAdjust" hidden>
+        <div class="sfpills" id="sfTabs">
+          <button type="button" data-t="me" data-en="Your photo">আপনার ছবি</button>
+          <button type="button" data-t="cand" data-en="Candidate">প্রার্থীর ছবি</button>
+          <button type="button" data-t="sym" data-en="Symbol">মার্কা</button>
+        </div>
+        <label for="sfZoom" data-en="Resize">ছোট-বড় করুন</label>
+        <input id="sfZoom" type="range" min="0.5" max="4" step="0.01" value="1">
+        <div class="sfmove" id="sfMove">
+          <button type="button" data-m="up" aria-label="উপরে" data-en-label="Up">↑</button><button type="button" data-m="down" aria-label="নিচে" data-en-label="Down">↓</button><button type="button" data-m="left" aria-label="বামে" data-en-label="Left">←</button><button type="button" data-m="right" aria-label="ডানে" data-en-label="Right">→</button><button type="button" data-m="out" aria-label="ছোট" data-en-label="Smaller">−</button><button type="button" data-m="in" aria-label="বড়" data-en-label="Larger">+</button>
+          <button type="button" class="wide" data-m="reset" data-en="Reset">আগের মতো করুন</button>
+        </div>
+        <p class="vhelp" data-en="You can also drag the photo with your finger.">আঙুল দিয়ে টেনেও ছবি সরাতে পারবেন।</p>
+      </div>
+      <label for="sfName" data-en="Candidate's name">প্রার্থীর নাম</label>
+      <input id="sfName" maxlength="45" autocomplete="off" placeholder="যাকে সমর্থন করেন তার নাম" data-en-ph="Who you support">
+      <div class="sfrow">
+        <div><label for="sfPost" data-en="Post">পদ</label>
+          <select id="sfPost"><option data-en="Chairman" value="চেয়ারম্যান">চেয়ারম্যান</option><option data-en="Member" value="মেম্বার">মেম্বার</option><option data-en="Women's member" value="মহিলা মেম্বার">মহিলা মেম্বার</option><option data-en="Write my own" value="other">নিজে লিখব</option></select></div>
+        <div><label for="sfWard" data-en="Ward">ওয়ার্ড</label><select id="sfWard"></select></div>
+      </div>
+      <div id="sfOtherBox" hidden><label for="sfOther" data-en="Post (your words)">পদের লেখা</label><input id="sfOther" maxlength="40" autocomplete="off"></div>
+      <label for="sfSymbol" data-en="Symbol name (optional)">মার্কার নাম (ঐচ্ছিক)</label>
+      <input id="sfSymbol" maxlength="20" autocomplete="off">
+      <div class="sfrow">
+        <label class="btn ghost sffile"><span data-l="cand" data-en="Candidate photo">প্রার্থীর ছবি</span><input type="file" accept="image/*" data-k="cand" aria-label="প্রার্থীর ছবি" data-en-label="Candidate photo"></label>
+        <label class="btn ghost sffile"><span data-l="sym" data-en="Symbol picture">মার্কার ছবি</span><input type="file" accept="image/*" data-k="sym" aria-label="মার্কার ছবি" data-en-label="Symbol picture"></label>
+      </div>
+      <label for="sfMine" data-en="Your name (optional)">আপনার নাম (ঐচ্ছিক)</label>
+      <input id="sfMine" maxlength="30" autocomplete="off">
+      <label for="sfArea" data-en="Area">এলাকা</label>
+      <input id="sfArea" maxlength="45" autocomplete="off" value="১২ নং চান্দ্রা ইউনিয়ন">
+      <label for="sfNote" data-en="Bottom line">নিচের লেখা</label>
+      <input id="sfNote" maxlength="45" autocomplete="off">
+      <span class="vlabel" data-en="Colour">রং</span>
+      <div class="sfpills" id="sfColors"></div>
+      <p class="status" id="sfMsg" role="status"></p>
+      <button class="btn" type="submit" data-en="Create picture">ছবি তৈরি করুন</button>
+      <p class="vhelp" data-en="Your photos stay on your phone. Nothing is uploaded.">আপনার ছবি আপনার ফোনেই থাকে, কোথাও আপলোড হয় না।</p>
+    </form>
+  </div>
+  <div class="sfdone" id="sfDone" hidden>
+    <img id="sfOut" alt="আপনার সমর্থনকারী ফ্রেম" data-en-alt="Your support frame">
+    <div class="slipacts">
+      <button class="btn" id="sfShare" type="button" data-en="Share">শেয়ার করুন</button>
+      <a class="btn" id="sfDl" download="somorthon-frame.jpg" href="#" data-en="Download">ডাউনলোড</a>
+      <button class="btn ghost" id="sfBack" type="button" data-en="Edit again">আবার বদলান</button>
+    </div>
+    <p class="vhelp" data-en="If the download does not start, press and hold the picture to save it.">ডাউনলোড না হলে ছবিটির উপর আঙুল চেপে ধরে সেভ করুন।</p>
+  </div>
+</dialog>
+
 <dialog id="imgDlg" class="imgdlg" aria-labelledby="imgTitle">
   <div class="rhead">
     <span class="rtype" id="imgTitle" data-en="Image card">ছবি-কার্ড</span>
@@ -271,13 +342,13 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261221-2200"></script>
-<script src="bd-map.js?v=20261221-2200"></script>
+<script src="config.js?v=20261221-2350"></script>
+<script src="bd-map.js?v=20261221-2350"></script>
 <script>
 // অ্যাডমিন প্যানেলে বদলানো তথ্য (site_settings) আগে এনে তারপর সাইট চালু হয়
 (function () {
   var S = window.SITE || {}, done = false;
-  function go() { if (done) return; done = true; var s = document.createElement("script"); s.src = "app.js?v=20261221-2200"; document.body.appendChild(s); }
+  function go() { if (done) return; done = true; ["app.js", "support-frame.js"].forEach(function (f) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261221-2350"; document.body.appendChild(s); }); }
   if (!S.supabaseUrl || !S.supabaseAnonKey) return go();
   var t = setTimeout(go, 2500);
   fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=key,value", { headers: { apikey: S.supabaseAnonKey } })

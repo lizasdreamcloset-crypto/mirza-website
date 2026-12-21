@@ -1,0 +1,179 @@
+// সমর্থনকারী ফ্রেম (#voter পেজের শুরুতে): সব লেখা, ছবি আর রং ব্যবহারকারী নিজে বসায়।
+// ছবি ব্যবহারকারীর ফোনেই থাকে, কোথাও আপলোড হয় না।
+{
+  const EN = document.documentElement.lang === "en", L = (bn, en) => EN ? en : bn;
+  const $ = (id) => document.getElementById(id);
+  const S = 1080, UI = '"Anek Bangla","Hind Siliguri",sans-serif';
+  // bg: পেছনের রং, hi: উজ্জ্বল, mid: মাঝারি, low: ফিতার ভাঁজ, on: ফিতার লেখা
+  const COLORS = [
+    { name: L("সোনালি", "Gold"), bg: "#0b0a09", glow: "201,169,106", hi: "#f0dcab", mid: "#b8924c", low: "#7d5f28", on: "#0b0a09" },
+    { name: L("সবুজ", "Green"), bg: "#04251b", glow: "60,190,130", hi: "#f6e7b8", mid: "#d0a94f", low: "#86671f", on: "#04251b" },
+    { name: L("লাল", "Red"), bg: "#3a070c", glow: "230,70,70", hi: "#ffe9c2", mid: "#dcae5a", low: "#8f6420", on: "#3a070c" },
+    { name: L("নীল", "Blue"), bg: "#07173a", glow: "80,130,240", hi: "#ffffff", mid: "#b9c9ea", low: "#5d73a6", on: "#07173a" }
+  ];
+  const text = (g, t, x, y, weight, size, max, color) => {
+    do { g.font = `${weight} ${size}px ${UI}`; size -= 1; } while (size > 14 && g.measureText(t).width > max);
+    g.fillStyle = color; g.textAlign = "center"; g.textBaseline = "alphabetic";
+    g.fillText(t, x, y + (size + 1) * 0.33); // y = লেখার মাঝখান
+  };
+  // v: { z: বড়-ছোট, x, y: সরানো } (বাক্সের মাপের অনুপাতে)
+  const photo = (g, im, x, y, w, v, contain) => {
+    const k = (contain ? w / Math.max(im.width, im.height) * 0.7 : w / Math.min(im.width, im.height)) * v.z;
+    const dw = im.width * k, dh = im.height * k;
+    const mx = Math.abs(dw - w) / 2 / w + 0.35, my = Math.abs(dh - w) / 2 / w + 0.35;
+    v.x = Math.max(-mx, Math.min(mx, v.x)); v.y = Math.max(-my, Math.min(my, v.y));
+    g.drawImage(im, x + (w - dw) / 2 + v.x * w, y + (w - dh) / 2 + v.y * w, dw, dh);
+  };
+  const person = (g, x, y, w) => {
+    const cx = x + w / 2; g.fillStyle = "rgba(255,255,255,.3)";
+    g.beginPath(); g.ellipse(cx, y + w * 0.37, w * 0.15, w * 0.185, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(cx, y + w * 0.92, w * 0.35, w * 0.31, 0, 0, 7); g.fill();
+  };
+  const disc = (g, x, y, r, bg, draw) => {
+    g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
+    g.fillStyle = bg; g.fillRect(x - r, y - r, r * 2, r * 2); draw(); g.restore();
+  };
+  // সব লেখা মাঝের গোল অংশের ভেতরে, যাতে ফেসবুকের গোল প্রোফাইল ছবিতে না কাটে
+  const paint = (c, d) => {
+    const g = c.getContext("2d"), C = d.color, k = c.width / S;
+    g.setTransform(k, 0, 0, k, 0, 0);
+    g.fillStyle = C.bg; g.fillRect(0, 0, S, S);
+    const gl = g.createRadialGradient(540, 420, 200, 540, 420, 760);
+    gl.addColorStop(0, `rgba(${C.glow},.36)`); gl.addColorStop(1, `rgba(${C.glow},0)`);
+    g.fillStyle = gl; g.fillRect(0, 0, S, S);
+    const cx = 540, cy = 424, r = 384;
+    disc(g, cx, cy, r, "#38332b", () => {
+      d.me.im ? photo(g, d.me.im, cx - r, cy - r, r * 2, d.me.v) : person(g, cx - r, cy - r, r * 2);
+      const sh = g.createLinearGradient(0, 570, 0, 800);
+      sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.85)");
+      g.fillStyle = sh; g.fillRect(0, 570, S, 260);
+    });
+    const ring = g.createLinearGradient(150, 40, 930, 810);
+    ring.addColorStop(0, C.hi); ring.addColorStop(0.5, C.mid); ring.addColorStop(1, C.hi);
+    g.strokeStyle = ring; g.lineWidth = 14; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
+    g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r + 18, 0, 7); g.stroke();
+    const badge = (x, bg, draw) => { g.fillStyle = ring; g.beginPath(); g.arc(x, 606, 105, 0, 7); g.fill(); disc(g, x, 606, 96, bg, draw); };
+    if (d.cand.im || d.demo) badge(196, "#5d5850", () => d.cand.im ? photo(g, d.cand.im, 100, 510, 192, d.cand.v) : person(g, 100, 510, 192));
+    if (d.sym.im) badge(884, "#fff", () => photo(g, d.sym.im, 788, 510, 192, d.sym.v, true));
+    else if (d.symbol || d.demo) badge(884, "#fff", () => {
+      if (d.symbol) { text(g, "মার্কা", 884, 570, 500, 28, 140, "#333"); text(g, d.symbol, 884, 620, 800, 52, 160, "#111"); }
+      else text(g, "মার্কা", 884, 606, 700, 48, 150, "#111");
+    });
+    text(g, d.mine ? "আমি " + d.mine : "আমি", 540, 684, 700, 54, 440, "#fff");
+    g.fillStyle = C.low;
+    for (const s of [-1, 1]) {
+      g.beginPath(); g.moveTo(540 + s * 400, 752); g.lineTo(540 + s * 470, 752); g.lineTo(540 + s * 440, 808);
+      g.lineTo(540 + s * 462, 862); g.lineTo(540 + s * 360, 862); g.fill();
+    }
+    const rb = g.createLinearGradient(130, 0, 950, 0);
+    rb.addColorStop(0, C.mid); rb.addColorStop(0.5, C.hi); rb.addColorStop(1, C.mid);
+    g.fillStyle = rb; g.fillRect(130, 730, 820, 116);
+    text(g, (d.name || "প্রার্থীর নাম") + "-কে", 540, 791, 800, 80, 760, C.on);
+    text(g, "সমর্থন করি", 540, 900, 800, 66, 600, C.hi);
+    const lines = [d.post, d.area, d.note].filter(Boolean);
+    lines.forEach((t, i) => text(g, t, 540, 963 + i * 34, i ? 500 : 600, i ? 27 : 32, [600, 500, 390][i], i ? C.hi : "#fff"));
+  };
+
+  // ---- অবস্থা ----
+  const view = () => ({ z: 1, x: 0, y: 0 });
+  const pics = { me: { im: null, v: view() }, cand: { im: null, v: view() }, sym: { im: null, v: view() } };
+  let color = COLORS[0], target = "me", queued = 0, outUrl = "", outBlob = null;
+  const at = new Date((window.SITE || {}).electionAt || ""), hasDate = !isNaN(at);
+  if (hasDate) $("sfNote").value = "ভোট " + at.toLocaleDateString("bn-BD", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" });
+  const val = (id) => $(id).value.trim();
+  const data = () => {
+    const p = $("sfPost").value === "other" ? val("sfOther") : $("sfPost").value + " পদপ্রার্থী", w = $("sfWard").value;
+    return { ...pics, color, name: val("sfName"), mine: val("sfMine"), symbol: val("sfSymbol"), area: val("sfArea"), note: val("sfNote"),
+      post: [w && w + " নং ওয়ার্ড", p].filter(Boolean).join(" · ") };
+  };
+  const canvas = $("sfCanvas");
+  const draw = () => { queued = queued || requestAnimationFrame(() => { queued = 0; paint(canvas, data()); }); };
+  const fonts = () => Promise.all([500, 600, 700, 800].map((w) => document.fonts.load(`${w} 40px "Anek Bangla"`, "আমি সমর্থন করি ২"))).catch(() => {});
+  const teaser = () => paint($("sfTeaser"), { ...{ me: {}, cand: {}, sym: {} }, demo: true, color: COLORS[0], post: "চেয়ারম্যান পদপ্রার্থী", area: val("sfArea"), note: val("sfNote") });
+  teaser(); fonts().then(() => { teaser(); draw(); });
+
+  const say = (m, bad) => { $("sfMsg").textContent = m; $("sfMsg").className = "status " + (bad ? "err" : ""); };
+  const wards = () => {
+    const women = $("sfPost").value === "মহিলা মেম্বার", keep = $("sfWard").value;
+    const list = women ? ["১, ২, ৩", "৪, ৫, ৬", "৭, ৮, ৯"] : [..."১২৩৪৫৬৭৮৯"];
+    $("sfWard").innerHTML = `<option value="">${L("ওয়ার্ড নেই", "No ward")}</option>` + list.map((x) => `<option value="${x}">${x} ${L("নং ওয়ার্ড", "")}</option>`).join("");
+    if (list.includes(keep)) $("sfWard").value = keep;
+    $("sfOtherBox").hidden = $("sfPost").value !== "other";
+  };
+  wards();
+
+  // ---- ছবি ----
+  const pick = (t) => {
+    target = t;
+    document.querySelectorAll("#sfTabs button").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.t === t); b.hidden = !pics[b.dataset.t].im; });
+    $("sfTabs").hidden = Object.values(pics).filter((p) => p.im).length < 2;
+    $("sfAdjust").hidden = !pics[t].im; $("sfZoom").value = pics[t].v.z;
+  };
+  const load = (key, file) => {
+    if (!file) return;
+    const im = new Image(), u = URL.createObjectURL(file);
+    im.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      pics[key] = { im: c, v: view() }; document.querySelector(`[data-l=${key}]`).textContent = L("ছবি বদলান", "Change photo");
+      say(""); pick(key); draw();
+      if (key !== "me") $("sfAdjust").scrollIntoView({ block: "end" }); // সরানোর বোতামগুলো সামনে আনা
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); say(L("ছবিটি খোলা গেল না। JPG বা PNG ছবি দিন।", "Could not open that picture. Use a JPG or PNG."), true); };
+    im.src = u;
+  };
+  document.querySelectorAll("#sfDlg input[type=file]").forEach((i) => i.addEventListener("change", () => { load(i.dataset.k, i.files[0]); i.value = ""; }));
+  $("sfTabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.t); });
+  const zoom = (z) => { const v = pics[target].v; v.z = Math.max(0.5, Math.min(4, z)); $("sfZoom").value = v.z; draw(); };
+  $("sfZoom").addEventListener("input", () => zoom(+$("sfZoom").value));
+  $("sfMove").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const v = pics[target].v, m = b.dataset.m;
+    if (m === "in") zoom(v.z * 1.1); else if (m === "out") zoom(v.z / 1.1);
+    else if (m === "reset") { pics[target].v = view(); zoom(1); }
+    else { v.x += { left: -0.04, right: 0.04 }[m] || 0; v.y += { up: -0.04, down: 0.04 }[m] || 0; draw(); }
+  });
+  // আঙুলে টেনে সরানো, দুই আঙুলে ছোট-বড়
+  const pts = new Map(), span = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+  canvas.addEventListener("pointerdown", (e) => { if (!pics[target].im) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", (e) => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const before = pts.size === 2 ? span() : 0, dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX; p.y = e.clientY;
+    if (before) { zoom(pics[target].v.z * span() / before); return; }
+    const box = (target === "me" ? 768 : 192) * canvas.clientWidth / S, v = pics[target].v;
+    v.x += dx / box; v.y += dy / box; draw();
+  });
+  for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, (e) => pts.delete(e.pointerId));
+
+  // ---- লেখা ও রং ----
+  $("sfForm").addEventListener("input", (e) => { if (e.target.id === "sfPost") wards(); if (e.target.type !== "file") { say(""); draw(); } });
+  $("sfForm").addEventListener("submit", (e) => { e.preventDefault(); make(); });
+  $("sfColors").innerHTML = COLORS.map((c, i) => `<button type="button" data-c="${i}" aria-pressed="${!i}"><i style="background:linear-gradient(135deg,${c.bg} 50%,${c.mid} 50%)"></i>${c.name}</button>`).join("");
+  $("sfColors").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    color = COLORS[+b.dataset.c]; $("sfColors").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw();
+  });
+
+  // ---- তৈরি, ডাউনলোড, শেয়ার ----
+  const FILE = "somorthon-frame.jpg";
+  const step = (done) => { $("sfEdit").hidden = done; $("sfDone").hidden = !done; $("sfDlg").scrollTop = 0; };
+  async function make() {
+    if (!pics.me.im) { say(L("আগে আপনার ছবি দিন।", "Add your photo first."), true); return; }
+    if (!val("sfName")) { say(L("প্রার্থীর নাম লিখুন।", "Enter the candidate's name."), true); $("sfName").focus(); return; }
+    await fonts(); paint(canvas, data());
+    outBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.94));
+    outUrl = canvas.toDataURL("image/jpeg", 0.94);
+    $("sfOut").src = outUrl; $("sfDl").href = outUrl;
+    let can = false;
+    try { can = !!(outBlob && navigator.canShare && navigator.canShare({ files: [new File([outBlob], FILE, { type: "image/jpeg" })] })); } catch {}
+    $("sfShare").hidden = !can; step(true);
+  }
+  $("sfShare").addEventListener("click", async () => {
+    try { await navigator.share({ files: [new File([outBlob], FILE, { type: "image/jpeg" })], text: "https://www.mirzaalamin.info/#voter" }); } catch {}
+  });
+  $("sfBack").addEventListener("click", () => step(false));
+  $("sfOpen").addEventListener("click", () => { step(false); pick(target); draw(); $("sfDlg").showModal(); });
+  $("sfClose").addEventListener("click", () => $("sfDlg").close());
+}
