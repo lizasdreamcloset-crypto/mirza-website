@@ -465,19 +465,20 @@ form{border:1px solid transparent;background:linear-gradient(165deg,color-mix(in
 
 /* ===== লোডার: Mirza Alamin টেক্সট এনিমেশন (২১ ডিসেম্বর) ===== */
 .loader{gap:14px;background:radial-gradient(60% 50% at 50% 50%,rgb(201 169 106/.1),transparent 70%),#0b0a09}
-.lname{display:flex;font:italic 500 clamp(44px,11vw,84px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;
-  background:linear-gradient(100deg,#8a682b 0%,#c9a96a 30%,#fff3d6 50%,#c9a96a 70%,#8a682b 100%);background-size:250% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em .08em}
-.lname span{display:inline-block;opacity:0}
+.lname{display:flex;font:italic 500 clamp(44px,11vw,84px)/1.15 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;color:#d9bd85;padding:0 .1em .08em}
+.lname span{display:inline-block;opacity:0;color:#d9bd85;text-shadow:0 0 24px rgb(201 169 106/.35)}
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .lname span:not(.gap){background:linear-gradient(100deg,#a8823e 0%,#c9a96a 35%,#fff3d6 50%,#c9a96a 65%,#a8823e 100%);background-size:300% 100%;background-position:100% 0;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+}
 .lname .gap{width:.28em}
-.loader:not(.done) .lname span{animation:lrise .6s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 35ms) both}
-.loader:not(.done) .lname{animation:lshine 1.6s .35s ease-in-out infinite}
+.loader:not(.done) .lname span{animation:lrise .6s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 35ms) both,lshine 1.4s calc(.35s + var(--i) * 60ms) ease-in-out infinite}
 .lline{width:0;height:1px;background:linear-gradient(90deg,transparent,#c9a96a,transparent)}
 .loader:not(.done) .lline{animation:lline .8s .25s cubic-bezier(.65,0,.35,1) both}
 .lsub{margin:0;font:500 14px var(--ui);word-spacing:.3em;color:#a39a8d;opacity:0}
 .loader:not(.done) .lsub{animation:fadeup .5s .45s both}
 @keyframes lrise{from{opacity:0;transform:translateY(.45em) rotate(6deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes lshine{from{background-position:120% 0}to{background-position:-130% 0}}
+@keyframes lshine{0%{background-position:100% 0}60%,100%{background-position:0% 0}}
 @keyframes lline{to{width:min(260px,60vw)}}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.lname span,.lsub{opacity:1}.lline{width:min(260px,60vw)}}
