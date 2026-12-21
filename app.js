@@ -193,7 +193,7 @@
       ? `<figure class="piece q"><span class="t">${TYPE1.quote}</span><p>“${esc(w.body)}”</p><button class="mkq" type="button" data-q="${w.i}">${IMG_ICON}${L("ছবি বানান", "Make image")}</button></figure>`
       : `<button class="piece" data-i="${w.i}"><span class="t">${esc(TYPE1[w.type] || "")}${w.date ? " · " + esc(w.date) : ""}</span>
            <h3>${esc(w.title)}</h3><p>${esc(w.body)}</p><span class="more">${L("পুরোটা পড়ুন →", "Read in full →")}</span></button>`
-    ).join("") : `<p class="empty">${L("এই ধরনের লেখা এখনো যোগ করা হয়নি।", "Nothing here yet.")}</p>`;
+    ).join("") : `<p class="empty">${writings.length ? L("এই ধরনের লেখা এখনো যোগ করা হয়নি।", "Nothing here yet.") : L("শীঘ্রই নতুন লেখা আসছে।", "New writing coming soon.")}</p>`;
     animate($("list").children);
   };
 
