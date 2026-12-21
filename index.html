@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222-0030">
+<link rel="stylesheet" href="style.css?v=20261222-0050">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -308,7 +308,7 @@
       <input id="sfMine" maxlength="30" autocomplete="off">
       <label for="sfArea" data-en="Area">এলাকা</label>
       <input id="sfArea" maxlength="45" autocomplete="off" value="১২ নং চান্দ্রা ইউনিয়ন">
-      <label for="sfNote" data-en="Bottom line">নিচের লেখা</label>
+      <label for="sfNote" data-en="Extra line (optional)">বাড়তি লেখা (ঐচ্ছিক)</label>
       <input id="sfNote" maxlength="45" autocomplete="off">
       <span class="vlabel" data-en="Colour">রং</span>
       <div class="sfpills" id="sfColors"></div>
@@ -342,13 +342,13 @@
   </div>
 </dialog>
 
-<script src="config.js?v=20261222-0030"></script>
-<script src="bd-map.js?v=20261222-0030"></script>
+<script src="config.js?v=20261222-0050"></script>
+<script src="bd-map.js?v=20261222-0050"></script>
 <script>
 // অ্যাডমিন প্যানেলে বদলানো তথ্য (site_settings) আগে এনে তারপর সাইট চালু হয়
 (function () {
   var S = window.SITE || {}, done = false;
-  function go() { if (done) return; done = true; ["app.js", "support-frame.js"].forEach(function (f) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261222-0030"; document.body.appendChild(s); }); }
+  function go() { if (done) return; done = true; ["app.js", "support-frame.js"].forEach(function (f) { var s = document.createElement("script"); s.async = false; s.src = f + "?v=20261222-0050"; document.body.appendChild(s); }); }
   if (!S.supabaseUrl || !S.supabaseAnonKey) return go();
   var t = setTimeout(go, 2500);
   fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/site_settings?select=key,value", { headers: { apikey: S.supabaseAnonKey } })
