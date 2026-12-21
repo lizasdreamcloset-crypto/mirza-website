@@ -241,7 +241,7 @@
   let first = true;
   const go = () => {
     loader.classList.remove("done");
-    setTimeout(() => { route(); loader.classList.add("done"); }, calm ? 0 : first ? 650 : 550);
+    setTimeout(() => { route(); loader.classList.add("done"); }, calm ? 0 : first ? 1000 : 850);
     first = false;
   };
   addEventListener("hashchange", go);
