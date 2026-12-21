@@ -484,3 +484,20 @@ form{border:1px solid transparent;background:linear-gradient(165deg,color-mix(in
 @media(prefers-reduced-motion:reduce){.lname span,.lsub{opacity:1}.lline{width:min(260px,60vw)}}
 
 .edu .grp{display:inline-block;margin:8px 0 2px;padding:2px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--edgeLo);color:var(--gold);font:500 13px var(--ui)}
+
+/* ===== ভাষা বাটন, ছবি-কার্ড (২১ ডিসেম্বর) ===== */
+.icon.lang{font:600 14px var(--ui);width:auto;min-width:44px;padding:0 12px;border-radius:999px}
+.mkq{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--edgeLo);color:var(--gold);font:500 14px var(--ui);cursor:pointer;transition:background .25s,color .25s}
+.mkq:hover{background:var(--goldBg);color:var(--onGold)}
+.mkimg{margin-top:34px;gap:8px}
+.imgdlg{width:min(520px,calc(100% - 20px));padding:clamp(18px,4vw,30px)}
+.imgdlg img{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain;border-radius:14px;margin:6px 0 18px;background:#0b0a09}
+.imgacts{display:flex;flex-wrap:wrap;gap:10px}
+.imgacts .btn{flex:1 1 140px}
+.imgacts .btn[hidden]{display:none}
+/* ইংরেজি সংস্করণ */
+html[lang=en] .timeline li:first-child::after{content:"● Current"}
+html[lang=en] .piece::after{content:counter(pc)}
+html[lang=en] .piece.q::after{content:"“"}
+html[lang=en] .lsub{word-spacing:normal;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+@media(max-width:900px){html[lang=en] .links a:not(.btn)::before{content:"0" counter(mi)}}

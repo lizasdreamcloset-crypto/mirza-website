@@ -1,8 +1,30 @@
 {
-  const S = window.SITE || {};
+  const RAW = window.SITE || {};
+  // ---- ভাষা: বাংলা / ইংরেজি (EN বাটন) ----
+  const EN = document.documentElement.lang === "en";
+  const L = (bn, en) => EN ? en : bn;
+  const LOC = EN ? "en-US" : "bn-BD";
+  const num = (n) => Number(n).toLocaleString(LOC, { useGrouping: false });
+  const mergeList = (a = [], b = []) => a.map((x, i) => ({ ...x, ...(b[i] || {}) }));
+  const S = EN && RAW.en ? { ...RAW, ...RAW.en, career: mergeList(RAW.career, RAW.en.career), education: mergeList(RAW.education, RAW.en.education) } : RAW;
+  const NAME = L("মির্জা আল আমিন", "Mirza Alamin");
   const $ = (id) => document.getElementById(id);
+  if (EN) {
+    document.querySelectorAll("[data-en]").forEach((el) => { el.textContent = el.dataset.en; });
+    document.querySelectorAll("[data-en-label]").forEach((el) => el.setAttribute("aria-label", el.dataset.enLabel));
+    document.querySelectorAll("[data-en-alt]").forEach((el) => { el.alt = el.dataset.enAlt; });
+    document.title = NAME;
+  }
+  $("langBtn").textContent = EN ? "বাং" : "EN";
+  $("langBtn").addEventListener("click", () => {
+    try { localStorage.setItem("lang", EN ? "bn" : "en"); } catch {}
+    location.reload();
+  });
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const TYPES = { all: "সব", poem: "কবিতা", story: "গল্প", quote: "উক্তি" };
+  const TYPES = EN ? { all: "All", poem: "Poems", story: "Stories", quote: "Quotes" } : { all: "সব", poem: "কবিতা", story: "গল্প", quote: "উক্তি" };
+  const IMG_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>`;
+  const TYPE1 = EN ? { poem: "Poem", story: "Story", quote: "Quote" } : TYPES;
+  const tw = (w) => EN ? { ...w, title: w.title_en || w.title, body: w.body_en || w.body } : w;
   const hasDb = !!(S.supabaseUrl && S.supabaseAnonKey);
   const api = (path, opts = {}) => fetch(S.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + path, {
     ...opts,
@@ -11,7 +33,7 @@
 
   $("tagline").textContent = S.tagline || "";
   $("intro").textContent = S.intro || "";
-  $("year").textContent = new Date().getFullYear().toLocaleString("bn-BD", { useGrouping: false });
+  $("year").textContent = num(new Date().getFullYear());
   $("mailLink").textContent = S.email || "";
   $("mailLink").href = "mailto:" + (S.email || "");
   // লোগো: Simple Icons (CC0)
@@ -24,41 +46,44 @@
     `<a class="soc ${esc(s.name.toLowerCase())}" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.name)}" title="${esc(s.name)}">${ICONS[s.name] ? `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="${ICONS[s.name]}"/></svg>` : esc(s.name)}</a>`).join("");
 
   $("careerList").innerHTML = (S.career || []).map((c) =>
-    `<li>${c.logo ? `<img class="clogo" src="${esc(c.logo)}" alt="${esc(c.where)} লোগো" loading="lazy" onerror="this.remove()">` : ""}<em>${esc(c.when)}</em><b>${esc(c.what)}</b><i>${esc(c.where)}</i>${c.text ? `<span>${esc(c.text)}</span>` : ""}</li>`).join("");
+    `<li>${c.logo ? `<img class="clogo" src="${esc(c.logo)}" alt="${esc(c.where)} ${L("লোগো", "logo")}" loading="lazy" onerror="this.remove()">` : ""}<em>${esc(c.when)}</em><b>${esc(c.what)}</b><i>${esc(c.where)}</i>${c.text ? `<span>${esc(c.text)}</span>` : ""}</li>`).join("");
   $("eduList").innerHTML = (S.education || []).map((e) => `
     <li><span class="yr${String(e.when).length > 6 ? " long" : ""}">${esc(e.when)}</span><h3>${esc(e.degree)}</h3>${e.group ? `<span class="grp">${esc(e.group)}</span>` : ""}<p>${esc(e.where)}</p>${e.result ? `<span class="res">${esc(e.result)}</span>` : ""}</li>`).join("");
 
   // ---- আমার ভ্রমণ: মানচিত্র আর হিসাব ----
-  const bnNum = (n, d = 0) => Number(n).toLocaleString("bn-BD", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
+  const bnNum = (n, d = 0) => Number(n).toLocaleString(LOC, { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
   const nrm = (t) => String(t).normalize("NFC").replace(/\s+/g, "");
   const MAP = window.BD_MAP || [];
   const seen = new Set((S.visited || []).map(nrm));
   const isV = (d) => seen.has(nrm(d.bn));
+  const dn = (d) => EN ? d.en : d.bn;
+  const ti = EN ? "" : "টি";
   const vis = MAP.filter(isV), rem = MAP.filter((d) => !isV(d));
   const pv = MAP.length ? vis.length / MAP.length * 100 : 0;
-  $("bdMap").innerHTML = MAP.map((d, i) => `<path d="${d.d}" class="${isV(d) ? "v" : "r"}" data-i="${i}" tabindex="0" aria-label="${esc(d.bn)}"><title>${esc(d.bn)}</title></path>`).join("")
-    + vis.map((d) => `<text x="${d.x}" y="${d.y}">${esc(d.bn)}</text>`).join("");
+  $("bdMap").innerHTML = MAP.map((d, i) => `<path d="${d.d}" class="${isV(d) ? "v" : "r"}" data-i="${i}" tabindex="0" aria-label="${esc(dn(d))}"><title>${esc(dn(d))}</title></path>`).join("")
+    + vis.map((d) => `<text x="${d.x}" y="${d.y}">${esc(dn(d))}</text>`).join("");
   const info = $("mapInfo");
   const pick = (el) => {
     const d = MAP[+el.dataset.i]; if (!d) return;
     $("bdMap").querySelectorAll(".on").forEach((p) => p.classList.remove("on")); el.classList.add("on");
-    info.textContent = d.bn + (isV(d) ? " · ঘুরেছি ✓" : " · এখনো বাকি");
+    info.textContent = dn(d) + (isV(d) ? L(" · ঘুরেছি ✓", " · visited ✓") : L(" · এখনো বাকি", " · not yet"));
     info.className = "mapinfo " + (isV(d) ? "iv" : "ir");
   };
   $("bdMap").addEventListener("click", (e) => { const p = e.target.closest("path"); if (p) pick(p); });
   $("bdMap").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("path")) { e.preventDefault(); pick(e.target); } });
   $("ring").style.setProperty("--p", pv.toFixed(2));
   $("pctV").textContent = bnNum(pv, 2) + "%";
-  $("nAll").textContent = bnNum(MAP.length) + "টি";
-  $("nV").textContent = bnNum(vis.length) + "টি";
-  $("nR").textContent = bnNum(rem.length) + "টি";
+  $("nAll").textContent = bnNum(MAP.length) + ti;
+  $("nV").textContent = bnNum(vis.length) + ti;
+  $("nR").textContent = bnNum(rem.length) + ti;
   $("barV").style.width = pv.toFixed(2) + "%";
-  $("labV").textContent = `ঘুরেছি ${bnNum(vis.length)}টি (${bnNum(pv, 2)}%)`;
-  $("labR").textContent = `বাকি ${bnNum(rem.length)}টি (${bnNum(100 - pv, 2)}%)`;
-  $("hV").textContent = bnNum(vis.length); $("hR").textContent = bnNum(rem.length);
-  const byBn = (a, b) => a.bn.localeCompare(b.bn, "bn");
-  $("listV").innerHTML = vis.sort(byBn).map((d) => `<li>${esc(d.bn)}</li>`).join("");
-  $("listR").innerHTML = rem.sort(byBn).map((d) => `<li>${esc(d.bn)}</li>`).join("");
+  $("labV").textContent = L(`ঘুরেছি ${bnNum(vis.length)}টি`, `Visited ${vis.length}`) + ` (${bnNum(pv, 2)}%)`;
+  $("labR").textContent = L(`বাকি ${bnNum(rem.length)}টি`, `Remaining ${rem.length}`) + ` (${bnNum(100 - pv, 2)}%)`;
+  $("hV").textContent = L(`যে ${bnNum(vis.length)}টি জেলা ঘুরেছি`, `${vis.length} districts I have visited`);
+  $("hR").textContent = L(`যে ${bnNum(rem.length)}টি জেলা বাকি`, `${rem.length} districts still to go`);
+  const byBn = (a, b) => dn(a).localeCompare(dn(b), EN ? "en" : "bn");
+  $("listV").innerHTML = vis.sort(byBn).map((d) => `<li>${esc(dn(d))}</li>`).join("");
+  $("listR").innerHTML = rem.sort(byBn).map((d) => `<li>${esc(dn(d))}</li>`).join("");
   $("tripList").innerHTML = (S.travels || []).map((t) => `
     <article class="trip">
       ${t.photo ? `<div class="tpic"><img src="${esc(t.photo)}" alt="${esc(t.place)}" loading="lazy"></div>` : ""}
@@ -71,7 +96,7 @@
     let open = false;
     const draw = () => {
       items.forEach((li, i) => { li.hidden = !open && i >= limit; });
-      btn.textContent = open ? "কম দেখুন ↑" : `আরও দেখুন (${(items.length - limit).toLocaleString("bn-BD")}টি) ↓`;
+      btn.textContent = open ? L("কম দেখুন ↑", "Show less ↑") : L(`আরও দেখুন (${num(items.length - limit)}টি) ↓`, `See more (${items.length - limit}) ↓`);
     };
     btn.hidden = items.length <= limit;
     btn.addEventListener("click", () => {
@@ -88,10 +113,10 @@
   const photos = (S.photos || []).filter(Boolean);
   const slidesEl = $("slides"), dotsEl = $("dots");
   slidesEl.innerHTML = photos.length
-    ? photos.map((src, i) => `<figure class="slide"><img src="${esc(src)}" alt="মির্জা আল আমিনের ছবি ${(i + 1).toLocaleString("bn-BD")}" ${i ? 'loading="lazy"' : ""}></figure>`).join("")
-    : [1, 2, 3].map((n) => `<figure class="slide ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><figcaption>আপনার ছবি ${n.toLocaleString("bn-BD")}</figcaption></figure>`).join("");
+    ? photos.map((src, i) => `<figure class="slide"><img src="${esc(src)}" alt="${L("মির্জা আল আমিনের ছবি", "Photo of Mirza Alamin")} ${num(i + 1)}" ${i ? 'loading="lazy"' : ""}></figure>`).join("")
+    : [1, 2, 3].map((n) => `<figure class="slide ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><figcaption>${L("আপনার ছবি", "Your photo")} ${num(n)}</figcaption></figure>`).join("");
   const slides = [...slidesEl.children];
-  dotsEl.innerHTML = slides.map((_, i) => `<button aria-label="ছবি ${(i + 1).toLocaleString("bn-BD")}"></button>`).join("");
+  dotsEl.innerHTML = slides.map((_, i) => `<button aria-label="${L("ছবি", "Photo")} ${num(i + 1)}"></button>`).join("");
   const dots = [...dotsEl.children];
   let cur = 0, timer = null;
   const show = (n) => {
@@ -157,15 +182,15 @@
       `<button role="tab" aria-selected="${k === current}" data-type="${k}">${label}</button>`).join("");
   };
   const renderList = () => {
-    const all = writings.map((w, i) => ({ ...w, i })).filter((w) => current === "all" || w.type === current);
+    const all = writings.map((w, i) => ({ ...tw(w), i })).filter((w) => current === "all" || w.type === current);
     const items = expanded ? all : all.slice(0, LIMIT);
     $("moreBtn").hidden = isSub || all.length <= LIMIT;
-    $("moreBtn").textContent = expanded ? "কম দেখুন ↑" : `আরও দেখুন (${(all.length - LIMIT).toLocaleString("bn-BD")}টি) ↓`;
+    $("moreBtn").textContent = expanded ? L("কম দেখুন ↑", "Show less ↑") : L(`আরও দেখুন (${num(all.length - LIMIT)}টি) ↓`, `See more (${all.length - LIMIT}) ↓`);
     $("list").innerHTML = items.length ? items.map((w) => w.type === "quote"
-      ? `<figure class="piece q"><span class="t">${TYPES.quote}</span><p>“${esc(w.body)}”</p></figure>`
-      : `<button class="piece" data-i="${w.i}"><span class="t">${esc(TYPES[w.type] || "")}${w.date ? " · " + esc(w.date) : ""}</span>
-           <h3>${esc(w.title)}</h3><p>${esc(w.body)}</p><span class="more">পুরোটা পড়ুন →</span></button>`
-    ).join("") : `<p class="empty">এই ধরনের লেখা এখনো যোগ করা হয়নি।</p>`;
+      ? `<figure class="piece q"><span class="t">${TYPE1.quote}</span><p>“${esc(w.body)}”</p><button class="mkq" type="button" data-q="${w.i}">${IMG_ICON}${L("ছবি বানান", "Make image")}</button></figure>`
+      : `<button class="piece" data-i="${w.i}"><span class="t">${esc(TYPE1[w.type] || "")}${w.date ? " · " + esc(w.date) : ""}</span>
+           <h3>${esc(w.title)}</h3><p>${esc(w.body)}</p><span class="more">${L("পুরোটা পড়ুন →", "Read in full →")}</span></button>`
+    ).join("") : `<p class="empty">${L("এই ধরনের লেখা এখনো যোগ করা হয়নি।", "Nothing here yet.")}</p>`;
     animate($("list").children);
   };
 
@@ -182,11 +207,14 @@
 
   // পড়ার জানালা
   const reader = $("reader");
+  let openW = null;
   $("list").addEventListener("click", (e) => {
+    const q = e.target.closest("button[data-q]");
+    if (q) { makeCard(tw(writings[+q.dataset.q])); return; }
     const b = e.target.closest("button[data-i]");
     if (!b) return;
-    const w = writings[+b.dataset.i];
-    $("rType").textContent = TYPES[w.type] || "";
+    const w = openW = tw(writings[+b.dataset.i]);
+    $("rType").textContent = TYPE1[w.type] || "";
     $("rTitle").textContent = w.title || "";
     $("rDate").textContent = w.date || "";
     $("rBody").textContent = w.body || "";
@@ -195,6 +223,7 @@
     reader.scrollTop = 0;
   });
   $("rClose").addEventListener("click", () => reader.close());
+  $("rImg").addEventListener("click", () => { if (openW) makeCard(openW); });
   reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
 
   const draw = () => { renderTabs(); renderList(); };
@@ -209,7 +238,13 @@
   }
 
   // ---- আলাদা পেজ: মেনু থেকে খুললে শুধু ওই অংশ নিজের পেজে দেখায় ----
-  const PAGES = {
+  const PAGES = EN ? {
+    writing: ["Writings", "My poems, stories and quotes, all in one place."],
+    career: ["Career", "Where I have worked, and what I learned."],
+    education: ["Education", "From primary school to Honours."],
+    travel: ["My Travels", "My story of exploring Bangladesh: the districts I have seen, and how many remain."],
+    contact: ["Contact", "If you liked a piece, or have an opinion or proposal, write to me."]
+  } : {
     writing: ["লেখালেখি", "আমার লেখা কবিতা, গল্প আর উক্তি, সব এক জায়গায়।"],
     career: ["চাকরি জীবন", "যেখানে কাজ করেছি, যা শিখেছি।"],
     education: ["শিক্ষাগত যোগ্যতা", "প্রাথমিক বিদ্যালয় থেকে অনার্স পর্যন্ত।"],
@@ -231,7 +266,7 @@
     document.querySelectorAll("main > section").forEach((sec) => sec.classList.toggle("current", sec.id === key));
     document.querySelectorAll(".links a").forEach((a) => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + key));
     if (page) { $("pTitle").textContent = page[0]; $("pSub").textContent = page[1]; }
-    document.title = page ? page[0] + " · মির্জা আল আমিন" : "মির্জা আল আমিন";
+    document.title = page ? page[0] + " · " + NAME : NAME;
     expanded = isSub; renderList(); careerAll(isSub); eduAll(isSub);
     scrollTo({ top: 0, behavior: "instant" });
     stagger(isSub
@@ -254,7 +289,7 @@
     links.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
     btn.setAttribute("aria-expanded", open);
-    btn.setAttribute("aria-label", open ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+    btn.setAttribute("aria-label", open ? L("মেনু বন্ধ করুন", "Close menu") : L("মেনু খুলুন", "Open menu"));
   };
   $("mSoc").innerHTML = $("socials").innerHTML;
   btn.addEventListener("click", () => setMenu(!links.classList.contains("open")));
@@ -269,16 +304,95 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = { name: $("name").value.trim(), email: $("email").value.trim(), message: $("message").value.trim() };
-    if (!data.name || !data.message || !/^\S+@\S+\.\S+$/.test(data.email)) { say("নাম, সঠিক ইমেইল আর বার্তা তিনটিই লিখুন।", "err"); return; }
-    if (!hasDb) { say("ফর্মটি এখনো চালু হয়নি। আপাতত ইমেইলে লিখুন: " + (S.email || ""), "err"); return; }
-    send.disabled = true; say("পাঠানো হচ্ছে…", "");
+    if (!data.name || !data.message || !/^\S+@\S+\.\S+$/.test(data.email)) { say(L("নাম, সঠিক ইমেইল আর বার্তা তিনটিই লিখুন।", "Please enter your name, a valid email and a message."), "err"); return; }
+    if (!hasDb) { say(L("ফর্মটি এখনো চালু হয়নি। আপাতত ইমেইলে লিখুন: ", "The form is not active yet. For now, please email: ") + (S.email || ""), "err"); return; }
+    send.disabled = true; say(L("পাঠানো হচ্ছে…", "Sending…"), "");
     try {
       const res = await api("messages", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(data) });
       if (!res.ok) throw new Error(res.status);
-      form.reset(); say("ধন্যবাদ! আপনার বার্তা পৌঁছেছে।", "ok");
-    } catch { say("বার্তা পাঠানো গেল না। একটু পরে আবার চেষ্টা করুন বা ইমেইল করুন।", "err"); }
+      form.reset(); say(L("ধন্যবাদ! আপনার বার্তা পৌঁছেছে।", "Thank you! Your message has arrived."), "ok");
+    } catch { say(L("বার্তা পাঠানো গেল না। একটু পরে আবার চেষ্টা করুন বা ইমেইল করুন।", "Could not send. Please try again later or email me."), "err"); }
     finally { send.disabled = false; }
   });
+  // ---- উক্তি/লেখা থেকে ছবি-কার্ড (ডাউনলোড বা শেয়ার) ----
+  const imgDlg = $("imgDlg");
+  $("imgClose").addEventListener("click", () => imgDlg.close());
+  imgDlg.addEventListener("click", (e) => { if (e.target === imgDlg) imgDlg.close(); });
+  let cardBlob = null;
+  $("imgShare").addEventListener("click", async () => {
+    if (!cardBlob) return;
+    const file = new File([cardBlob], "mirza-alamin.png", { type: "image/png" });
+    try { await navigator.share({ files: [file], title: NAME }); } catch {}
+  });
+  async function makeCard(w) {
+    const W = 1080, H = 1350, P = 110;
+    const serif = '"Tiro Bangla","Hind Siliguri",Georgia,serif', ui = '"Anek Bangla","Hind Siliguri",sans-serif';
+    try { await Promise.all([document.fonts.load(`60px ${serif}`, w.body), document.fonts.load(`600 34px ${ui}`, NAME), document.fonts.load('italic 500 40px "Cormorant Garamond"')]); } catch {}
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const g = c.getContext("2d");
+    g.fillStyle = "#0b0a09"; g.fillRect(0, 0, W, H);
+    let rg = g.createRadialGradient(W * 0.85, H * 0.1, 0, W * 0.85, H * 0.1, W * 0.9);
+    rg.addColorStop(0, "rgba(201,169,106,.22)"); rg.addColorStop(1, "rgba(201,169,106,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    rg = g.createRadialGradient(W * 0.1, H, 0, W * 0.1, H, W * 0.7);
+    rg.addColorStop(0, "rgba(201,169,106,.12)"); rg.addColorStop(1, "rgba(201,169,106,0)");
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(201,169,106,.75)"; g.lineWidth = 2; g.strokeRect(50, 50, W - 100, H - 100);
+    g.strokeStyle = "rgba(201,169,106,.3)"; g.lineWidth = 1; g.strokeRect(64, 64, W - 128, H - 128);
+    // উপরের লেবেল
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#c9a96a"; g.font = `500 30px ${ui}`;
+    const label = TYPE1[w.type] || "";
+    g.fillText(label, W / 2, 150);
+    const lw = g.measureText(label).width / 2 + 24;
+    g.fillRect(W / 2 - lw - 70, 150, 70, 1.5); g.fillRect(W / 2 + lw, 150, 70, 1.5);
+    // লেখা ভাগ করে লাইন বানানো
+    const isQ = w.type === "quote";
+    const src = isQ ? w.body : String(w.body || "").split(/\n/).slice(0, 12).join("\n");
+    const wrap = (txt, size) => {
+      g.font = `${size}px ${serif}`;
+      const out = [];
+      String(txt).split("\n").forEach((para) => {
+        if (!para.trim()) { out.push(""); return; }
+        let line = "";
+        para.split(/\s+/).forEach((word) => {
+          const t = line ? line + " " + word : word;
+          if (g.measureText(t).width > W - P * 2 && line) { out.push(line); line = word; } else line = t;
+        });
+        out.push(line);
+      });
+      return out;
+    };
+    const top = isQ ? 370 : 350, bottom = H - 300;
+    let size = isQ ? 66 : 46, lines, lh;
+    for (;;) { lines = wrap(src, size); lh = size * 1.6; if (lines.length * lh <= bottom - top || size <= 28) break; size -= 3; }
+    let y = top + (bottom - top - lines.length * lh) / 2 + lh / 2;
+    if (!isQ && w.title) {
+      g.fillStyle = "#e3c98f"; g.font = `${Math.min(64, size + 16)}px ${serif}`;
+      g.fillText(w.title, W / 2, 262);
+    }
+    if (isQ) {
+      g.fillStyle = "rgba(201,169,106,.22)"; g.font = `italic 500 300px "Cormorant Garamond",Georgia,serif`;
+      g.fillText("“", W / 2, 330);
+    }
+    g.fillStyle = "#eee8dd"; g.font = `${size}px ${serif}`;
+    lines.forEach((ln) => { g.fillText(ln, W / 2, y); y += lh; });
+    // নিচে নাম
+    g.fillStyle = "#c9a96a"; g.fillRect(W / 2 - 40, H - 230, 80, 2);
+    g.font = `600 40px ${ui}`; g.fillText(NAME, W / 2, H - 175);
+    g.fillStyle = "#a39a8d"; g.font = `italic 500 30px "Cormorant Garamond",Georgia,serif`;
+    g.fillText(/^https?:/.test(location.protocol) && !/claude|localhost|usercontent/.test(location.host) ? location.host : "Mirza Alamin", W / 2, H - 125);
+    const url = c.toDataURL("image/png");
+    cardBlob = await new Promise((r) => c.toBlob(r, "image/png"));
+    $("imgPrev").src = url; $("imgPrev").alt = (w.title || label) + " · " + NAME;
+    $("imgDl").href = url;
+    let canShare = false;
+    try { canShare = !!(navigator.canShare && cardBlob && navigator.canShare({ files: [new File([cardBlob], "a.png", { type: "image/png" })] })); } catch {}
+    $("imgShare").hidden = !canShare;
+    if (reader.open) reader.close();
+    imgDlg.showModal();
+  }
+
 }
 
 // বক্সের উপর মাউসের আলো

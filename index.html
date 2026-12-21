@@ -10,24 +10,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-0335">
-<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="style.css?v=20261221-0420">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem("lang")==="en")document.documentElement.lang="en"}catch{}</script>
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true"><div class="lname"><span style="--i:0">M</span><span style="--i:1">i</span><span style="--i:2">r</span><span style="--i:3">z</span><span style="--i:4">a</span><span class="gap"> </span><span style="--i:5">A</span><span style="--i:6">l</span><span style="--i:7">a</span><span style="--i:8">m</span><span style="--i:9">i</span><span style="--i:10">n</span></div><div class="lline"></div><p class="lsub">লেখা · জীবন · ভ্রমণ</p></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="lname"><span style="--i:0">M</span><span style="--i:1">i</span><span style="--i:2">r</span><span style="--i:3">z</span><span style="--i:4">a</span><span class="gap"> </span><span style="--i:5">A</span><span style="--i:6">l</span><span style="--i:7">a</span><span style="--i:8">m</span><span style="--i:9">i</span><span style="--i:10">n</span></div><div class="lline"></div><p class="lsub" data-en="Writing · Life · Travel">লেখা · জীবন · ভ্রমণ</p></div>
 <header class="nav" id="nav">
   <div class="navin">
-    <a class="logo" href="#top"><span class="mark"><img src="images/avatar.jpg" alt=""></span><span>মির্জা আল আমিন</span></a>
+    <a class="logo" href="#top"><span class="mark"><img src="images/avatar.jpg" alt=""></span><span data-en="Mirza Alamin">মির্জা আল আমিন</span></a>
     <nav class="links" id="links">
-      <a href="#writing">লেখালেখি</a>
-      <a href="#career">চাকরি জীবন</a>
-      <a href="#education">শিক্ষা</a>
-      <a href="#travel">আমার ভ্রমণ</a>
-      <a class="btn small" href="#contact">যোগাযোগ</a>
-      <div class="mfoot"><p aria-hidden="true">যুক্ত থাকুন</p><div class="msoc" id="mSoc"></div></div>
+      <a href="#writing" data-en="Writings">লেখালেখি</a>
+      <a href="#career" data-en="Career">চাকরি জীবন</a>
+      <a href="#education" data-en="Education">শিক্ষা</a>
+      <a href="#travel" data-en="My Travels">আমার ভ্রমণ</a>
+      <a class="btn small" href="#contact" data-en="Contact">যোগাযোগ</a>
+      <div class="mfoot"><p aria-hidden="true" data-en="Stay connected">যুক্ত থাকুন</p><div class="msoc" id="mSoc"></div></div>
     </nav>
     <div class="tools">
-      <button class="icon" id="themeBtn" aria-label="ডার্ক/লাইট মোড বদলান">
+      <button class="icon lang" id="langBtn" aria-label="Switch to English" data-en-label="বাংলায় দেখুন">EN</button>
+      <button class="icon" id="themeBtn" aria-label="ডার্ক/লাইট মোড বদলান" data-en-label="Switch dark/light mode">
         <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
       </button>
@@ -41,7 +42,7 @@
 <main id="top">
   <header class="phead" id="phead" hidden>
     <div class="wrap">
-      <a class="back" href="#top">← হোম</a>
+      <a class="back" href="#top" data-en="← Home">← হোম</a>
       <h1 id="pTitle"></h1>
       <p id="pSub"></p>
     </div>
@@ -52,24 +53,24 @@
     <div class="wrap heroin">
       <div class="intro">
         <p class="kicker" id="tagline"></p>
-        <h1><span>মির্জা</span><span>আল আমিন</span></h1>
+        <h1><span data-en="Mirza">মির্জা</span><span data-en="Alamin">আল আমিন</span></h1>
         <p class="lead" id="intro"></p>
       </div>
       <div class="art" id="art">
-        <div class="slider" id="slider" aria-roledescription="ছবির স্লাইড" aria-label="মির্জা আল আমিনের ছবি">
+        <div class="slider" id="slider" aria-roledescription="ছবির স্লাইড" aria-label="মির্জা আল আমিনের ছবি" data-en-label="Photos of Mirza Alamin">
           <div class="slides" id="slides"></div>
           <div class="dots" id="dots"></div>
         </div>
       </div>
     </div>
-    <div class="marquee" aria-hidden="true"><div><span>কবিতা</span><span>গল্প</span><span>উক্তি</span><span>ভ্রমণ</span><span>জীবনের টুকরো কথা</span><span>কবিতা</span><span>গল্প</span><span>উক্তি</span><span>ভ্রমণ</span><span>জীবনের টুকরো কথা</span></div></div>
+    <div class="marquee" aria-hidden="true"><div><span data-en="Poems">কবিতা</span><span data-en="Stories">গল্প</span><span data-en="Quotes">উক্তি</span><span data-en="Travel">ভ্রমণ</span><span data-en="Fragments of life">জীবনের টুকরো কথা</span><span data-en="Poems">কবিতা</span><span data-en="Stories">গল্প</span><span data-en="Quotes">উক্তি</span><span data-en="Travel">ভ্রমণ</span><span data-en="Fragments of life">জীবনের টুকরো কথা</span></div></div>
   </section>
 
   <section class="wrap sec" id="writing">
     <div class="head">
       <div>
-        <p class="eyebrow">কলমের পাতা</p>
-        <h2>লেখালেখি</h2>
+        <p class="eyebrow" data-en="From my pen">কলমের পাতা</p>
+        <h2 data-en="Writings">লেখালেখি</h2>
       </div>
       <div class="tabs" role="tablist" aria-label="লেখার ধরন" id="tabs"></div>
     </div>
@@ -80,9 +81,9 @@
   <section class="band" id="career">
     <div class="wrap two">
       <div class="side">
-        <p class="eyebrow">কর্মজীবন</p>
-        <h2>চাকরি জীবন</h2>
-        <p class="sub">যেখানে কাজ করেছি, যা শিখেছি।</p>
+        <p class="eyebrow" data-en="Work life">কর্মজীবন</p>
+        <h2 data-en="Career">চাকরি জীবন</h2>
+        <p class="sub" data-en="Where I have worked, and what I learned.">যেখানে কাজ করেছি, যা শিখেছি।</p>
       </div>
       <div>
         <ol class="timeline" id="careerList"></ol>
@@ -92,69 +93,69 @@
   </section>
 
   <section class="wrap sec" id="education">
-    <p class="eyebrow">পড়াশোনা</p>
-    <h2>শিক্ষাগত যোগ্যতা</h2>
+    <p class="eyebrow" data-en="Studies">পড়াশোনা</p>
+    <h2 data-en="Education">শিক্ষাগত যোগ্যতা</h2>
     <ol class="edu" id="eduList"></ol>
     <div class="morebox"><button class="btn ghost" id="eduMore" hidden></button></div>
   </section>
 
   <section class="band" id="travel">
     <div class="wrap">
-      <p class="eyebrow">বাংলাদেশ ঘুরে দেখা আমার গল্প</p>
-      <h2>আমার ভ্রমণ</h2>
+      <p class="eyebrow" data-en="My story of exploring Bangladesh">বাংলাদেশ ঘুরে দেখা আমার গল্প</p>
+      <h2 data-en="My Travels">আমার ভ্রমণ</h2>
       <div class="tgrid">
         <figure class="mapcard">
-          <div class="mapinfo" id="mapInfo" role="status">কোনো জেলায় চাপ দিন</div>
-          <svg class="bdmap" id="bdMap" viewBox="0 0 600 760" role="img" aria-label="বাংলাদেশের মানচিত্র, ঘুরে দেখা জেলাগুলো রঙ করা"></svg>
-          <figcaption class="legend"><span class="lv">ঘুরেছি</span><span class="lr">এখনো বাকি</span></figcaption>
-          <p class="src">সীমানা: geoBoundaries (CC BY 4.0)</p>
+          <div class="mapinfo" id="mapInfo" role="status" data-en="Tap a district">কোনো জেলায় চাপ দিন</div>
+          <svg class="bdmap" id="bdMap" viewBox="0 0 600 760" role="img" aria-label="বাংলাদেশের মানচিত্র, ঘুরে দেখা জেলাগুলো রঙ করা" data-en-label="Map of Bangladesh, visited districts coloured"></svg>
+          <figcaption class="legend"><span class="lv" data-en="Visited">ঘুরেছি</span><span class="lr" data-en="Not yet">এখনো বাকি</span></figcaption>
+          <p class="src" data-en="Boundaries: geoBoundaries (CC BY 4.0)">সীমানা: geoBoundaries (CC BY 4.0)</p>
         </figure>
         <div class="tside">
           <div class="statcard">
-            <h3>আমার ভ্রমণের হিসাব</h3>
+            <h3 data-en="My travel stats">আমার ভ্রমণের হিসাব</h3>
             <div class="ringrow">
-              <div class="ring" id="ring"><div><b id="pctV"></b><span>ঘুরেছি</span></div></div>
+              <div class="ring" id="ring"><div><b id="pctV"></b><span data-en="visited">ঘুরেছি</span></div></div>
               <dl class="figs">
-                <div><dt>মোট জেলা</dt><dd id="nAll"></dd></div>
-                <div><dt>ঘুরেছি</dt><dd id="nV"></dd></div>
-                <div class="rem"><dt>বাকি আছে</dt><dd id="nR"></dd></div>
+                <div><dt data-en="Total districts">মোট জেলা</dt><dd id="nAll"></dd></div>
+                <div><dt data-en="Visited">ঘুরেছি</dt><dd id="nV"></dd></div>
+                <div class="rem"><dt data-en="Remaining">বাকি আছে</dt><dd id="nR"></dd></div>
               </dl>
             </div>
             <div class="bar"><i id="barV"></i></div>
             <p class="barlab"><span id="labV"></span><span id="labR"></span></p>
           </div>
           <blockquote class="tquote">
-            <img src="images/photo5.jpg" alt="ভ্রমণে মির্জা আল আমিন" loading="lazy">
-            <div><p>পথ দেখায় স্বপ্ন, ভ্রমণ করে জীবন।</p><cite>একদিন পুরো বাংলাদেশ ঘুরে দেখবো, ইনশাআল্লাহ।</cite></div>
+            <img src="images/photo5.jpg" alt="ভ্রমণে মির্জা আল আমিন" data-en-alt="Mirza Alamin travelling" loading="lazy">
+            <div><p data-en="Dreams show the way, travel makes the life.">পথ দেখায় স্বপ্ন, ভ্রমণ করে জীবন।</p><cite data-en="One day I will see all of Bangladesh, InshaAllah.">একদিন পুরো বাংলাদেশ ঘুরে দেখবো, ইনশাআল্লাহ।</cite></div>
           </blockquote>
         </div>
       </div>
       <div class="dlists">
-        <div><h3>যে <span id="hV"></span>টি জেলা ঘুরেছি</h3><ul class="chipset v" id="listV"></ul></div>
-        <div><h3>যে <span id="hR"></span>টি জেলা বাকি</h3><ul class="chipset r" id="listR"></ul></div>
+        <div><h3 id="hV"></h3><ul class="chipset v" id="listV"></ul></div>
+        <div><h3 id="hR"></h3><ul class="chipset r" id="listR"></ul></div>
       </div>
       <div class="trips" id="tripList"></div>
-      <div class="morebox homeonly"><a class="btn ghost" href="#travel">বিস্তারিত দেখুন →</a></div>
+      <div class="morebox homeonly"><a class="btn ghost" href="#travel" data-en="See details →">বিস্তারিত দেখুন →</a></div>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap two">
       <div>
-        <p class="eyebrow">যোগাযোগ</p>
-        <h2>চিঠি লিখুন</h2>
-        <p>কোনো লেখা ভালো লাগলে, মতামত বা প্রস্তাব থাকলে পাশের ফর্মে লিখুন।</p>
-        <p class="mail">ইমেইল: <a id="mailLink" href="#contact"></a></p>
+        <p class="eyebrow" data-en="Contact">যোগাযোগ</p>
+        <h2 data-en="Write to me">চিঠি লিখুন</h2>
+        <p data-en="If you liked a piece, or have an opinion or proposal, write in the form.">কোনো লেখা ভালো লাগলে, মতামত বা প্রস্তাব থাকলে পাশের ফর্মে লিখুন।</p>
+        <p class="mail"><span data-en="Email:">ইমেইল:</span> <a id="mailLink" href="#contact"></a></p>
         <div class="socials" id="socials"></div>
       </div>
       <form id="form" novalidate>
-        <label for="name">আপনার নাম</label>
+        <label for="name" data-en="Your name">আপনার নাম</label>
         <input id="name" name="name" required autocomplete="name">
-        <label for="email">ইমেইল</label>
+        <label for="email" data-en="Email">ইমেইল</label>
         <input id="email" name="email" type="email" required autocomplete="email">
-        <label for="message">বার্তা</label>
+        <label for="message" data-en="Message">বার্তা</label>
         <textarea id="message" name="message" rows="5" required></textarea>
-        <button class="btn" type="submit" id="sendBtn">পাঠান</button>
+        <button class="btn" type="submit" id="sendBtn" data-en="Send">পাঠান</button>
         <p class="status" id="status" role="status"></p>
       </form>
     </div>
@@ -163,26 +164,41 @@
 
 <footer class="foot">
   <div class="wrap footin">
-    <a class="logo" href="#top"><span class="mark"><img src="images/avatar.jpg" alt=""></span><span>মির্জা আল আমিন</span></a>
-    <span>© <span id="year"></span> · সর্বস্বত্ব সংরক্ষিত</span>
-    <a href="#top" id="toTop">উপরে যান ↑</a>
+    <a class="logo" href="#top"><span class="mark"><img src="images/avatar.jpg" alt=""></span><span data-en="Mirza Alamin">মির্জা আল আমিন</span></a>
+    <span>© <span id="year"></span> · <span data-en="All rights reserved">সর্বস্বত্ব সংরক্ষিত</span></span>
+    <a href="#top" id="toTop" data-en="Back to top ↑">উপরে যান ↑</a>
   </div>
 </footer>
 
 <dialog id="reader" aria-labelledby="rTitle">
   <div class="rhead">
     <span class="rtype" id="rType"></span>
-    <button class="close" id="rClose" aria-label="বন্ধ করুন">
+    <button class="close" id="rClose" aria-label="বন্ধ করুন" data-en-label="Close">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
   <h3 id="rTitle"></h3>
   <p class="rdate" id="rDate"></p>
   <div class="rbody" id="rBody"></div>
+  <button class="btn ghost mkimg" id="rImg" type="button" data-en="Share as image">ছবি বানিয়ে শেয়ার করুন</button>
 </dialog>
 
-<script src="config.js?v=20261221-0335"></script>
-<script src="bd-map.js?v=20261221-0335"></script>
-<script src="app.js?v=20261221-0335"></script>
+<dialog id="imgDlg" class="imgdlg" aria-labelledby="imgTitle">
+  <div class="rhead">
+    <span class="rtype" id="imgTitle" data-en="Image card">ছবি-কার্ড</span>
+    <button class="close" id="imgClose" aria-label="বন্ধ করুন" data-en-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <img id="imgPrev" alt="">
+  <div class="imgacts">
+    <a class="btn" id="imgDl" download="mirza-alamin.png" data-en="Download">ডাউনলোড</a>
+    <button class="btn ghost" id="imgShare" type="button" hidden data-en="Share">শেয়ার</button>
+  </div>
+</dialog>
+
+<script src="config.js?v=20261221-0420"></script>
+<script src="bd-map.js?v=20261221-0420"></script>
+<script src="app.js?v=20261221-0420"></script>
 </body>
 </html>

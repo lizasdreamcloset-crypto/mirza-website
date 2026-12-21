@@ -52,6 +52,23 @@ window.SITE = {
     { degree: "পিএসসি (PSC)", where: "১০২ নং আখনের হাট সরকারি প্রাথমিক বিদ্যালয়", when: "২০১১", result: "" }
   ],
 
+  // ইংরেজি সংস্করণ (EN বাটন চাপলে এগুলো দেখায়)। লেখায় title_en / body_en দিলে লেখাও ইংরেজিতে দেখাবে।
+  en: {
+    tagline: "Poems, stories and fragments of life",
+    intro: "I love holding the heart's words in writing. Here you will find my poems, stories and a few quotes, along with the story of my studies and career.",
+    career: [
+      { when: "2026 – Present", what: "Computer Operator", where: "Misk AlTaqaddom Contracting, Saudi Arabia" },
+      { when: "2023 – 2026", what: "AFO", where: "BRAC Bank, Bangladesh" }
+    ],
+    education: [
+      { degree: "Honours, Political Science", where: "Faraqqabad Degree College", when: "Session 2019–2020" },
+      { degree: "HSC", where: "Faraqqabad Degree College", when: "2019", group: "Humanities" },
+      { degree: "SSC", where: "Chandra Bazar Yakub Ali Smarak High School", when: "2017", group: "Humanities" },
+      { degree: "JSC", where: "Chandra Bazar Yakub Ali Smarak High School", when: "2015" },
+      { degree: "PSC", where: "No. 102 Akhoner Hat Government Primary School", when: "2011" }
+    ]
+  },
+
   // Supabase প্রজেক্ট বানানোর পর এখানে বসান (Project Settings → API)
   supabaseUrl: "",
   supabaseAnonKey: ""
