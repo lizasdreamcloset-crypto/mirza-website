@@ -95,16 +95,15 @@
     text(g, (d.name || "প্রার্থীর নাম") + "-কে", 540, 796, 800, 88, 780, C.on);
     g.restore();
     text(g, "সমর্থন করি", 540, 885, 800, 76, 640, C.hi);
-    const lines = [[d.post, 600, 39, "#fff"], [d.area, 500, 33, C.hi], [d.note, 500, 27, C.hi]].filter((l) => l[0]);
-    lines.forEach(([t, w, z, c], i) => text(g, t, 540, [953, 996, 1033][i], w, z, [640, 540, 390][i], c));
+    const big = d.note ? 0 : 3; // নিচের লেখা না থাকলে বাকি দুই লাইন একটু বড়
+    const lines = [[d.post, 600, 39 + big, "#fff"], [d.area, 500, 33 + big, C.hi], [d.note, 500, 27, C.hi]].filter((l) => l[0]);
+    lines.forEach(([t, w, z, c], i) => text(g, t, 540, (d.note ? [953, 996, 1033] : [960, 1010])[i], w, z, [640, 500, 390][i], c));
   };
 
   // ---- অবস্থা ----
   const view = () => ({ z: 1, x: 0, y: 0 });
   const pics = { me: { im: null, v: view() }, cand: { im: null, v: view() }, sym: { im: null, v: view() } };
   let color = COLORS[0], target = "me", queued = 0, outUrl = "", outBlob = null;
-  const at = new Date((window.SITE || {}).electionAt || ""), hasDate = !isNaN(at);
-  if (hasDate) $("sfNote").value = "ভোট " + at.toLocaleDateString("bn-BD", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" });
   const val = (id) => $(id).value.trim();
   const data = () => {
     const p = $("sfPost").value === "other" ? val("sfOther") : $("sfPost").value + " পদপ্রার্থী", w = $("sfWard").value;
