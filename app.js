@@ -368,7 +368,7 @@
         vSay(rows.length >= 30 ? L("প্রথম ৩০টি ফলাফল দেখানো হচ্ছে। আরও নির্দিষ্ট করতে পুরো নাম বা জন্মতারিখ দিন।", "Showing the first 30. Add the full name or date of birth to narrow it.")
           : L(`${num(rows.length)}টি ফলাফল`, `${rows.length} result${rows.length > 1 ? "s" : ""}`), "ok");
         vRes.innerHTML = rows.map((v) => `<article class="vcard">
-          <div><h3>${esc(v.name)}</h3>${v.center ? `<p>${L("ভোটকেন্দ্র", "Polling centre")}: ${esc(v.center)}</p>` : ""}</div>
+          <div><h3>${esc(v.name)}</h3>${v.center ? `<p>${L("এলাকা", "Area")}: ${esc(v.center)}</p>` : ""}</div>
           <div class="vnum"><span>${L("স্লিপ নম্বর", "Slip no.")}</span><b>${esc(v.slip_no)}</b></div>
         </article>`).join("");
         animate(vRes.children);
