@@ -205,7 +205,7 @@
   });
 
   // ---- ফ্রেম চালু/বন্ধ ---- settings.frames = { support, vote, off: [বন্ধ করা ভোটের ফ্রেমের id] }
-  const frames = () => ({ support: true, vote: true, off: [], ...(settings.frames || {}) });
+  const frames = () => ({ support: true, vote: false, off: [], ...C.frames, ...settings.frames });
   $("fGrid").innerHTML = window.VOTE_FRAMES.map((f) => `<div class="fitem" data-id="${f.id}"><canvas width="360" height="360" role="img" aria-label="${f.name}"></canvas><h4>${f.name}</h4>
     <label class="switch"><input type="checkbox" aria-label="${f.name}"><span></span><b></b></label></div>`).join("");
   const paintFrames = () => $("fGrid").querySelectorAll(".fitem").forEach((el) => {
