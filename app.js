@@ -26,7 +26,7 @@
   $("careerList").innerHTML = (S.career || []).map((c) =>
     `<li>${c.logo ? `<img class="clogo" src="${esc(c.logo)}" alt="${esc(c.where)} লোগো" loading="lazy" onerror="this.remove()">` : ""}<em>${esc(c.when)}</em><b>${esc(c.what)}</b><i>${esc(c.where)}</i>${c.text ? `<span>${esc(c.text)}</span>` : ""}</li>`).join("");
   $("eduList").innerHTML = (S.education || []).map((e) => `
-    <li><span class="yr${String(e.when).length > 6 ? " long" : ""}">${esc(e.when)}</span><h3>${esc(e.degree)}</h3><p>${esc(e.where)}</p>${e.result ? `<span class="res">${esc(e.result)}</span>` : ""}</li>`).join("");
+    <li><span class="yr${String(e.when).length > 6 ? " long" : ""}">${esc(e.when)}</span><h3>${esc(e.degree)}</h3>${e.group ? `<span class="grp">${esc(e.group)}</span>` : ""}<p>${esc(e.where)}</p>${e.result ? `<span class="res">${esc(e.result)}</span>` : ""}</li>`).join("");
 
   // ---- আমার ভ্রমণ: মানচিত্র আর হিসাব ----
   const bnNum = (n, d = 0) => Number(n).toLocaleString("bn-BD", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });

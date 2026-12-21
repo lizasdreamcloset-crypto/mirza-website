@@ -482,3 +482,5 @@ form{border:1px solid transparent;background:linear-gradient(165deg,color-mix(in
 @keyframes lline{to{width:min(260px,60vw)}}
 @keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.lname span,.lsub{opacity:1}.lline{width:min(260px,60vw)}}
+
+.edu .grp{display:inline-block;margin:8px 0 2px;padding:2px 12px;border-radius:999px;border:1px solid var(--edge);background:var(--edgeLo);color:var(--gold);font:500 13px var(--ui)}
