@@ -595,3 +595,6 @@ body.sub .pageonly.current{display:block}
 .fbgroup span{display:flex;flex-direction:column;gap:4px}
 .fbgroup b{font-weight:600;line-height:1.5}
 .fbgroup em{font-style:normal;font-size:14px;color:light-dark(#1260c9,#5ea2ff);font-weight:700}
+.slcourt{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 0;font-size:15px;color:#000}
+.slcourt svg{flex:none}
+.slsite{text-align:center;margin:6px 0 0;font-weight:600;font-size:14px;color:#000}

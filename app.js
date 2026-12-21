@@ -335,7 +335,9 @@
       $("slip").innerHTML = `<div class="slhead"><b>${L("ভোটার স্লিপ", "Voter Slip")}</b><span>${ELECTION}</span></div>
         <div class="slno"><span>${L("ক্রমিক নং", "Serial no.")}</span><b>${esc(v.slip_no)}</b></div>
         <dl>${slipFields(v).map(([k, x]) => `<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
-        <p class="slfoot">${L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote.")}<br><b>www.mirzaalamin.info</b></p>`;
+        <p class="slfoot">${L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote.")}</p>
+        <p class="slcourt">${L("সৌজন্যে:", "Courtesy:")} <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="${ICONS.Facebook}"/></svg> <b>১২ নং চান্দ্রা ইউনিয়ন || CHANDRA</b></p>
+        <p class="slsite">www.mirzaalamin.info</p>`;
       slipBlob = null; if (slipUrl) URL.revokeObjectURL(slipUrl); slipUrl = "";
       drawSlip(v).then((blob) => { slipBlob = blob; slipUrl = URL.createObjectURL(blob); $("slipDl").href = slipUrl; });
       $("slipDl").download = `voter-slip-${v.slip_no}.png`;
@@ -344,7 +346,7 @@
     async function drawSlip(v) {
       const W = 1000, P = 60, ui = '"Anek Bangla","Hind Siliguri",sans-serif';
       try { await document.fonts.load(`600 40px ${ui}`, v.name); } catch {}
-      const f = slipFields(v), rowH = 64, H = 330 + f.length * rowH + 150;
+      const f = slipFields(v), rowH = 64, H = 330 + f.length * rowH + 200;
       const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
       g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
       g.strokeStyle = "#000"; g.lineWidth = 3; g.strokeRect(20, 20, W - 40, H - 40);
@@ -365,7 +367,13 @@
       g.fillRect(P, y - 20, W - P * 2, 1.5);
       g.textAlign = "center"; g.font = `500 24px ${ui}`; g.fillStyle = "#333";
       g.fillText(L("ভোট দিতে যাওয়ার সময় এই স্লিপটি সাথে রাখুন।", "Bring this slip when you go to vote."), W / 2, y + 30);
-      g.font = `600 24px ${ui}`; g.fillStyle = "#000"; g.fillText("www.mirzaalamin.info", W / 2, y + 72);
+      const GRP = "১২ নং চান্দ্রা ইউনিয়ন || CHANDRA", pre = L("সৌজন্যে: ", "Courtesy: ");
+      g.font = `600 28px ${ui}`; g.fillStyle = "#000";
+      const pw = g.measureText(pre).width, gw = g.measureText(GRP).width, ic = 34, gap = 10, x0 = W / 2 - (pw + ic + gap + gw) / 2, cy = y + 80;
+      g.textAlign = "left"; g.fillText(pre, x0, cy);
+      g.save(); g.translate(x0 + pw, cy - ic / 2); g.scale(ic / 24, ic / 24); g.fill(new Path2D(ICONS.Facebook)); g.restore();
+      g.fillText(GRP, x0 + pw + ic + gap, cy);
+      g.textAlign = "center"; g.font = `600 24px ${ui}`; g.fillText("www.mirzaalamin.info", W / 2, y + 128);
       return new Promise((r) => c.toBlob(r, "image/png"));
     }
     $("vRes").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) openSlip(lastRows[+b.dataset.s]); });
