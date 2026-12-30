@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -82,12 +83,15 @@ private fun App(m: AppModel = viewModel()) {
         LaunchedEffect(Unit) { m.loadCounts() }
         // অ্যাপে ফিরে এলেও নতুন আপডেট দেখা হয়
         LifecycleResumeEffect(Unit) { m.checkUpdate(); onPauseOrDispose {} }
-        BackHandler(m.ward != 0) { m.back() }
+        BackHandler(m.ward != 0 || m.tab != 0) { m.back() }
         CompositionLocalProvider(LocalContentColor provides Ink, LocalTextStyle provides base) {
             Box(Modifier.fillMaxSize().background(Paper)) {
                 val v = m.selected
                 when {
-                    m.ward == 0 -> Wards(m)
+                    m.ward == 0 -> Column(Modifier.fillMaxSize()) {
+                        Box(Modifier.weight(1f)) { if (m.tab == 0) Wards(m) else UnionPage(m) }
+                        Menu(m)
+                    }
                     v == null -> Search(m)
                     else -> SlipView(v, m.ward) { m.back() }
                 }
@@ -109,13 +113,56 @@ private fun Header(title: String, sub: String, onBack: (() -> Unit)? = null) {
     }
 }
 
+private val horizontal @Composable get() = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
 private val sides @Composable get() = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
+
+@Composable
+private fun Menu(m: AppModel) {
+    NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
+        listOf("ভোটার তালিকা" to R.drawable.ic_voters, "আমাদের ইউনিয়ন" to R.drawable.ic_union).forEachIndexed { i, (label, icon) ->
+            NavigationBarItem(
+                m.tab == i, { m.tab = i },
+                icon = { Icon(painterResource(icon), null) },
+                label = { Text(label, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold) },
+                colors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = Green, selectedTextColor = Green, indicatorColor = Color(0xFFDCEAE2),
+                    unselectedIconColor = Muted, unselectedTextColor = Muted,
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun UnionPage(m: AppModel) {
+    val voters = if (m.counts.size == 9) m.counts.values.sum() else Union.VOTERS
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        Header("আমাদের ইউনিয়ন", "১২ নং চান্দ্রা ইউনিয়ন, চাঁদপুর সদর")
+        Column(Modifier.windowInsetsPadding(horizontal).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Union.sections(voters).forEach { s ->
+                Text(s.title, fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 30.sp)
+                Surface(Modifier.fillMaxWidth(), shape = Shape, color = Color.White, border = BorderStroke(1.dp, Rule)) {
+                    Column(Modifier.padding(horizontal = 16.dp)) {
+                        s.rows.forEachIndexed { i, (k, v) ->
+                            if (i > 0) HorizontalDivider(color = Rule)
+                            Row(Modifier.padding(vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Text(k, Modifier.weight(2f), color = Muted)
+                                Text(v, Modifier.weight(3f), fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                }
+            }
+            Text(Union.SOURCE, color = Muted, fontSize = 15.sp, lineHeight = 22.sp)
+        }
+    }
+}
 
 @Composable
 private fun Wards(m: AppModel) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Header("১২ নং চান্দ্রা", "ইউনিয়ন পরিষদ নির্বাচনের ভোটার তালিকা")
-        Column(Modifier.windowInsetsPadding(sides).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.windowInsetsPadding(horizontal).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             m.update?.let { UpdateCard(m, it) }
             Text("আপনার ওয়ার্ড বেছে নিন", fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 30.sp)
             (1..9).chunked(3).forEach { row ->

@@ -6,6 +6,13 @@ import java.util.GregorianCalendar
 fun bn(n: Int) = bn(n.toString())
 fun bn(s: String) = s.map { if (it in '0'..'9') '০' + (it - '0') else it }.joinToString("")
 
+/** ২৯১৯৬ থেকে ২৯,১৯৬ (হাজার, লাখ, কোটি) */
+fun bnGroup(n: Int): String {
+    val s = n.toString()
+    if (s.length <= 3) return bn(s)
+    return bn(s.dropLast(3).reversed().chunked(2).joinToString(",").reversed() + "," + s.takeLast(3))
+}
+
 /** বাংলা বা ইংরেজি সংখ্যা থেকে শুধু ইংরেজি অঙ্ক */
 fun digits(s: String) = s.mapNotNull {
     when (it) { in '0'..'9' -> it; in '০'..'৯' -> '0' + (it - '০'); else -> null }

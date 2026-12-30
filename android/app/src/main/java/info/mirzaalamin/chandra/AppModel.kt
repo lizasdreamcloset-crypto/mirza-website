@@ -19,6 +19,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("wards", Context.MODE_PRIVATE)
 
     var counts by mutableStateOf((1..9).associateWith { prefs.getInt("w$it", 0) }.filterValues { it > 0 }); private set
+    /** নিচের মেনু: ০ = ভোটার তালিকা, ১ = আমাদের ইউনিয়ন */
+    var tab by mutableStateOf(0)
     var ward by mutableStateOf(0); private set
     var name by mutableStateOf("")
     var day by mutableStateOf("")
@@ -91,7 +93,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         results = emptyList(); status = null; selected = null
     }
 
-    fun back() { if (selected != null) selected = null else openWard(0) }
+    fun back() { when { selected != null -> selected = null; ward != 0 -> openWard(0); else -> tab = 0 } }
 
     /** খোঁজা শুরু হলে true */
     fun search(): Boolean {
