@@ -231,7 +231,7 @@ private fun SlipView(v: Voter, ward: Int, onBack: () -> Unit) {
             OutlinedButton({
                 val p = Manifest.permission.WRITE_EXTERNAL_STORAGE
                 if (Build.VERSION.SDK_INT >= 29 || ContextCompat.checkSelfPermission(ctx, p) == PackageManager.PERMISSION_GRANTED) save() else ask.launch(p)
-            }, Modifier.fillMaxWidth().heightIn(min = 54.dp), shape = Shape, border = BorderStroke(1.5.dp, Green)) { Text("গ্যালারিতে রাখুন", fontSize = 19.sp) }
+            }, Modifier.fillMaxWidth().heightIn(min = 54.dp), shape = Shape, border = BorderStroke(1.5.dp, Green), colors = ButtonDefaults.outlinedButtonColors(contentColor = Green)) { Text("গ্যালারিতে রাখুন", fontSize = 19.sp) }
         }
     }
 }
