@@ -20,7 +20,7 @@ data class Voter(
 
 /** ভোটার তালিকা অ্যাপে থাকে না। সার্ভারের ফাংশন দিয়ে শুধু বাছাই করা ওয়ার্ডে খোঁজা হয়। */
 object VoterApi {
-    private const val BASE = "https://cezgtydmhwwbwdbnnjld.supabase.co/rest/v1/rpc/"
+    private const val BASE = "https://cezgtydmhwwbwdbnnjld.supabase.co/rest/v1/"
 
     // প্রকাশ্য (publishable) কী, ওয়েবসাইটেও এটিই আছে। এটি দিয়ে voters টেবিল পড়া যায় না।
     private const val KEY = "sb_publishable_MhdlMSX3KAcUUfMJ_qKm0g_8jhlAlBK"
@@ -31,7 +31,7 @@ object VoterApi {
             .put("p_ward", ward)
             .put("p_name", name.ifBlank { null } ?: JSONObject.NULL)
             .put("p_dob", dob ?: JSONObject.NULL)
-        return post("find_voter_slip", body).objects().map {
+        return post("rpc/find_voter_slip", body).objects().map {
             Voter(
                 name = it.text("name"), father = it.text("father"), mother = it.text("mother"),
                 dob = it.text("dob"), voterNo = it.text("voter_no"),
@@ -41,27 +41,31 @@ object VoterApi {
     }
 
     suspend fun wardCounts(): Map<Int, Int> =
-        post("voter_ward_counts", JSONObject()).objects().associate { it.getInt("ward") to it.getInt("total") }
+        post("rpc/voter_ward_counts", JSONObject()).objects().associate { it.getInt("ward") to it.getInt("total") }
 
-    private suspend fun post(fn: String, body: JSONObject): JSONArray = withContext(Dispatchers.IO) {
-        val c = URL(BASE + fn).openConnection() as HttpURLConnection
+    /** অ্যাডমিন প্যানেলে লেখা তথ্য (Live.parse দিয়ে পড়তে হয়) */
+    suspend fun live(): String = request("site_settings?select=key,value&key=in.(${Live.KEYS})", null)
+
+    private suspend fun post(fn: String, body: JSONObject) = JSONArray(request(fn, body))
+
+    private suspend fun request(path: String, body: JSONObject?): String = withContext(Dispatchers.IO) {
+        val c = URL(BASE + path).openConnection() as HttpURLConnection
         try {
-            c.requestMethod = "POST"
             c.connectTimeout = 15_000
             c.readTimeout = 20_000
-            c.doOutput = true
             c.setRequestProperty("apikey", KEY)
-            c.setRequestProperty("Content-Type", "application/json")
-            c.outputStream.use { it.write(body.toString().toByteArray()) }
+            if (body != null) {
+                c.requestMethod = "POST"
+                c.doOutput = true
+                c.setRequestProperty("Content-Type", "application/json")
+                c.outputStream.use { it.write(body.toString().toByteArray()) }
+            }
             if (c.responseCode != 200) throw ServerException(c.responseCode)
-            JSONArray(c.inputStream.bufferedReader().use { it.readText() })
+            c.inputStream.bufferedReader().use { it.readText() }
         } finally {
             c.disconnect()
         }
     }
-
-    private fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
-    private fun JSONObject.text(k: String) = if (isNull(k)) "" else getString(k).trim()
 }
 
 class ServerException(code: Int) : IOException("HTTP $code")

@@ -77,13 +77,13 @@
   }
 
   // ---- নেভিগেশন ----
-  const VIEWS = { home: ["ড্যাশবোর্ড", "স্বাগতম, মির্জা"], writings: ["কন্টেন্ট", "লেখা"], messages: ["ইনবক্স", "বার্তা"], profile: ["সাইট", "পরিচিতি"], career: ["জীবন", "চাকরি"], education: ["জীবন", "শিক্ষা"], travel: ["আমার ভ্রমণ", "ভ্রমণ"], photos: ["হোমপেজ", "ছবি"], frames: ["ভোটার স্লিপ পেজ", "ফ্রেম"] };
+  const VIEWS = { home: ["ড্যাশবোর্ড", "স্বাগতম, মির্জা"], writings: ["কন্টেন্ট", "লেখা"], messages: ["ইনবক্স", "বার্তা"], profile: ["সাইট", "পরিচিতি"], career: ["জীবন", "চাকরি"], education: ["জীবন", "শিক্ষা"], travel: ["আমার ভ্রমণ", "ভ্রমণ"], photos: ["হোমপেজ", "ছবি"], frames: ["ভোটার স্লিপ পেজ", "ফ্রেম"], app: ["ইউনিয়ন", "চান্দ্রা অ্যাপ"] };
   function go(v) {
     if (v === "more") { $("moreDlg").showModal(); return; }
     if (!VIEWS[v]) v = "home";
     if ($("moreDlg").open) $("moreDlg").close();
     document.querySelectorAll(".view").forEach((s) => s.hidden = s.id !== "v-" + v);
-    document.querySelectorAll("[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === v || (b.dataset.v === "more" && ["profile", "career", "education", "travel", "frames"].includes(v))));
+    document.querySelectorAll("[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === v || (b.dataset.v === "more" && ["profile", "career", "education", "travel", "frames", "app"].includes(v))));
     [$("vKicker").textContent, $("vTitle").textContent] = VIEWS[v];
     history.replaceState(null, "", "#" + v);
     scrollTo({ top: 0 });
@@ -94,7 +94,7 @@
   });
   $("moreDlg").addEventListener("click", (e) => { if (e.target === $("moreDlg")) $("moreDlg").close(); });
 
-  function renderAll() { renderHome(); renderW(); renderM(); renderProfile(); renderElection(); careerEd.render(); eduEd.render(); renderTravel(); renderPhotos(); renderFrames(); }
+  function renderAll() { renderHome(); renderW(); renderM(); renderProfile(); renderElection(); careerEd.render(); eduEd.render(); renderTravel(); renderPhotos(); renderFrames(); appEds.forEach((x) => x.render()); }
 
   // ---- ড্যাশবোর্ড ----
   function renderHome() {
@@ -274,6 +274,15 @@
   }
   const careerEd = listEditor("career", "careerEd", "চাকরি", [["what", "পদ", 0], ["where", "প্রতিষ্ঠান", 0], ["when", "সময় (যেমন: ২০২৩ – ২০২৬)", 0], ["logo", "লোগোর লিংক (ঐচ্ছিক)", 0], ["text", "কাজের বিবরণ (ঐচ্ছিক)", 1, "area"]], { what: "", where: "", when: "", logo: "", text: "" });
   const eduEd = listEditor("education", "eduEd", "শিক্ষা", [["degree", "ডিগ্রি / পরীক্ষা", 0], ["where", "প্রতিষ্ঠান", 0], ["when", "সাল", 0], ["group", "বিভাগ (ঐচ্ছিক)", 0], ["result", "ফলাফল (ঐচ্ছিক)", 1]], { degree: "", where: "", when: "", group: "", result: "" });
+
+  // ---- চান্দ্রা অ্যাপ ---- (android/ এর Live.kt এই key গুলো পড়ে)
+  const appEds = [
+    listEditor("app_notices", "appNotices", "নোটিশ", [["title", "শিরোনাম", 0], ["date", "তারিখ (ঐচ্ছিক)", 0], ["text", "বিস্তারিত", 1, "area"]], { title: "", date: "", text: "" }),
+    listEditor("app_numbers", "appNumbers", "নম্বর", [["name", "কার নম্বর", 0], ["phone", "ফোন নম্বর", 0]], { name: "", phone: "" }),
+    listEditor("app_markets", "appMarkets", "বাজার", [["name", "বাজারের নাম", 0], ["days", "হাটের দিন (ঐচ্ছিক)", 0]], { name: "", days: "" }),
+    listEditor("app_schools", "appSchools", "প্রতিষ্ঠান", [["name", "নাম", 0], ["note", "ঠিকানা বা অন্য কথা (ঐচ্ছিক)", 0]], { name: "", note: "" }),
+    listEditor("app_donors", "appDonors", "রক্তদাতা", [["name", "নাম", 0], ["group", "রক্তের গ্রুপ (যেমন: O+)", 0], ["phone", "ফোন নম্বর", 0]], { name: "", group: "", phone: "" })
+  ];
 
   // ---- ভ্রমণ ----
   const MAP = window.BD_MAP || [];

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@300;400;500;600&family=Tiro+Bangla&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261222-0300">
+<link rel="stylesheet" href="admin.css?v=20261231-0100">
 </head>
 <body>
 
@@ -46,6 +46,7 @@
       <button data-v="travel"><i>⌖</i>ভ্রমণ</button>
       <button data-v="photos"><i>▣</i>ছবি</button>
       <button data-v="frames"><i>❏</i>ফ্রেম</button>
+    <button data-v="app"><i>▦</i>চান্দ্রা অ্যাপ</button>
     </nav>
     <div class="sfoot">
       <a class="btn ghost wide" href="./" target="_blank" rel="noopener">সাইট দেখুন ↗</a>
@@ -151,6 +152,19 @@
       </div>
     </section>
 
+    <!-- চান্দ্রা অ্যাপের তথ্য -->
+    <section class="view" id="v-app" hidden>
+      <div class="card">
+        <h3>"১২ নং চান্দ্রা" অ্যাপের তথ্য</h3>
+        <p class="muted small">এখানে যা লিখবেন, সংরক্ষণ করলে সবার অ্যাপে চলে যাবে। অ্যাপ আপডেট করতে হবে না। প্রতিটি তালিকার নিচে আলাদা "সংরক্ষণ করুন" বাটন আছে।</p>
+      </div>
+      <h3>খবর ও নোটিশ</h3><div id="appNotices"></div>
+      <h3>এলাকার জরুরি নম্বর</h3><p class="muted small">যেমন: ইউনিয়ন পরিষদ, থানা, হাসপাতাল, অ্যাম্বুলেন্স।</p><div id="appNumbers"></div>
+      <h3>হাট-বাজার</h3><p class="muted small">এখানে লিখলে অ্যাপের আগের চারটি বাজারের জায়গায় এই তালিকাটাই দেখাবে।</p><div id="appMarkets"></div>
+      <h3>মাদ্রাসা ও অন্য প্রতিষ্ঠান</h3><p class="muted small">অ্যাপে আগে থেকে থাকা স্কুলের সঙ্গে যোগ হবে।</p><div id="appSchools"></div>
+      <h3>রক্তদাতা</h3><p class="muted small">নাম আর নম্বর সবাই দেখতে পাবে। শুধু যাঁরা রাজি, তাঁদেরই যোগ করুন।</p><div id="appDonors"></div>
+    </section>
+
     <!-- ছবি -->
     <section class="view" id="v-photos" hidden>
       <div class="card">
@@ -181,6 +195,7 @@
     <button data-v="education"><i>✦</i>শিক্ষা</button>
     <button data-v="travel"><i>⌖</i>ভ্রমণ</button>
     <button data-v="frames"><i>❏</i>ফ্রেম</button>
+    <button data-v="app"><i>▦</i>চান্দ্রা অ্যাপ</button>
     <a href="./" target="_blank" rel="noopener"><i>↗</i>সাইট দেখুন</a>
     <button id="logout3"><i>⏻</i>লগআউট</button>
   </div>
@@ -213,6 +228,6 @@
 <script src="config.js?v=20261222-0300"></script>
 <script src="bd-map.js?v=20261222-0300"></script>
 <script src="vote-frames.js?v=20261222-0300"></script>
-<script src="admin.js?v=20261222-0300"></script>
+<script src="admin.js?v=20261231-0100"></script>
 </body>
 </html>

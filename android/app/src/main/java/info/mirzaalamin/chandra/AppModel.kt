@@ -15,12 +15,15 @@ import java.io.File
 
 data class Status(val text: String, val error: Boolean = false)
 
+enum class Page { Home, Voters, Union, Services, Numbers, Schools, Health, Markets, Worship, News, Donors }
+
 class AppModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("wards", Context.MODE_PRIVATE)
 
     var counts by mutableStateOf((1..9).associateWith { prefs.getInt("w$it", 0) }.filterValues { it > 0 }); private set
-    /** নিচের মেনু: ০ = ভোটার তালিকা, ১ = আমাদের ইউনিয়ন */
-    var tab by mutableStateOf(0)
+    var page by mutableStateOf(Page.Home)
+    /** শেষবার পাওয়া তথ্য ফোনে থাকে, তাই ইন্টারনেট না থাকলেও দেখা যায় */
+    var live by mutableStateOf(prefs.getString("live", null)?.let { runCatching { Live.parse(it) }.getOrNull() } ?: Live()); private set
     var ward by mutableStateOf(0); private set
     var name by mutableStateOf("")
     var day by mutableStateOf("")
@@ -69,6 +72,20 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun loadLive() {
+        viewModelScope.launch {
+            try {
+                val json = VoterApi.live()
+                live = Live.parse(json)
+                prefs.edit { putString("live", json) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // না পেলে আগের তথ্যই থাকবে
+            }
+        }
+    }
+
     fun loadCounts() {
         viewModelScope.launch {
             try {
@@ -93,7 +110,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         results = emptyList(); status = null; selected = null
     }
 
-    fun back() { when { selected != null -> selected = null; ward != 0 -> openWard(0); else -> tab = 0 } }
+    fun back() { when { selected != null -> selected = null; ward != 0 -> openWard(0); else -> page = Page.Home } }
 
     /** খোঁজা শুরু হলে true */
     fun search(): Boolean {
