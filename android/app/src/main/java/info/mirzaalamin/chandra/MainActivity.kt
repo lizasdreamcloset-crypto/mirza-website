@@ -55,15 +55,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-private val Green = Color(0xFF0B4A36)
-private val Paper = Color(0xFFFBF8F1)
-private val Ink = Color(0xFF17211C)
-private val Muted = Color(0xFF55625B)
-private val Rule = Color(0xFFDCD5C3)
-private val Gold = Color(0xFFE2B34B)
-private val Red = Color(0xFFB3261E)
+internal val Green = Color(0xFF0B4A36)
+internal val Paper = Color(0xFFFBF8F1)
+internal val Ink = Color(0xFF17211C)
+internal val Muted = Color(0xFF55625B)
+internal val Rule = Color(0xFFDCD5C3)
+internal val Gold = Color(0xFFE2B34B)
+internal val Red = Color(0xFFB3261E)
 private val Anek = FontFamily(Font(R.font.anek_medium, FontWeight.Medium), Font(R.font.anek_bold, FontWeight.Bold))
-private val Shape = RoundedCornerShape(12.dp)
+internal val Shape = RoundedCornerShape(12.dp)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,16 +81,18 @@ private fun App(m: AppModel = viewModel()) {
         typography = Typography(bodyLarge = base, labelLarge = base.copy(fontWeight = FontWeight.Bold)),
     ) {
         LaunchedEffect(Unit) { m.loadCounts() }
-        // অ্যাপে ফিরে এলেও নতুন আপডেট দেখা হয়
-        LifecycleResumeEffect(Unit) { m.checkUpdate(); onPauseOrDispose {} }
-        BackHandler(m.ward != 0 || m.tab != 0) { m.back() }
+        // অ্যাপে ফিরে এলেও নতুন আপডেট আর খবর দেখা হয়
+        LifecycleResumeEffect(Unit) { m.checkUpdate(); m.loadLive(); onPauseOrDispose {} }
+        BackHandler(m.ward != 0 || m.page != Page.Home) { m.back() }
         CompositionLocalProvider(LocalContentColor provides Ink, LocalTextStyle provides base) {
             Box(Modifier.fillMaxSize().background(Paper)) {
                 val v = m.selected
                 when {
-                    m.ward == 0 -> Column(Modifier.fillMaxSize()) {
-                        Box(Modifier.weight(1f)) { if (m.tab == 0) Wards(m) else UnionPage(m) }
-                        Menu(m)
+                    m.ward == 0 -> when (m.page) {
+                        Page.Home -> Home(m)
+                        Page.Voters -> Wards(m)
+                        Page.Union -> UnionPage(m)
+                        else -> InfoPage(m)
                     }
                     v == null -> Search(m)
                     else -> SlipView(v, m.ward) { m.back() }
@@ -101,44 +103,26 @@ private fun App(m: AppModel = viewModel()) {
 }
 
 @Composable
-private fun Header(title: String, sub: String, onBack: (() -> Unit)? = null) {
+internal fun Header(title: String, sub: String, onBack: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().background(Green)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-            .padding(start = 20.dp, end = 20.dp, top = if (onBack == null) 24.dp else 4.dp, bottom = 18.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 18.dp),
     ) {
-        if (onBack != null) TextButton(onBack, Modifier.offset(x = (-12).dp)) { Text("← পেছনে", color = Gold) }
-        Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = if (onBack == null) 34.sp else 26.sp, lineHeight = if (onBack == null) 44.sp else 34.sp)
+        TextButton(onBack, Modifier.offset(x = (-12).dp)) { Text("← পেছনে", color = Gold) }
+        Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 26.sp, lineHeight = 34.sp)
         Text(sub, color = Color(0xFFD3E3DA))
     }
 }
 
-private val horizontal @Composable get() = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
-private val sides @Composable get() = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
-
-@Composable
-private fun Menu(m: AppModel) {
-    NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
-        listOf("ভোটার তালিকা" to R.drawable.ic_voters, "আমাদের ইউনিয়ন" to R.drawable.ic_union).forEachIndexed { i, (label, icon) ->
-            NavigationBarItem(
-                m.tab == i, { m.tab = i },
-                icon = { Icon(painterResource(icon), null) },
-                label = { Text(label, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold) },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedIconColor = Green, selectedTextColor = Green, indicatorColor = Color(0xFFDCEAE2),
-                    unselectedIconColor = Muted, unselectedTextColor = Muted,
-                ),
-            )
-        }
-    }
-}
+internal val sides @Composable get() = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)
 
 @Composable
 private fun UnionPage(m: AppModel) {
     val voters = if (m.counts.size == 9) m.counts.values.sum() else Union.VOTERS
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Header("আমাদের ইউনিয়ন", "১২ নং চান্দ্রা ইউনিয়ন, চাঁদপুর সদর")
-        Column(Modifier.windowInsetsPadding(horizontal).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Header("ইউনিয়ন পরিচিতি", "১২ নং চান্দ্রা ইউনিয়ন, চাঁদপুর সদর") { m.back() }
+        Column(Modifier.windowInsetsPadding(sides).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Union.sections(voters).forEach { s ->
                 Text(s.title, fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 30.sp)
                 Surface(Modifier.fillMaxWidth(), shape = Shape, color = Color.White, border = BorderStroke(1.dp, Rule)) {
@@ -161,9 +145,8 @@ private fun UnionPage(m: AppModel) {
 @Composable
 private fun Wards(m: AppModel) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        Header("১২ নং চান্দ্রা", "ইউনিয়ন পরিষদ নির্বাচনের ভোটার তালিকা")
-        Column(Modifier.windowInsetsPadding(horizontal).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            m.update?.let { UpdateCard(m, it) }
+        Header("ভোটার স্লিপ", "ইউনিয়ন পরিষদ নির্বাচনের ভোটার তালিকা") { m.back() }
+        Column(Modifier.windowInsetsPadding(sides).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("আপনার ওয়ার্ড বেছে নিন", fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 30.sp)
             (1..9).chunked(3).forEach { row ->
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -180,13 +163,12 @@ private fun Wards(m: AppModel) {
             }
             Spacer(Modifier.height(4.dp))
             Text("এটি সরকারি অ্যাপ নয়। এখানে কোনো তথ্যে গরমিল থাকলে নির্বাচন কমিশনের তালিকাই সঠিক ধরবেন।", color = Muted, fontSize = 15.sp, lineHeight = 22.sp)
-            Text("সংস্করণ ${bn(BuildConfig.VERSION_NAME)}", color = Muted, fontSize = 15.sp, lineHeight = 22.sp)
         }
     }
 }
 
 @Composable
-private fun UpdateCard(m: AppModel, u: Update) {
+internal fun UpdateCard(m: AppModel, u: Update) {
     val ctx = LocalContext.current
     val install = { f: File ->
         if (runCatching { ctx.startActivity(Updater.installIntent(ctx, f)) }.isFailure)
