@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
@@ -46,10 +47,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 private val Green = Color(0xFF0B4A36)
 private val Paper = Color(0xFFFBF8F1)
@@ -77,6 +80,8 @@ private fun App(m: AppModel = viewModel()) {
         typography = Typography(bodyLarge = base, labelLarge = base.copy(fontWeight = FontWeight.Bold)),
     ) {
         LaunchedEffect(Unit) { m.loadCounts() }
+        // অ্যাপে ফিরে এলেও নতুন আপডেট দেখা হয়
+        LifecycleResumeEffect(Unit) { m.checkUpdate(); onPauseOrDispose {} }
         BackHandler(m.ward != 0) { m.back() }
         CompositionLocalProvider(LocalContentColor provides Ink, LocalTextStyle provides base) {
             Box(Modifier.fillMaxSize().background(Paper)) {
@@ -111,6 +116,7 @@ private fun Wards(m: AppModel) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Header("১২ নং চান্দ্রা", "ইউনিয়ন পরিষদ নির্বাচনের ভোটার তালিকা")
         Column(Modifier.windowInsetsPadding(sides).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            m.update?.let { UpdateCard(m, it) }
             Text("আপনার ওয়ার্ড বেছে নিন", fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 30.sp)
             (1..9).chunked(3).forEach { row ->
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -127,6 +133,32 @@ private fun Wards(m: AppModel) {
             }
             Spacer(Modifier.height(4.dp))
             Text("এটি সরকারি অ্যাপ নয়। এখানে কোনো তথ্যে গরমিল থাকলে নির্বাচন কমিশনের তালিকাই সঠিক ধরবেন।", color = Muted, fontSize = 15.sp, lineHeight = 22.sp)
+            Text("সংস্করণ ${bn(BuildConfig.VERSION_NAME)}", color = Muted, fontSize = 15.sp, lineHeight = 22.sp)
+        }
+    }
+}
+
+@Composable
+private fun UpdateCard(m: AppModel, u: Update) {
+    val ctx = LocalContext.current
+    val install = { f: File ->
+        if (runCatching { ctx.startActivity(Updater.installIntent(ctx, f)) }.isFailure)
+            Toast.makeText(ctx, "ইনস্টল চালু করা গেল না।", Toast.LENGTH_LONG).show()
+    }
+    var asked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(m.apk) { m.apk?.let { if (!asked) { asked = true; install(it) } } }
+    Surface(Modifier.fillMaxWidth(), shape = Shape, color = Color(0xFFFFF4D6), border = BorderStroke(1.dp, Gold)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("নতুন আপডেট এসেছে (${bn(u.name)})", fontWeight = FontWeight.Bold, fontSize = 19.sp, lineHeight = 27.sp)
+            if (u.notes.isNotBlank()) Text(u.notes)
+            val apk = m.apk
+            Button(
+                { if (apk != null) install(apk) else m.downloadUpdate() },
+                Modifier.fillMaxWidth().heightIn(min = 50.dp), enabled = m.progress == null, shape = Shape,
+            ) {
+                Text(m.progress?.let { "নামানো হচ্ছে… ${bn(it)}%" } ?: if (apk != null) "ইনস্টল করুন" else "আপডেট করুন")
+            }
+            if (m.updateFailed) Text("আপডেট নামানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", color = Red)
         }
     }
 }

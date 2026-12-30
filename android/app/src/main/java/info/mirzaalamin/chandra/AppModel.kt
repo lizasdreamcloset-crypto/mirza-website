@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import java.io.File
 
 data class Status(val text: String, val error: Boolean = false)
 
@@ -28,6 +29,43 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var searching by mutableStateOf(false); private set
     var selected by mutableStateOf<Voter?>(null)
     private var job: Job? = null
+
+    var update by mutableStateOf<Update?>(null); private set
+    /** নামানো চললে ০ থেকে ১০০, না চললে null */
+    var progress by mutableStateOf<Int?>(null); private set
+    var updateFailed by mutableStateOf(false); private set
+    /** নামানো শেষ, ইনস্টলের অপেক্ষায় */
+    var apk by mutableStateOf<File?>(null); private set
+
+    fun checkUpdate() {
+        if (update != null) return
+        viewModelScope.launch {
+            try {
+                update = Updater.check(BuildConfig.VERSION_CODE)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // আপডেট দেখা না গেলে অ্যাপ আগের মতোই চলবে
+            }
+        }
+    }
+
+    fun downloadUpdate() {
+        val u = update ?: return
+        if (progress != null) return
+        progress = 0
+        updateFailed = false
+        viewModelScope.launch {
+            try {
+                apk = Updater.download(getApplication(), u) { progress = it }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                updateFailed = true
+            }
+            progress = null
+        }
+    }
 
     fun loadCounts() {
         viewModelScope.launch {
