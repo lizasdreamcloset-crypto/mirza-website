@@ -1,0 +1,94 @@
+package info.mirzaalamin.chandra
+
+import android.app.Application
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.content.edit
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+
+data class Status(val text: String, val error: Boolean = false)
+
+class AppModel(app: Application) : AndroidViewModel(app) {
+    private val prefs = app.getSharedPreferences("wards", Context.MODE_PRIVATE)
+
+    var counts by mutableStateOf((1..9).associateWith { prefs.getInt("w$it", 0) }.filterValues { it > 0 }); private set
+    var ward by mutableStateOf(0); private set
+    var name by mutableStateOf("")
+    var day by mutableStateOf("")
+    var month by mutableStateOf("")
+    var year by mutableStateOf("")
+    var results by mutableStateOf<List<Voter>>(emptyList()); private set
+    var status by mutableStateOf<Status?>(null); private set
+    var searching by mutableStateOf(false); private set
+    var selected by mutableStateOf<Voter?>(null)
+    private var job: Job? = null
+
+    fun loadCounts() {
+        viewModelScope.launch {
+            try {
+                val fresh = VoterApi.wardCounts()
+                if (fresh.isNotEmpty()) {
+                    counts = fresh
+                    prefs.edit { fresh.forEach { (w, n) -> putInt("w$w", n) } }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // সংখ্যাটা শুধু দেখানোর জন্য, না পেলেও খোঁজা চলবে
+            }
+        }
+    }
+
+    fun openWard(n: Int) {
+        job?.cancel()
+        searching = false
+        ward = n
+        name = ""; day = ""; month = ""; year = ""
+        results = emptyList(); status = null; selected = null
+    }
+
+    fun back() { if (selected != null) selected = null else openWard(0) }
+
+    /** খোঁজা শুরু হলে true */
+    fun search(): Boolean {
+        results = emptyList()
+        val dob = when (val d = parseDob(day, month, year)) {
+            Dob.Empty -> null
+            Dob.Partial -> return fail("জন্মতারিখের দিন, মাস আর চার সংখ্যার সাল তিনটিই লিখুন।")
+            Dob.Invalid -> return fail("এই জন্মতারিখটা সঠিক নয়।")
+            is Dob.Ok -> d.iso
+        }
+        val q = name.trim()
+        if (q.count { !it.isWhitespace() } < 2 && (q.isNotEmpty() || dob == null))
+            return fail("নাম (অন্তত ২ অক্ষর) অথবা জন্মতারিখ লিখুন।")
+        job?.cancel()
+        searching = true
+        status = null
+        job = viewModelScope.launch {
+            try {
+                results = VoterApi.search(ward, q, dob)
+                status = when {
+                    results.isEmpty() -> Status("এই ওয়ার্ডে মিল পাওয়া যায়নি। নামের বানান বদলে, বা শুধু জন্মতারিখ দিয়ে দেখুন।", true)
+                    results.size >= VoterApi.MAX_RESULTS -> Status("প্রথম ${bn(VoterApi.MAX_RESULTS)} জনকে দেখানো হচ্ছে। কমাতে পুরো নাম বা জন্মতারিখ দিন।")
+                    else -> Status("${bn(results.size)} জনকে পাওয়া গেছে। নামে চাপ দিন।")
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: ServerException) {
+                fail("সার্ভারে সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা করুন।")
+            } catch (_: Exception) {
+                fail("খোঁজা গেল না। ইন্টারনেট চালু আছে কি না দেখে আবার চেষ্টা করুন।")
+            }
+            searching = false
+        }
+        return true
+    }
+
+    private fun fail(t: String): Boolean { status = Status(t, true); return false }
+}
