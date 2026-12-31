@@ -15,7 +15,7 @@ import java.io.File
 
 data class Status(val text: String, val error: Boolean = false)
 
-enum class Page { Home, Voters, Union, Services, Numbers, Schools, Health, Markets, Worship, News, Donors }
+enum class Page { Home, Voters, Union, Services, Numbers, Schools, Health, Markets, Worship, News, Donors, Settings }
 
 class AppModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("wards", Context.MODE_PRIVATE)
@@ -24,6 +24,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var page by mutableStateOf(Page.Home)
     /** শেষবার পাওয়া তথ্য ফোনে থাকে, তাই ইন্টারনেট না থাকলেও দেখা যায় */
     var live by mutableStateOf(prefs.getString("live", null)?.let { runCatching { Live.parse(it) }.getOrNull() } ?: Live()); private set
+    /** ০ = ফোনের মতো, ১ = লাইট, ২ = ডার্ক */
+    var theme by mutableStateOf(prefs.getInt("theme", 0)); private set
+    var countsLoading by mutableStateOf(false); private set
+    private var seen by mutableStateOf(prefs.getInt("seen", 0))
+    /** না-পড়া নোটিশ থাকলে true */
+    val unread get() = live.notices.isNotEmpty() && live.notices.hashCode() != seen
     var ward by mutableStateOf(0); private set
     var name by mutableStateOf("")
     var day by mutableStateOf("")
@@ -31,6 +37,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     var year by mutableStateOf("")
     var results by mutableStateOf<List<Voter>>(emptyList()); private set
     var status by mutableStateOf<Status?>(null); private set
+    /** খোঁজা ঠিকমতো হয়েছে, কিন্তু কেউ মেলেনি */
+    var notFound by mutableStateOf(false); private set
     var searching by mutableStateOf(false); private set
     var selected by mutableStateOf<Voter?>(null)
     private var job: Job? = null
@@ -42,15 +50,29 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     /** নামানো শেষ, ইনস্টলের অপেক্ষায় */
     var apk by mutableStateOf<File?>(null); private set
 
-    fun checkUpdate() {
-        if (update != null) return
+    /** সেটিংস থেকে নিজে আপডেট খুঁজলে তার ফল */
+    var updateNote by mutableStateOf<Status?>(null); private set
+    var checking by mutableStateOf(false); private set
+
+    fun chooseTheme(i: Int) { theme = i; prefs.edit { putInt("theme", i) } }
+
+    fun noticesSeen() { seen = live.notices.hashCode(); prefs.edit { putInt("seen", seen) } }
+
+    fun checkUpdate(byHand: Boolean = false) {
+        if (update != null || checking) return
+        checking = true
+        if (byHand) updateNote = null
         viewModelScope.launch {
             try {
                 update = Updater.check(BuildConfig.VERSION_CODE)
+                if (byHand && update == null) updateNote = Status("আপনার অ্যাপ একদম নতুন সংস্করণে আছে।")
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
                 // আপডেট দেখা না গেলে অ্যাপ আগের মতোই চলবে
+                if (byHand) updateNote = Status("আপডেট দেখা গেল না। ইন্টারনেট চালু আছে কি না দেখুন।", true)
+            } finally {
+                checking = false
             }
         }
     }
@@ -87,6 +109,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun loadCounts() {
+        countsLoading = true
         viewModelScope.launch {
             try {
                 val fresh = VoterApi.wardCounts()
@@ -98,6 +121,8 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 throw e
             } catch (_: Exception) {
                 // সংখ্যাটা শুধু দেখানোর জন্য, না পেলেও খোঁজা চলবে
+            } finally {
+                countsLoading = false
             }
         }
     }
@@ -115,6 +140,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     /** খোঁজা শুরু হলে true */
     fun search(): Boolean {
         results = emptyList()
+        notFound = false
         val dob = when (val d = parseDob(day, month, year)) {
             Dob.Empty -> null
             Dob.Partial -> return fail("জন্মতারিখের দিন, মাস আর চার সংখ্যার সাল তিনটিই লিখুন।")
@@ -130,6 +156,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         job = viewModelScope.launch {
             try {
                 results = VoterApi.search(ward, q, dob)
+                notFound = results.isEmpty()
                 status = when {
                     results.isEmpty() -> Status("এই ওয়ার্ডে মিল পাওয়া যায়নি। নামের বানান বদলে, বা শুধু জন্মতারিখ দিয়ে দেখুন।", true)
                     results.size >= VoterApi.MAX_RESULTS -> Status("প্রথম ${bn(VoterApi.MAX_RESULTS)} জনকে দেখানো হচ্ছে। কমাতে পুরো নাম বা জন্মতারিখ দিন।")

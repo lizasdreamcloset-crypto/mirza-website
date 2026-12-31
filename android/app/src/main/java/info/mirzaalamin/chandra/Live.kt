@@ -51,10 +51,10 @@ data class Live(
 /** কল করার নম্বর: বাংলা অঙ্ক, ফাঁকা বা ড্যাশ থাকলেও চলে */
 fun dial(s: String): String = digits(s).let { if (it.startsWith("880")) "+$it" else it }
 
-/** ভোট পর্যন্ত বাকি দিন, ঘণ্টা, মিনিট; ভোট শুরু হয়ে গেলে null */
-fun remaining(now: Long, at: Long): Triple<Int, Int, Int>? {
-    val m = (at - now + 59_999) / 60_000
-    return if (m <= 0) null else Triple((m / 1440).toInt(), (m / 60 % 24).toInt(), (m % 60).toInt())
+/** ভোট পর্যন্ত বাকি দিন, ঘণ্টা, মিনিট, সেকেন্ড; ভোট শুরু হয়ে গেলে null */
+fun remaining(now: Long, at: Long): List<Int>? {
+    val s = (at - now + 999) / 1000
+    return if (s <= 0) null else listOf(s / 86_400, s / 3600 % 24, s / 60 % 60, s % 60).map { it.toInt() }
 }
 
 internal fun JSONArray.objects() = (0 until length()).mapNotNull { optJSONObject(it) }
