@@ -1,7 +1,14 @@
 package info.mirzaalamin.chandra
 
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageInstaller
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -62,6 +69,49 @@ object Updater {
             throw IOException("sha256 mismatch")
         }
         f
+    }
+
+    /** ইনস্টলের প্রশ্ন ছাড়া আপডেট বসানো সম্ভব কি না: Android 12+, আর এই অ্যাপের ইনস্টলের অনুমতি আগে থেকেই আছে */
+    fun quiet(ctx: Context) = Build.VERSION.SDK_INT >= 31 && ctx.packageManager.canRequestPackageInstalls()
+
+    /**
+     * প্রশ্ন ছাড়া আপডেট বসায়। ঠিকমতো বসলে Android অ্যাপটা বন্ধ করে দেয়, তাই তখন কিছু ফেরত আসে না।
+     * Android তবু অনুমতি চাইলে ask-এ সেই পর্দার Intent আসে; না হলে failed।
+     */
+    @RequiresApi(31)
+    suspend fun installQuietly(ctx: Context, apk: File, ask: (Intent) -> Unit, failed: () -> Unit) {
+        val action = ctx.packageName + ".INSTALLED"
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(c: Context, i: Intent) {
+                val status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+                if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                    @Suppress("DEPRECATION") val screen = i.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+                    if (screen != null) return ask(screen)
+                }
+                runCatching { ctx.unregisterReceiver(this) }
+                if (status != PackageInstaller.STATUS_SUCCESS) failed()
+            }
+        }
+        ContextCompat.registerReceiver(ctx, receiver, IntentFilter(action), ContextCompat.RECEIVER_NOT_EXPORTED)
+        try {
+            withContext(Dispatchers.IO) {
+                val installer = ctx.packageManager.packageInstaller
+                val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+                    setAppPackageName(ctx.packageName)
+                    setSize(apk.length())
+                    setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+                }
+                val id = installer.createSession(params)
+                installer.openSession(id).use { s ->
+                    s.openWrite("chandra.apk", 0, apk.length()).use { out -> apk.inputStream().use { it.copyTo(out) }; s.fsync(out) }
+                    val done = PendingIntent.getBroadcast(ctx, id, Intent(action).setPackage(ctx.packageName), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
+                    s.commit(done.intentSender)
+                }
+            }
+        } catch (e: Exception) {
+            runCatching { ctx.unregisterReceiver(receiver) }
+            throw e
+        }
     }
 
     fun installIntent(ctx: Context, apk: File): Intent =

@@ -2,6 +2,8 @@ package info.mirzaalamin.chandra
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -93,6 +95,30 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 updateFailed = true
             }
             progress = null
+        }
+    }
+
+    /** আপডেট বসানো চলছে; শেষ হলে Android অ্যাপটা বন্ধ করে দেয় */
+    var installing by mutableStateOf(false); private set
+    /** একবার না পারলে পরের চাপে সাধারণ ইনস্টলের পর্দা */
+    private var quietFailed = false
+
+    /** যেখানে সম্ভব প্রশ্ন ছাড়াই বসায়; না পারলে open দিয়ে Android-এর ইনস্টলের পর্দা খোলে */
+    fun install(open: (Intent) -> Unit) {
+        val f = apk ?: return
+        if (installing) return
+        val app = getApplication<Application>()
+        val old = { installing = false; open(Updater.installIntent(app, f)) }
+        if (Build.VERSION.SDK_INT < 31 || quietFailed || !Updater.quiet(app)) return old()
+        installing = true
+        viewModelScope.launch {
+            try {
+                Updater.installQuietly(app, f, ask = { installing = false; open(it) }, failed = { installing = false; quietFailed = true })
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                old()
+            }
         }
     }
 

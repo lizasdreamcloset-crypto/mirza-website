@@ -27,7 +27,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
-import java.io.File
 import java.util.Calendar
 
 class Tile(val page: Page, val label: String, val icon: Int)
@@ -164,9 +163,9 @@ private fun TimeBox(n: Int, label: String, modifier: Modifier) {
 @Composable
 fun UpdateCard(m: AppModel, u: Update) {
     val ctx = LocalContext.current
-    val install = { f: File -> ctx.open(Updater.installIntent(ctx, f), "ইনস্টল চালু করা গেল না।") }
+    val install = { m.install { ctx.open(it, "ইনস্টল চালু করা গেল না।") } }
     var asked by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(m.apk) { m.apk?.let { if (!asked) { asked = true; install(it) } } }
+    LaunchedEffect(m.apk) { if (m.apk != null && !asked) { asked = true; install() } }
     Glass(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(18.dp), Arrangement.spacedBy(10.dp)) {
             Text("নতুন আপডেট এসেছে (${bn(u.name)})", style = Type.card)
@@ -178,9 +177,10 @@ fun UpdateCard(m: AppModel, u: Update) {
                 LinearProgressIndicator({ w }, Modifier.fillMaxWidth().height(10.dp), color = C.accent, trackColor = C.soft)
             }
             MainButton(
-                p?.let { "নামানো হচ্ছে… ${bn(it)}%" } ?: if (apk != null) "ইনস্টল করুন" else "আপডেট করুন",
-                { if (apk != null) install(apk) else m.downloadUpdate() }, enabled = p == null, icon = R.drawable.ic_update,
+                p?.let { "নামানো হচ্ছে… ${bn(it)}%" } ?: if (m.installing) "আপডেট বসছে…" else if (apk != null) "ইনস্টল করুন" else "আপডেট করুন",
+                { if (apk != null) install() else m.downloadUpdate() }, enabled = p == null && !m.installing, icon = R.drawable.ic_update,
             )
+            if (Updater.quiet(ctx)) Text("আপডেট বসলে অ্যাপটা নিজে বন্ধ হয়ে যাবে। তারপর আবার খুলুন।", color = C.muted)
             if (m.updateFailed) Text("আপডেট নামানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", color = C.red)
         }
     }
