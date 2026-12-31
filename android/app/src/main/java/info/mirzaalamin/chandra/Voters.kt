@@ -6,6 +6,7 @@ import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -58,7 +59,33 @@ fun Wards(m: AppModel) = Screen(tab = true) {
             }
         }
     }
+    OfflineCard(m)
     Note("এটি সরকারি অ্যাপ নয়। এখানে কোনো তথ্যে গরমিল থাকলে নির্বাচন কমিশনের তালিকাই সঠিক ধরবেন।")
+}
+
+/** নেট ছাড়া খোঁজার জন্য তালিকা নামানো */
+@Composable
+private fun OfflineCard(m: AppModel) = Glass(Modifier.fillMaxWidth()) {
+    Column(Modifier.padding(18.dp), Arrangement.spacedBy(10.dp)) {
+        val p = m.packProgress
+        Text(if (m.offline) "নেট ছাড়াই খোঁজা যাচ্ছে" else "নেট ছাড়া খুঁজতে চান?", style = Type.card)
+        Text(
+            when {
+                m.offlineOld -> "তালিকায় বদল এসেছে। নতুন তালিকাটা আবার নামিয়ে নিন।"
+                m.offline -> "নয়টি ওয়ার্ডের তালিকা এই অ্যাপের ভেতরে লক করে রাখা আছে।"
+                else -> "একবার নেট থাকতে তালিকা নামিয়ে রাখুন (প্রায় ৪ MB)। তালিকা শুধু অ্যাপের ভেতরেই থাকবে।"
+            }, color = C.muted,
+        )
+        if (p != null) {
+            val w by animateFloatAsState(p / 100f, label = "pack")
+            LinearProgressIndicator({ w }, Modifier.fillMaxWidth().height(10.dp), color = C.accent, trackColor = C.soft)
+        }
+        val busy = p != null
+        val label = if (p != null) "নামানো হচ্ছে… ${bn(p)}%" else if (m.offline) "তালিকা আবার নামান" else "তালিকা নামান"
+        if (m.offline && !m.offlineOld) SoftButton(label, { m.downloadPack() }, enabled = !busy, icon = R.drawable.ic_update)
+        else MainButton(label, { m.downloadPack() }, enabled = !busy, icon = R.drawable.ic_update)
+        if (m.packFailed) Text("তালিকা নামানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", color = C.red)
+    }
 }
 
 @Composable

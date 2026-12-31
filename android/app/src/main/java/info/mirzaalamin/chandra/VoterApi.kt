@@ -1,5 +1,6 @@
 package info.mirzaalamin.chandra
 
+import android.util.Base64
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -42,6 +43,10 @@ object VoterApi {
 
     suspend fun wardCounts(): Map<Int, Int> =
         post("rpc/voter_ward_counts", JSONObject()).objects().associate { it.getInt("ward") to it.getInt("total") }
+
+    /** এক ওয়ার্ডের এনক্রিপ্ট করা তালিকা (supabase/offline.sql) */
+    suspend fun pack(ward: Int, code: String): ByteArray =
+        Base64.decode(request("rpc/voter_pack", JSONObject().put("p_ward", ward).put("p_code", code)).trim('"'), Base64.DEFAULT)
 
     /** অ্যাডমিন প্যানেলে লেখা তথ্য (Live.parse দিয়ে পড়তে হয়) */
     suspend fun live(): String = request("site_settings?select=key,value&key=in.(${Live.KEYS})", null)

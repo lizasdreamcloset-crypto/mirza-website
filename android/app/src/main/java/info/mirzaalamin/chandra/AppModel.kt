@@ -10,7 +10,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 data class Status(val text: String, val error: Boolean = false)
@@ -94,6 +96,38 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** ফোনে তালিকা রাখা থাকলে সেখানেই খোঁজা হয়, নেট লাগে না */
+    var offline by mutableStateOf(Offline.ready(app)); private set
+    var packProgress by mutableStateOf<Int?>(null); private set
+    var packFailed by mutableStateOf(false); private set
+    private var packTotal by mutableStateOf(prefs.getInt("pack", 0))
+    /** সার্ভারের তালিকা বদলেছে, আবার নামানো দরকার */
+    val offlineOld get() = offline && counts.size == 9 && counts.values.sum() != packTotal
+
+    fun downloadPack() {
+        if (packProgress != null) return
+        packProgress = 0
+        packFailed = false
+        viewModelScope.launch {
+            try {
+                val got = withContext(Dispatchers.IO) { Offline.download(getApplication(), BuildConfig.OFFLINE_SECRET) { packProgress = it } }
+                counts = got
+                packTotal = got.values.sum()
+                prefs.edit { putInt("pack", packTotal); got.forEach { (w, n) -> putInt("w$w", n) } }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                packFailed = true
+            }
+            offline = Offline.ready(getApplication())
+            packProgress = null
+        }
+    }
+
+    /** ফোনের তালিকা পড়া না গেলে null, তখন সার্ভারে খোঁজা হয় */
+    private suspend fun searchHere(q: String, dob: String?): List<Voter>? =
+        if (!offline) null else withContext(Dispatchers.IO) { runCatching { Offline.search(getApplication(), ward, q, dob) }.getOrNull() }
+
     fun loadLive() {
         viewModelScope.launch {
             try {
@@ -155,7 +189,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         status = null
         job = viewModelScope.launch {
             try {
-                results = VoterApi.search(ward, q, dob)
+                results = searchHere(q, dob) ?: VoterApi.search(ward, q, dob)
                 notFound = results.isEmpty()
                 status = when {
                     results.isEmpty() -> Status("এই ওয়ার্ডে মিল পাওয়া যায়নি। নামের বানান বদলে, বা শুধু জন্মতারিখ দিয়ে দেখুন।", true)
@@ -167,7 +201,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             } catch (_: ServerException) {
                 fail("সার্ভারে সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা করুন।")
             } catch (_: Exception) {
-                fail("খোঁজা গেল না। ইন্টারনেট চালু আছে কি না দেখে আবার চেষ্টা করুন।")
+                fail("খোঁজা গেল না। ইন্টারনেট চালু করে আবার চেষ্টা করুন। নেট ছাড়া খুঁজতে চাইলে নেট থাকতে \"ভোটার\" পাতা থেকে তালিকা নামিয়ে রাখুন।")
             }
             searching = false
         }
