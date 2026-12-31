@@ -18,8 +18,8 @@ android {
         applicationId = "info.mirzaalamin.chandra"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "2.0"
     }
     signingConfigs {
         if (keys.isNotEmpty()) create("release") {
@@ -52,6 +52,8 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     implementation("androidx.core:core-ktx:1.17.0")
+    // কাচের মতো ঝাপসা মেনু (Android 12+; পুরনো ফোনে শুধু আধা-স্বচ্ছ রং)
+    implementation("dev.chrisbanes.haze:haze:1.7.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
 }

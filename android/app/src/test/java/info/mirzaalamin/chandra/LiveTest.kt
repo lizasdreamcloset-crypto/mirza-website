@@ -21,8 +21,8 @@ class LiveTest {
     }
 
     @Test fun countdown() {
-        assertEquals(Triple(1, 1, 1), remaining(0, 90_060_000))
-        assertEquals(Triple(0, 0, 1), remaining(0, 1))
+        assertEquals(listOf(1, 1, 1, 5), remaining(0, 90_065_000))
+        assertEquals(listOf(0, 0, 0, 1), remaining(0, 1))
         assertNull(remaining(5, 5))
         assertEquals("+8801700000000", dial("+880 1700-000000"))
     }
