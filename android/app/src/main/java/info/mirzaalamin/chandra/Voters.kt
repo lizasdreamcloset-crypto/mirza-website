@@ -41,6 +41,7 @@ import kotlinx.coroutines.withContext
 @Composable
 fun Wards(m: AppModel) = Screen(tab = true) {
     PageHead("ভোটার স্লিপ", "ইউনিয়ন পরিষদ নির্বাচনের ভোটার তালিকা", R.drawable.d3_voter)
+    OfflineCard(m)
     Title("আপনার ওয়ার্ড বেছে নিন")
     (1..9).chunked(3).forEach { row ->
         Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -59,7 +60,6 @@ fun Wards(m: AppModel) = Screen(tab = true) {
             }
         }
     }
-    OfflineCard(m)
     Note("এটি সরকারি অ্যাপ নয়। এখানে কোনো তথ্যে গরমিল থাকলে নির্বাচন কমিশনের তালিকাই সঠিক ধরবেন।")
 }
 
@@ -68,23 +68,21 @@ fun Wards(m: AppModel) = Screen(tab = true) {
 private fun OfflineCard(m: AppModel) = Glass(Modifier.fillMaxWidth()) {
     Column(Modifier.padding(18.dp), Arrangement.spacedBy(10.dp)) {
         val p = m.packProgress
-        Text(if (m.offline) "নেট ছাড়াই খোঁজা যাচ্ছে" else "নেট ছাড়া খুঁজতে চান?", style = Type.card)
-        Text(
+        if (m.offline) Text("ইন্টারনেট ছাড়াই আপনি সম্পূর্ণ তালিকা খুঁজতে পারবেন", color = C.accent, style = Type.card)
+        else Text("ইন্টারনেট ছাড়া খোঁজার প্রস্তুতি", style = Type.card)
+        if (p != null || !m.offline) Text(
             when {
-                m.offlineOld -> "তালিকায় বদল এসেছে। নতুন তালিকাটা আবার নামিয়ে নিন।"
-                m.offline -> "নয়টি ওয়ার্ডের তালিকা এই অ্যাপের ভেতরে লক করে রাখা আছে।"
-                else -> "একবার নেট থাকতে তালিকা নামিয়ে রাখুন (প্রায় ৪ MB)। তালিকা শুধু অ্যাপের ভেতরেই থাকবে।"
+                p != null && m.offline -> "তালিকায় বদল এসেছে, নতুন তালিকা নামছে… ${bn(p)}%"
+                p != null -> "ভোটার তালিকা নামছে… ${bn(p)}%"
+                m.packFailed -> "তালিকা এখনো নামেনি। ইন্টারনেট চালু করে আবার চেষ্টা করুন।"
+                else -> "ইন্টারনেট চালু থাকলে তালিকা নিজে থেকেই নেমে যাবে (প্রায় ৪ MB)।"
             }, color = C.muted,
         )
         if (p != null) {
             val w by animateFloatAsState(p / 100f, label = "pack")
             LinearProgressIndicator({ w }, Modifier.fillMaxWidth().height(10.dp), color = C.accent, trackColor = C.soft)
         }
-        val busy = p != null
-        val label = if (p != null) "নামানো হচ্ছে… ${bn(p)}%" else if (m.offline) "তালিকা আবার নামান" else "তালিকা নামান"
-        if (m.offline && !m.offlineOld) SoftButton(label, { m.downloadPack() }, enabled = !busy, icon = R.drawable.ic_update)
-        else MainButton(label, { m.downloadPack() }, enabled = !busy, icon = R.drawable.ic_update)
-        if (m.packFailed) Text("তালিকা নামানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।", color = C.red)
+        if (p == null && m.packFailed && !m.offline) SoftButton("আবার চেষ্টা করুন", { m.downloadPack() }, icon = R.drawable.ic_update)
     }
 }
 

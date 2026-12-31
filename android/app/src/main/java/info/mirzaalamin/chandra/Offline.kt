@@ -56,25 +56,25 @@ object Offline {
         return Pack(head[1].toInt(), voters)
     }
 
-    /** সব ওয়ার্ড নামলে তবেই পুরনো তালিকার জায়গায় বসে। progress ০ থেকে ১০০ */
+    /**
+     * সব ওয়ার্ড নামলে তবেই পুরনো তালিকার জায়গায় বসে। progress ০ থেকে ১০০।
+     * মাঝপথে নেট গেলে নামানো ওয়ার্ডগুলো এক দিন থাকে, পরের বার বাকিগুলো থেকে শুরু হয়।
+     */
     suspend fun download(ctx: Context, secret: String, progress: (Int) -> Unit): Map<Int, Int> {
-        val tmp = File(ctx.noBackupFilesDir, "voters-new").apply { deleteRecursively(); mkdirs() }
-        try {
-            val counts = (1..9).associateWith { w ->
-                val plain = open(VoterApi.pack(w, secret.take(32)), secret.drop(32))
-                val p = parse(plain)
-                if (p.ward != w) throw IOException("wrong ward")
-                File(tmp, "$w.bin").writeBytes(seal(plain))
-                progress(w * 100 / 9)
-                p.voters.size
+        val tmp = File(ctx.noBackupFilesDir, "voters-new").apply { mkdirs() }
+        val counts = (1..9).associateWith { w ->
+            val part = File(tmp, "$w.bin")
+            val kept = if (System.currentTimeMillis() - part.lastModified() < 86_400_000) runCatching { parse(unseal(part.readBytes())) }.getOrNull() else null
+            val p = kept ?: open(VoterApi.pack(w, secret.take(32)), secret.drop(32)).let { plain ->
+                parse(plain).also { if (it.ward != w) throw IOException("wrong ward"); part.writeBytes(seal(plain)) }
             }
-            dir(ctx).deleteRecursively()
-            if (!tmp.renameTo(dir(ctx))) throw IOException("rename")
-            cache = null
-            return counts
-        } finally {
-            tmp.deleteRecursively()
+            progress(w * 100 / 9)
+            p.voters.size
         }
+        dir(ctx).deleteRecursively()
+        if (!tmp.renameTo(dir(ctx))) throw IOException("rename")
+        cache = null
+        return counts
     }
 
     fun search(ctx: Context, ward: Int, name: String, dob: String?): List<Voter> {
