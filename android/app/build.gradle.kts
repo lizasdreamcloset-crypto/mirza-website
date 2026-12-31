@@ -18,8 +18,10 @@ android {
         applicationId = "info.mirzaalamin.chandra"
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
-        versionName = "2.0"
+        versionCode = 7
+        versionName = "2.1"
+        // নেট ছাড়া খোঁজার তালিকা নামানোর কোড; রিপোতে থাকে না
+        buildConfigField("String", "OFFLINE_SECRET", "\"${keys.getProperty("offlineSecret", "")}\"")
     }
     signingConfigs {
         if (keys.isNotEmpty()) create("release") {
