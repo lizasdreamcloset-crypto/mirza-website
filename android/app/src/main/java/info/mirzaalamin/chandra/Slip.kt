@@ -20,6 +20,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.PathParser
 import java.io.File
 import java.io.IOException
+import java.io.OutputStream
 
 /** ওয়েবসাইটের স্লিপের মতোই একই নকশার ভোটার স্লিপ (ছবি) */
 object Slip {
@@ -94,31 +95,38 @@ object Slip {
 
     private fun fileName(v: Voter, ward: Int) = "voter-slip-$ward-${digits(v.slipNo)}.png"
 
+    private fun mime(name: String) = if (name.endsWith(".jpg")) "image/jpeg" else "image/png"
+    private fun write(bmp: Bitmap, name: String, out: OutputStream) =
+        if (name.endsWith(".jpg")) bmp.compress(Bitmap.CompressFormat.JPEG, 94, out) else bmp.compress(Bitmap.CompressFormat.PNG, 100, out)
+
     /** শেয়ারের জন্য cache-এ রেখে intent বানায়; আগের স্লিপগুলো মুছে দেয় */
-    fun shareIntent(ctx: Context, bmp: Bitmap, v: Voter, ward: Int): Intent {
+    fun shareIntent(ctx: Context, bmp: Bitmap, v: Voter, ward: Int) = shareImage(ctx, bmp, fileName(v, ward), "স্লিপ শেয়ার করুন")
+
+    fun shareImage(ctx: Context, bmp: Bitmap, name: String, title: String): Intent {
         val dir = File(ctx.cacheDir, "slips").apply { deleteRecursively(); mkdirs() }
-        val f = File(dir, fileName(v, ward))
-        f.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val f = File(dir, name)
+        f.outputStream().use { write(bmp, name, it) }
         val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
-        val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
+        val send = Intent(Intent.ACTION_SEND).setType(mime(name)).putExtra(Intent.EXTRA_STREAM, uri)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         send.clipData = android.content.ClipData.newRawUri(null, uri)
-        return Intent.createChooser(send, "স্লিপ শেয়ার করুন")
+        return Intent.createChooser(send, title)
     }
 
     /** গ্যালারিতে Pictures/Chandra ফোল্ডারে রাখে */
-    fun save(ctx: Context, bmp: Bitmap, v: Voter, ward: Int) {
-        val name = fileName(v, ward)
+    fun save(ctx: Context, bmp: Bitmap, v: Voter, ward: Int) = saveImage(ctx, bmp, fileName(v, ward))
+
+    fun saveImage(ctx: Context, bmp: Bitmap, name: String) {
         if (Build.VERSION.SDK_INT >= 29) {
             val r = ctx.contentResolver
             val values = ContentValues().apply {
                 put(MediaStore.Images.Media.DISPLAY_NAME, name)
-                put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                put(MediaStore.Images.Media.MIME_TYPE, mime(name))
                 put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Chandra")
             }
             val uri = r.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: throw IOException("insert")
             try {
-                (r.openOutputStream(uri) ?: throw IOException("open")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                (r.openOutputStream(uri) ?: throw IOException("open")).use { write(bmp, name, it) }
             } catch (e: IOException) {
                 r.delete(uri, null, null)
                 throw e
@@ -128,7 +136,7 @@ object Slip {
             val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Chandra")
             dir.mkdirs()
             val f = File(dir, name)
-            f.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            f.outputStream().use { write(bmp, name, it) }
             MediaScannerConnection.scanFile(ctx, arrayOf(f.path), null, null)
         }
     }

@@ -72,6 +72,7 @@ fun Home(m: AppModel) = Screen(tab = true) {
             Icon(painterResource(R.drawable.ic_go), null, tint = Brand.onGold)
         }
     }
+    FrameCard(m, Modifier.appear(3))
     m.live.notices.firstOrNull()?.let { n ->
         Glass(Modifier.fillMaxWidth().appear(3), { m.page = Page.News }) {
             Row(Modifier.padding(14.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {

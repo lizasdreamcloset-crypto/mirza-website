@@ -19,7 +19,7 @@ import java.io.File
 
 data class Status(val text: String, val error: Boolean = false)
 
-enum class Page { Home, Voters, Union, Services, Numbers, Schools, Health, Markets, Worship, News, Donors, Settings }
+enum class Page { Home, Voters, Union, Services, Numbers, Schools, Health, Markets, Worship, News, Donors, Settings, Frame }
 
 class AppModel(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("wards", Context.MODE_PRIVATE)
@@ -34,6 +34,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private var seen by mutableStateOf(prefs.getInt("seen", 0))
     /** না-পড়া নোটিশ থাকলে true */
     val unread get() = live.notices.isNotEmpty() && live.notices.hashCode() != seen
+    val frame = FrameEdit()
     var ward by mutableStateOf(0); private set
     var name by mutableStateOf("")
     var day by mutableStateOf("")
