@@ -77,9 +77,8 @@ private fun App(m: AppModel = viewModel()) {
         activity?.enableEdgeToEdge(clear, clear)
     }
     ChandraTheme(dark) {
-        LaunchedEffect(Unit) { m.loadCounts() }
         // অ্যাপে ফিরে এলেও নতুন আপডেট আর খবর দেখা হয়
-        LifecycleResumeEffect(Unit) { m.checkUpdate(); m.loadLive(); onPauseOrDispose {} }
+        LifecycleResumeEffect(Unit) { m.checkUpdate(); m.loadLive(); m.loadCounts(); onPauseOrDispose {} }
         BackHandler(m.ward != 0 || m.page != Page.Home) { m.back() }
         val route = Route(m.page, m.ward, m.selected)
         val haze = rememberHazeState()

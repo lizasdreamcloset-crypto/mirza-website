@@ -104,6 +104,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     /** সার্ভারের তালিকা বদলেছে, আবার নামানো দরকার */
     val offlineOld get() = offline && counts.size == 9 && counts.values.sum() != packTotal
 
+    /** নেট থাকলে তালিকা নিজে থেকেই নামে (loadCounts থেকে); বোতাম শুধু আবার চেষ্টার জন্য */
     fun downloadPack() {
         if (packProgress != null) return
         packProgress = 0
@@ -142,7 +143,9 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** ওয়ার্ডের ভোটার সংখ্যা; তালিকা ফোনে না থাকলে বা বদলালে সেটাও নামানো শুরু হয় */
     fun loadCounts() {
+        if (countsLoading) return
         countsLoading = true
         viewModelScope.launch {
             try {
@@ -150,11 +153,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
                 if (fresh.isNotEmpty()) {
                     counts = fresh
                     prefs.edit { fresh.forEach { (w, n) -> putInt("w$w", n) } }
+                    if (!offline || offlineOld) downloadPack()
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
                 // সংখ্যাটা শুধু দেখানোর জন্য, না পেলেও খোঁজা চলবে
+                if (!offline && packProgress == null) packFailed = true
             } finally {
                 countsLoading = false
             }
@@ -201,7 +206,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             } catch (_: ServerException) {
                 fail("সার্ভারে সমস্যা হচ্ছে। একটু পরে আবার চেষ্টা করুন।")
             } catch (_: Exception) {
-                fail("খোঁজা গেল না। ইন্টারনেট চালু করে আবার চেষ্টা করুন। নেট ছাড়া খুঁজতে চাইলে নেট থাকতে \"ভোটার\" পাতা থেকে তালিকা নামিয়ে রাখুন।")
+                fail("খোঁজা গেল না। ইন্টারনেট চালু করে আবার চেষ্টা করুন। একবার নেট চালু রেখে অ্যাপ খুললে তালিকা নিজে থেকে নেমে যাবে, তখন নেট ছাড়াও খোঁজা যাবে।")
             }
             searching = false
         }
