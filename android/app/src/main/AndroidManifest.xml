@@ -3,6 +3,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- অ্যাপের ভেতর থেকে আপডেট ইনস্টল করার জন্য -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12 থেকে অ্যাপ নিজের আপডেট আলাদা প্রশ্ন ছাড়াই বসাতে পারে -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- Android 9 বা পুরনো ফোনে স্লিপ গ্যালারিতে রাখার জন্য -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
