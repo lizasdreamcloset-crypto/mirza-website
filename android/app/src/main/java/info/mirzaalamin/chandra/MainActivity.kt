@@ -93,6 +93,7 @@ private fun App(m: AppModel = viewModel()) {
                             r.page == Page.Home -> Home(m)
                             r.page == Page.Voters -> Wards(m)
                             r.page == Page.Settings -> Settings(m)
+                            r.page == Page.Frame -> FramePage(m)
                             else -> InfoPage(m, r.page)
                         }
                     }

@@ -17,24 +17,28 @@ data class Live(
     val markets: List<Item> = emptyList(),
     val schools: List<Item> = emptyList(),
     val donors: List<Contact> = emptyList(),
+    val frames: List<Frame> = info.mirzaalamin.chandra.frames,
     val voteAt: Long = VOTE_AT,
     val voteHours: Int = 8,
 ) {
     companion object {
         /** ২১ জানুয়ারি ২০২৭, সকাল ৮টা (বাংলাদেশ) */
         const val VOTE_AT = 1_800_496_800_000L
-        const val KEYS = "app_notices,app_numbers,app_markets,app_schools,app_donors,election"
+        const val KEYS = "app_notices,app_numbers,app_markets,app_schools,app_donors,election,frames"
 
         fun parse(json: String): Live {
             val rows = JSONArray(json).objects().associate { it.getString("key") to it.opt("value") }
             fun list(k: String) = (rows[k] as? JSONArray)?.objects().orEmpty()
             val e = rows["election"] as? JSONObject
+            // অ্যাডমিনের "ফ্রেম" পাতায় বন্ধ করা ডিজাইন অ্যাপেও দেখায় না
+            val off = (rows["frames"] as? JSONObject)?.optJSONArray("off")?.let { a -> List(a.length()) { a.optString(it) } }.orEmpty()
             return Live(
                 notices = list("app_notices").map { Notice(it.text("title"), it.text("date"), it.text("text")) }.filter { it.title.isNotEmpty() || it.text.isNotEmpty() },
                 numbers = list("app_numbers").map { Contact(it.text("name"), it.text("phone")) }.filter { it.name.isNotEmpty() && dial(it.phone).isNotEmpty() },
                 markets = list("app_markets").map { Item(it.text("name"), it.text("days")) }.filter { it.name.isNotEmpty() },
                 schools = list("app_schools").map { Item(it.text("name"), it.text("note")) }.filter { it.name.isNotEmpty() },
                 donors = list("app_donors").map { Contact(it.text("name"), it.text("phone"), it.text("group")) }.filter { it.name.isNotEmpty() && dial(it.phone).isNotEmpty() },
+                frames = info.mirzaalamin.chandra.frames.filter { it.id !in off },
                 voteAt = e?.let { time(it.text("at")) } ?: VOTE_AT,
                 voteHours = e?.optInt("hours", 8) ?: 8,
             )

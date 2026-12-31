@@ -27,3 +27,11 @@ class LiveTest {
         assertEquals("+8801700000000", dial("+880 1700-000000"))
     }
 }
+
+class FramesOffTest {
+    @org.junit.Test fun adminCanHideDesigns() {
+        val l = Live.parse("""[{"key":"frames","value":{"off":["ink","box"],"vote":false,"support":true}}]""")
+        org.junit.Assert.assertEquals(listOf("gold", "flag", "seal", "rosette"), l.frames.map { it.id })
+        org.junit.Assert.assertEquals(6, Live.parse("[]").frames.size)
+    }
+}
